@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/nature_prop.gd" id="1"]
+
+[node name="RuneStoneIce" type="Node3D"]
+script = ExtResource("1")
+kind = "rune_stone"
+color = Color(0.435, 0.847, 1.000, 1)
+lit = false

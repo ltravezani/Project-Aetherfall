@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/house_medium_mesh.res" id="1_3rduc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7g0d0"]
+size = Vector3(6.3, 3, 6.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_55gf4"]
+size = Vector3(6.3, 3, 6.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pjw0k"]
+points = PackedVector3Array(-4, 5.5, -3.9, 4, 5.5, -3.9, 0, 10.7, -3.9, -4, 5.5, 3.9, 4, 5.5, 3.9, 0, 10.7, 3.9)
+
+[node name="HouseMedium" type="Node3D" unique_id=401641895]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=2141134365]
+mesh = ExtResource("1_3rduc")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=2014273207]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1729202001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_7g0d0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1031510787]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+shape = SubResource("BoxShape3D_55gf4")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=1617688566]
+shape = SubResource("ConvexPolygonShape3D_pjw0k")

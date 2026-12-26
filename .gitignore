@@ -1,0 +1,6 @@
+.godot/
+__pycache__/
+*.pyc
+build/
+# Pacotes originais baixados: o jogo só leva o que foi preparado a partir deles.
+/brackeys_*.zip

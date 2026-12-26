@@ -1,0 +1,130 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/village/T_UnevenBrick_BaseColor.png" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(1, 0.97, 0.9, 1)
+albedo_texture = ExtResource("1")
+specular_mode = 2
+diffuse_mode = 3
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="water"]
+albedo_color = Color(0.25, 0.68, 0.82, 1)
+emission_enabled = true
+emission = Color(0.12, 0.5, 0.65, 1)
+emission_energy_multiplier = 0.4
+roughness = 0.2
+
+[sub_resource type="CylinderMesh" id="rim"]
+material = SubResource("stone")
+top_radius = 2.4
+bottom_radius = 2.6
+height = 0.7
+radial_segments = 24
+rings = 1
+cap_top = false
+
+[sub_resource type="TorusMesh" id="lip"]
+material = SubResource("stone")
+inner_radius = 2.1
+outer_radius = 2.6
+rings = 24
+ring_segments = 8
+
+[sub_resource type="CylinderMesh" id="pool"]
+material = SubResource("water")
+top_radius = 2.25
+bottom_radius = 2.25
+height = 0.1
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="column"]
+material = SubResource("stone")
+top_radius = 0.26
+bottom_radius = 0.42
+height = 1.9
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="bowl"]
+material = SubResource("stone")
+top_radius = 1.0
+bottom_radius = 0.3
+height = 0.4
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="bowl_water"]
+material = SubResource("water")
+top_radius = 0.88
+bottom_radius = 0.88
+height = 0.04
+radial_segments = 16
+rings = 1
+
+[sub_resource type="ParticleProcessMaterial" id="drops_process"]
+direction = Vector3(0, 1, 0)
+spread = 24.0
+initial_velocity_min = 2.6
+initial_velocity_max = 3.2
+gravity = Vector3(0, -7, 0)
+
+[sub_resource type="StandardMaterial3D" id="drop_material"]
+shading_mode = 0
+albedo_color = Color(0.75, 0.94, 1, 1)
+
+[sub_resource type="SphereMesh" id="drop"]
+material = SubResource("drop_material")
+radius = 0.035
+height = 0.11
+radial_segments = 4
+rings = 2
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 1.6
+radius = 2.6
+
+[node name="Fountain" type="StaticBody3D"]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("shape")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("rim")
+
+[node name="Lip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.7, 0, 0, 0, 1, 0, 0.64, 0)
+mesh = SubResource("lip")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("pool")
+
+[node name="Column" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+mesh = SubResource("column")
+
+[node name="Bowl" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("bowl")
+
+[node name="BowlWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.39, 0)
+mesh = SubResource("bowl_water")
+
+[node name="Drops" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+visibility_range_end = 50.0
+cast_shadow = 0
+amount = 50
+lifetime = 1.2
+visibility_aabb = AABB(-3, -3, -3, 6, 6, 6)
+process_material = SubResource("drops_process")
+draw_pass_1 = SubResource("drop")

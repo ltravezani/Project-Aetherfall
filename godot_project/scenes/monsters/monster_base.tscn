@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/monster.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/combat/health.gd" id="2"]
+[ext_resource type="Shader" path="res://assets/shaders/health_bar.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="bar_material"]
+render_priority = 1
+shader = ExtResource("3")
+
+[sub_resource type="QuadMesh" id="bar"]
+material = SubResource("bar_material")
+size = Vector2(1.1, 0.13)
+
+[node name="Monster" type="CharacterBody3D" groups=["monsters"]]
+collision_layer = 8
+collision_mask = 25
+floor_snap_length = 0.5
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="HealthBar" type="MeshInstance3D" parent="."]
+visibility_range_end = 32.0
+cast_shadow = 0
+mesh = SubResource("bar")
+
+[node name="NameLabel" type="Label3D" parent="."]
+visibility_range_end = 20.0
+pixel_size = 0.0046
+billboard = 1
+font_size = 61
+outline_size = 12

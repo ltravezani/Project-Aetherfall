@@ -1,0 +1,771 @@
+{
+  "_meta": {
+    "project": "Aetherfall: Crônicas de Valen",
+    "generated_by": "qa_test_agent",
+    "strategy_domain": "validation_integrity_and_qa",
+    "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
+    "generated_at": "2026-12-26T18:16:57.557259+00:00",
+    "schema_version": "1.0.0"
+  },
+  "data": {
+    "total_checks": 125,
+    "passed": 125,
+    "failed_errors": 0,
+    "failed_warnings": 0,
+    "status": "PASS",
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "check": "map_density_pois:valen_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "6 POIs (mínimo exigido: 6)"
+      },
+      {
+        "check": "map_density_npcs:valen_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "8 NPCs (mínimo exigido: 8)"
+      },
+      {
+        "check": "map_empty_radius:valen_bastion",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 18m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:sylvara_canopy",
+        "passed": true,
+        "severity": "error",
+        "detail": "6 POIs (mínimo exigido: 6)"
+      },
+      {
+        "check": "map_density_npcs:sylvara_canopy",
+        "passed": true,
+        "severity": "error",
+        "detail": "5 NPCs (mínimo exigido: 5)"
+      },
+      {
+        "check": "map_empty_radius:sylvara_canopy",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 20m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:frostspire_citadel",
+        "passed": true,
+        "severity": "error",
+        "detail": "6 POIs (mínimo exigido: 6)"
+      },
+      {
+        "check": "map_density_npcs:frostspire_citadel",
+        "passed": true,
+        "severity": "error",
+        "detail": "5 NPCs (mínimo exigido: 5)"
+      },
+      {
+        "check": "map_empty_radius:frostspire_citadel",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 22m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:crypt_of_embers",
+        "passed": true,
+        "severity": "error",
+        "detail": "5 POIs (mínimo exigido: 5)"
+      },
+      {
+        "check": "map_density_npcs:crypt_of_embers",
+        "passed": true,
+        "severity": "error",
+        "detail": "2 NPCs (mínimo exigido: 2)"
+      },
+      {
+        "check": "map_empty_radius:crypt_of_embers",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 14m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "6 POIs (mínimo exigido: 5)"
+      },
+      {
+        "check": "map_density_npcs:lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "2 NPCs (mínimo exigido: 2)"
+      },
+      {
+        "check": "map_empty_radius:lost_tower",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 14m (meta <= 25m)"
+      },
+      {
+        "check": "portal_target:valen_bastion->sylvara_canopy",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'sylvara_canopy' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:valen_bastion->crypt_of_embers",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'crypt_of_embers' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:sylvara_canopy->valen_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'valen_bastion' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:sylvara_canopy->frostspire_citadel",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'frostspire_citadel' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:sylvara_canopy->crypt_of_embers",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'crypt_of_embers' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:frostspire_citadel->sylvara_canopy",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'sylvara_canopy' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:frostspire_citadel->crypt_of_embers",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'crypt_of_embers' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:frostspire_citadel->lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'lost_tower' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:crypt_of_embers->valen_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'valen_bastion' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:crypt_of_embers->frostspire_citadel",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'frostspire_citadel' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:lost_tower->frostspire_citadel",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'frostspire_citadel' existe no catálogo de mapas"
+      },
+      {
+        "check": "quest_map:q_main_01_valen_awakening",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=valen_bastion"
+      },
+      {
+        "check": "quest_giver:q_main_01_valen_awakening",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_guild_captain_kael"
+      },
+      {
+        "check": "quest_turnin:q_main_01_valen_awakening",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_guild_captain_kael"
+      },
+      {
+        "check": "quest_obj_monster:q_main_01_valen_awakening:slime_aether",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slime_aether"
+      },
+      {
+        "check": "quest_obj_npc:q_main_01_valen_awakening:npc_blacksmith_garin",
+        "passed": true,
+        "severity": "error",
+        "detail": "npc=npc_blacksmith_garin"
+      },
+      {
+        "check": "quest_reward_item:q_main_01_valen_awakening:pet_luma_fox",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=pet_luma_fox"
+      },
+      {
+        "check": "quest_map:q_side_01_first_upgrade",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=valen_bastion"
+      },
+      {
+        "check": "quest_giver:q_side_01_first_upgrade",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_blacksmith_garin"
+      },
+      {
+        "check": "quest_turnin:q_side_01_first_upgrade",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_blacksmith_garin"
+      },
+      {
+        "check": "quest_prereq:q_side_01_first_upgrade",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_01_valen_awakening"
+      },
+      {
+        "check": "quest_obj_monster:q_side_01_first_upgrade:goblin_scavenger",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=goblin_scavenger"
+      },
+      {
+        "check": "quest_reward_item:q_side_01_first_upgrade:acc_aether_pendant",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_aether_pendant"
+      },
+      {
+        "check": "quest_map:q_main_02_sylvara_call",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_main_02_sylvara_call",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_ranger_sylph"
+      },
+      {
+        "check": "quest_turnin:q_main_02_sylvara_call",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_ranger_sylph"
+      },
+      {
+        "check": "quest_prereq:q_main_02_sylvara_call",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_01_valen_awakening"
+      },
+      {
+        "check": "quest_obj_monster:q_main_02_sylvara_call:sylvan_stalker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=sylvan_stalker"
+      },
+      {
+        "check": "quest_obj_poi:q_main_02_sylvara_call:poi_mirror_shrine",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_mirror_shrine"
+      },
+      {
+        "check": "quest_reward_item:q_main_02_sylvara_call:wpn_sap_claymore",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_sap_claymore"
+      },
+      {
+        "check": "quest_map:q_side_02_corrupted_roots",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_side_02_corrupted_roots",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_botanist_finn"
+      },
+      {
+        "check": "quest_turnin:q_side_02_corrupted_roots",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_botanist_finn"
+      },
+      {
+        "check": "quest_prereq:q_side_02_corrupted_roots",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_02_sylvara_call"
+      },
+      {
+        "check": "quest_obj_monster:q_side_02_corrupted_roots:corrupted_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=corrupted_treant"
+      },
+      {
+        "check": "quest_reward_item:q_side_02_corrupted_roots:arm_sap_plate",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=arm_sap_plate"
+      },
+      {
+        "check": "quest_map:q_main_03_ember_seal",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=crypt_of_embers"
+      },
+      {
+        "check": "quest_giver:q_main_03_ember_seal",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_lost_scholar_vey"
+      },
+      {
+        "check": "quest_turnin:q_main_03_ember_seal",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_guild_captain_kael"
+      },
+      {
+        "check": "quest_prereq:q_main_03_ember_seal",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_side_01_first_upgrade"
+      },
+      {
+        "check": "quest_obj_monster:q_main_03_ember_seal:ember_skeleton",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=ember_skeleton"
+      },
+      {
+        "check": "quest_obj_monster:q_main_03_ember_seal:ash_cultist",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=ash_cultist"
+      },
+      {
+        "check": "quest_obj_monster:q_main_03_ember_seal:boss_ignis_cinder_king",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_ignis_cinder_king"
+      },
+      {
+        "check": "quest_reward_item:q_main_03_ember_seal:acc_ember_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_ember_ring"
+      },
+      {
+        "check": "quest_reward_item:q_main_03_ember_seal:wpn_crimson_fang",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_crimson_fang"
+      },
+      {
+        "check": "quest_reward_item:q_main_03_ember_seal:wing_brass_glider",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wing_brass_glider"
+      },
+      {
+        "check": "quest_map:q_main_04_frozen_wings",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_04_frozen_wings",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_commander_valerie"
+      },
+      {
+        "check": "quest_turnin:q_main_04_frozen_wings",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_jeweler_sora"
+      },
+      {
+        "check": "quest_prereq:q_main_04_frozen_wings",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_03_ember_seal"
+      },
+      {
+        "check": "quest_obj_monster:q_main_04_frozen_wings:frost_lancer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=frost_lancer"
+      },
+      {
+        "check": "quest_obj_monster:q_main_04_frozen_wings:crystal_golem",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=crystal_golem"
+      },
+      {
+        "check": "quest_reward_item:q_main_04_frozen_wings:wing_valkyrie_ember",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wing_valkyrie_ember"
+      },
+      {
+        "check": "quest_map:q_main_05_lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_05_lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_keeper_nea"
+      },
+      {
+        "check": "quest_turnin:q_main_05_lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_keeper_nea"
+      },
+      {
+        "check": "quest_prereq:q_main_05_lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_04_frozen_wings"
+      },
+      {
+        "check": "quest_obj_monster:q_main_05_lost_tower:clockwork_sentry",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=clockwork_sentry"
+      },
+      {
+        "check": "quest_obj_poi:q_main_05_lost_tower:poi_great_dial",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_great_dial"
+      },
+      {
+        "check": "quest_obj_monster:q_main_05_lost_tower:boss_hiberna_winter_regent",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hiberna_winter_regent"
+      },
+      {
+        "check": "quest_reward_item:q_main_05_lost_tower:acc_glacier_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_glacier_ring"
+      },
+      {
+        "check": "quest_reward_item:q_main_05_lost_tower:acc_broken_moon_pendant",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_broken_moon_pendant"
+      },
+      {
+        "check": "class_weapon:blade_vanguard",
+        "passed": true,
+        "severity": "error",
+        "detail": "arma=wpn_iron_greatsword"
+      },
+      {
+        "check": "class_wings:blade_vanguard",
+        "passed": true,
+        "severity": "error",
+        "detail": "asas=wing_valkyrie_ember"
+      },
+      {
+        "check": "class_skills_count:blade_vanguard",
+        "passed": true,
+        "severity": "error",
+        "detail": "3 skills cadastradas (mínimo 3)"
+      },
+      {
+        "check": "class_weapon:aether_arcanist",
+        "passed": true,
+        "severity": "error",
+        "detail": "arma=wpn_starlight_staff"
+      },
+      {
+        "check": "class_wings:aether_arcanist",
+        "passed": true,
+        "severity": "error",
+        "detail": "asas=wing_astral_seraph"
+      },
+      {
+        "check": "class_skills_count:aether_arcanist",
+        "passed": true,
+        "severity": "error",
+        "detail": "3 skills cadastradas (mínimo 3)"
+      },
+      {
+        "check": "class_weapon:sylvan_ranger",
+        "passed": true,
+        "severity": "error",
+        "detail": "arma=wpn_windsong_bow"
+      },
+      {
+        "check": "class_wings:sylvan_ranger",
+        "passed": true,
+        "severity": "error",
+        "detail": "asas=wing_emerald_gale"
+      },
+      {
+        "check": "class_skills_count:sylvan_ranger",
+        "passed": true,
+        "severity": "error",
+        "detail": "3 skills cadastradas (mínimo 3)"
+      },
+      {
+        "check": "class_weapon:rune_gunblade",
+        "passed": true,
+        "severity": "error",
+        "detail": "arma=wpn_chronos_gunblade"
+      },
+      {
+        "check": "class_wings:rune_gunblade",
+        "passed": true,
+        "severity": "error",
+        "detail": "asas=wing_clockwork_dawn"
+      },
+      {
+        "check": "class_skills_count:rune_gunblade",
+        "passed": true,
+        "severity": "error",
+        "detail": "3 skills cadastradas (mínimo 3)"
+      },
+      {
+        "check": "skill_class_valid:sk_twisting_slash",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=blade_vanguard"
+      },
+      {
+        "check": "skill_class_valid:sk_valen_leap",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=blade_vanguard"
+      },
+      {
+        "check": "skill_class_valid:sk_aether_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=blade_vanguard"
+      },
+      {
+        "check": "skill_class_valid:sk_evil_spirits_homage",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=aether_arcanist"
+      },
+      {
+        "check": "skill_class_valid:sk_meteor_bloom",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=aether_arcanist"
+      },
+      {
+        "check": "skill_class_valid:sk_blink_step",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=aether_arcanist"
+      },
+      {
+        "check": "skill_class_valid:sk_triple_shot",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=sylvan_ranger"
+      },
+      {
+        "check": "skill_class_valid:sk_vine_snare",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=sylvan_ranger"
+      },
+      {
+        "check": "skill_class_valid:sk_sylvara_hymn",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=sylvan_ranger"
+      },
+      {
+        "check": "skill_class_valid:sk_chrono_burst",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=rune_gunblade"
+      },
+      {
+        "check": "skill_class_valid:sk_turret_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=rune_gunblade"
+      },
+      {
+        "check": "skill_class_valid:sk_overdrive_arc",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=rune_gunblade"
+      },
+      {
+        "check": "gear_skill_links",
+        "passed": true,
+        "severity": "error",
+        "detail": "20 itens únicos e conjuntos mudam uma skill da própria classe"
+      },
+      {
+        "check": "monster_typical_slots",
+        "passed": true,
+        "severity": "error",
+        "detail": "Toda espécie tem a sua peça típica"
+      },
+      {
+        "check": "lore_npc_dialogue_coverage",
+        "passed": true,
+        "severity": "error",
+        "detail": "Todos os NPCs possuem diálogo"
+      },
+      {
+        "check": "lore_responses_match_choices",
+        "passed": true,
+        "severity": "error",
+        "detail": "Toda resposta pertence a uma opção"
+      },
+      {
+        "check": "economy_xp_monotonic",
+        "passed": true,
+        "severity": "error",
+        "detail": "Curva estritamente crescente com 50 níveis"
+      },
+      {
+        "check": "progression_skill_milestones",
+        "passed": true,
+        "severity": "error",
+        "detail": "Toda skill tem um marco"
+      },
+      {
+        "check": "progression_titles_reachable",
+        "passed": true,
+        "severity": "error",
+        "detail": "Todo título pode ser conquistado"
+      },
+      {
+        "check": "progression_oaths",
+        "passed": true,
+        "severity": "error",
+        "detail": "Cada classe tem os seus juramentos"
+      },
+      {
+        "check": "village_life_routines",
+        "passed": true,
+        "severity": "error",
+        "detail": "Todo morador tem fala e rotina dentro do mapa"
+      },
+      {
+        "check": "economy_forge_materials",
+        "passed": true,
+        "severity": "error",
+        "detail": "Todo material da forja existe e cai de algum monstro"
+      },
+      {
+        "check": "spawn_monster_valid:valen_bastion:slime_aether",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slime_aether"
+      },
+      {
+        "check": "spawn_monster_valid:valen_bastion:goblin_scavenger",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=goblin_scavenger"
+      },
+      {
+        "check": "spawn_monster_valid:sylvara_canopy:sylvan_stalker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=sylvan_stalker"
+      },
+      {
+        "check": "spawn_monster_valid:sylvara_canopy:corrupted_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=corrupted_treant"
+      },
+      {
+        "check": "spawn_monster_valid:frostspire_citadel:frost_lancer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=frost_lancer"
+      },
+      {
+        "check": "spawn_monster_valid:frostspire_citadel:crystal_golem",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=crystal_golem"
+      },
+      {
+        "check": "spawn_monster_valid:crypt_of_embers:ember_skeleton",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=ember_skeleton"
+      },
+      {
+        "check": "spawn_monster_valid:crypt_of_embers:ash_cultist",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=ash_cultist"
+      },
+      {
+        "check": "spawn_monster_valid:crypt_of_embers:forge_bonecaller",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=forge_bonecaller"
+      },
+      {
+        "check": "spawn_monster_valid:crypt_of_embers:boss_ignis_cinder_king",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_ignis_cinder_king"
+      },
+      {
+        "check": "spawn_monster_valid:lost_tower:crystal_golem",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=crystal_golem"
+      },
+      {
+        "check": "spawn_monster_valid:lost_tower:clockwork_sentry",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=clockwork_sentry"
+      },
+      {
+        "check": "spawn_monster_valid:lost_tower:frost_lancer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=frost_lancer"
+      },
+      {
+        "check": "spawn_monster_valid:lost_tower:boss_hiberna_winter_regent",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hiberna_winter_regent"
+      }
+    ]
+  }
+}

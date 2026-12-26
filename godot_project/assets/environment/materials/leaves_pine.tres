@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/leaves_wind.gdshader" id="1_48bes"]
+[ext_resource type="Texture2D" path="res://assets/environment/nature/Leaf_Pine_C.png" id="2_bhesf"]
+
+[resource]
+resource_name = "Leaves_Pine"
+render_priority = 0
+shader = ExtResource("1_48bes")
+shader_parameter/albedo_texture = ExtResource("2_bhesf")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/sway = 0.05
+shader_parameter/wind_speed = null

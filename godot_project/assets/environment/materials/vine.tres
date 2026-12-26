@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/leaves_wind.gdshader" id="1_6dulk"]
+[ext_resource type="Texture2D" path="res://assets/environment/village/T_VineLeaf_png.png" id="2_1wpyv"]
+
+[resource]
+resource_name = "MI_Vine"
+render_priority = 0
+shader = ExtResource("1_6dulk")
+shader_parameter/albedo_texture = ExtResource("2_1wpyv")
+shader_parameter/tint = Color(0.36, 0.63, 0.12, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/sway = 0.01
+shader_parameter/wind_speed = null

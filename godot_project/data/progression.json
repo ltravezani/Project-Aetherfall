@@ -1,0 +1,477 @@
+{
+  "_meta": {
+    "project": "Aetherfall: Crônicas de Valen",
+    "generated_by": "progression_agent",
+    "strategy_domain": "attributes_skill_ranks_masteries_titles",
+    "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
+    "generated_at": "2026-12-26T18:16:57.556020+00:00",
+    "schema_version": "1.0.0"
+  },
+  "data": {
+    "max_level": 50,
+    "attributes": {
+      "points_per_level": 3,
+      "cap_per_level": 2,
+      "primary_attack": 0.5,
+      "primary": {
+        "blade_vanguard": "str",
+        "aether_arcanist": "ene",
+        "sylvan_ranger": "agi",
+        "rune_gunblade": "str"
+      },
+      "list": [
+        {
+          "id": "str",
+          "name": "Força",
+          "note": "Dano crítico, e um pouco de ataque para qualquer classe",
+          "effects": {
+            "crit_damage": 0.003
+          },
+          "attack_other": 0.2
+        },
+        {
+          "id": "agi",
+          "name": "Agilidade",
+          "note": "Chance crítica e defesa",
+          "effects": {
+            "crit_chance": 0.0008,
+            "defense": 0.2
+          },
+          "attack_other": 0.0
+        },
+        {
+          "id": "vit",
+          "name": "Vitalidade",
+          "note": "Vida e defesa",
+          "effects": {
+            "health": 4.0,
+            "defense": 0.1
+          },
+          "attack_other": 0.0
+        },
+        {
+          "id": "ene",
+          "name": "Energia",
+          "note": "Dano das skills e ganho de recurso",
+          "effects": {
+            "skill_damage": 0.001,
+            "fury_gain": 0.003
+          },
+          "attack_other": 0.0
+        }
+      ]
+    },
+    "skills": {
+      "max_rank": 10,
+      "levels_per_point": 2,
+      "damage_per_rank": 0.03,
+      "milestone_rank": 5,
+      "final_cooldown": -0.1,
+      "list": {
+        "sk_twisting_slash": {
+          "milestone": "Um terceiro corte: 20% mais dano no total"
+        },
+        "sk_valen_leap": {
+          "milestone": "Atordoa por 2 s, em uma área maior"
+        },
+        "sk_aether_bastion": {
+          "milestone": "Ao acabar, o escudo explode e fere quem estiver perto",
+          "per_rank": {
+            "duration": 0.3,
+            "ratio": 0.01
+          },
+          "growth": "+0,3 s e +1% de escudo por nível"
+        },
+        "sk_evil_spirits_homage": {
+          "milestone": "Cada inimigo atingido devolve 3 de Mana, até 12 por onda"
+        },
+        "sk_meteor_bloom": {
+          "milestone": "O chão fica em chamas e fere mais três vezes"
+        },
+        "sk_blink_step": {
+          "milestone": "O ponto de partida explode e atordoa por 1 s",
+          "per_rank": {
+            "cooldown": -0.15
+          },
+          "growth": "-0,15 s de recarga por nível"
+        },
+        "sk_triple_shot": {
+          "milestone": "Cinco flechas em vez de três"
+        },
+        "sk_vine_snare": {
+          "milestone": "Prende por 3,5 s e as raízes ferem outra vez"
+        },
+        "sk_sylvara_hymn": {
+          "milestone": "Continua a curar 1% da vida por segundo, por 8 s",
+          "per_rank": {
+            "ratio": 0.008
+          },
+          "growth": "+0,8% de cura por nível"
+        },
+        "sk_chrono_burst": {
+          "milestone": "Um segundo disparo sai logo depois do primeiro"
+        },
+        "sk_turret_beacon": {
+          "milestone": "A torreta explode quando a pressão acaba"
+        },
+        "sk_overdrive_arc": {
+          "milestone": "Quem é atingido fica atordoado por 1 s"
+        }
+      }
+    },
+    "masteries": {
+      "levels_per_point": 2,
+      "weapon": {
+        "max_level": 10,
+        "damage_per_level": 0.005,
+        "forge_level": 5,
+        "forge_discount": 0.1,
+        "trail_level": 10
+      },
+      "bestiary": {
+        "damage": [
+          0.01,
+          0.02,
+          0.04
+        ]
+      },
+      "exploration": {
+        "valen_bastion": {
+          "stat": "gold",
+          "value": 0.1,
+          "text": "+10% de ouro"
+        },
+        "crypt_of_embers": {
+          "stat": "potion",
+          "value": 0.05,
+          "text": "+5% de cura das poções"
+        },
+        "sylvara_canopy": {
+          "stat": "speed",
+          "value": 0.03,
+          "text": "+3% de velocidade"
+        },
+        "frostspire_citadel": {
+          "stat": "fury_gain",
+          "value": 0.05,
+          "text": "+5% de ganho de recurso"
+        },
+        "lost_tower": {
+          "stat": "damage",
+          "value": 0.02,
+          "text": "+2% de dano"
+        }
+      }
+    },
+    "titles": [
+      {
+        "id": "ttl_orchard",
+        "name": "Sentinela do Pomar",
+        "kind": "kill",
+        "target": "slime_aether",
+        "count": 100,
+        "stat": "gold",
+        "value": 0.05,
+        "condition": "Derrotar 100: Slime Etéreo",
+        "bonus": "+5% de ouro"
+      },
+      {
+        "id": "ttl_raiders",
+        "name": "Terror dos Saqueadores",
+        "kind": "kill",
+        "target": "goblin_scavenger",
+        "count": 100,
+        "stat": "speed",
+        "value": 0.02,
+        "condition": "Derrotar 100: Goblin Saqueador",
+        "bonus": "+2% de velocidade"
+      },
+      {
+        "id": "ttl_embers",
+        "name": "Apaga-Brasas",
+        "kind": "kill",
+        "target": "ember_skeleton",
+        "count": 100,
+        "stat": "defense_ratio",
+        "value": 0.03,
+        "condition": "Derrotar 100: Esqueleto das Brasas",
+        "bonus": "+3% de defesa"
+      },
+      {
+        "id": "ttl_rites",
+        "name": "Cala-Rituais",
+        "kind": "kill",
+        "target": "ash_cultist",
+        "count": 100,
+        "stat": "fury_gain",
+        "value": 0.04,
+        "condition": "Derrotar 100: Cultista das Cinzas",
+        "bonus": "+4% de ganho de recurso"
+      },
+      {
+        "id": "ttl_webs",
+        "name": "Corta-Teias",
+        "kind": "kill",
+        "target": "sylvan_stalker",
+        "count": 100,
+        "stat": "crit_chance",
+        "value": 0.015,
+        "condition": "Derrotar 100: Espreitadora Rubra",
+        "bonus": "+1,5% de chance crítica"
+      },
+      {
+        "id": "ttl_nightmares",
+        "name": "Lenhador de Pesadelos",
+        "kind": "kill",
+        "target": "corrupted_treant",
+        "count": 40,
+        "stat": "health_ratio",
+        "value": 0.03,
+        "condition": "Derrotar 40: Ent Corrompido",
+        "bonus": "+3% de vida"
+      },
+      {
+        "id": "ttl_thaw",
+        "name": "Degelo",
+        "kind": "kill",
+        "target": "frost_lancer",
+        "count": 100,
+        "stat": "defense_ratio",
+        "value": 0.03,
+        "condition": "Derrotar 100: Lanceiro Gélido",
+        "bonus": "+3% de defesa"
+      },
+      {
+        "id": "ttl_crystal",
+        "name": "Racha-Cristal",
+        "kind": "kill",
+        "target": "crystal_golem",
+        "count": 40,
+        "stat": "health_ratio",
+        "value": 0.03,
+        "condition": "Derrotar 40: Golem de Cristal",
+        "bonus": "+3% de vida"
+      },
+      {
+        "id": "ttl_cinder",
+        "name": "Fim do Rei Cinza",
+        "kind": "kill",
+        "target": "boss_ignis_cinder_king",
+        "count": 1,
+        "stat": "damage",
+        "value": 0.02,
+        "condition": "Derrotar Ignis, o Rei Cinza",
+        "bonus": "+2% de dano"
+      },
+      {
+        "id": "ttl_winter",
+        "name": "Fim do Inverno",
+        "kind": "kill",
+        "target": "boss_hiberna_winter_regent",
+        "count": 1,
+        "stat": "defense_ratio",
+        "value": 0.04,
+        "condition": "Derrotar Hiberna, a Regente do Inverno",
+        "bonus": "+4% de defesa"
+      },
+      {
+        "id": "ttl_cold_blood",
+        "name": "Sangue Frio",
+        "kind": "counter",
+        "target": "ignis_no_potion",
+        "count": 1,
+        "stat": "potion",
+        "value": 0.05,
+        "condition": "Vencer Ignis sem usar poção",
+        "bonus": "+5% de cura das poções"
+      },
+      {
+        "id": "ttl_altar",
+        "name": "Guardião do Altar",
+        "kind": "counter",
+        "target": "altar",
+        "count": 3,
+        "stat": "fury_gain",
+        "value": 0.04,
+        "condition": "Vencer o desafio do altar da Cripta 3 vezes",
+        "bonus": "+4% de ganho de recurso"
+      },
+      {
+        "id": "ttl_anvil",
+        "name": "Mão de Bigorna",
+        "kind": "refine",
+        "target": "weapon",
+        "count": 10,
+        "stat": "damage",
+        "value": 0.02,
+        "condition": "Refinar uma arma até +10",
+        "bonus": "+2% de dano"
+      },
+      {
+        "id": "ttl_spark",
+        "name": "Faísca Eterna",
+        "kind": "refine",
+        "target": "weapon",
+        "count": 13,
+        "stat": "damage",
+        "value": 0.03,
+        "condition": "Refinar uma arma até +13",
+        "bonus": "+3% de dano"
+      },
+      {
+        "id": "ttl_brass_feet",
+        "name": "Pés de Latão",
+        "kind": "pois",
+        "target": "",
+        "count": 23,
+        "stat": "speed",
+        "value": 0.03,
+        "condition": "Visitar 23 lugares marcados nos mapas",
+        "bonus": "+3% de velocidade"
+      },
+      {
+        "id": "ttl_locks",
+        "name": "Caça-Trancas",
+        "kind": "chests",
+        "target": "",
+        "count": 12,
+        "stat": "gold",
+        "value": 0.05,
+        "condition": "Abrir 12 baús",
+        "bonus": "+5% de ouro"
+      },
+      {
+        "id": "ttl_bastion",
+        "name": "Voz do Bastião",
+        "kind": "quests",
+        "target": "",
+        "count": 6,
+        "stat": "xp",
+        "value": 0.03,
+        "condition": "Concluir 6 missões",
+        "bonus": "+3% de experiência"
+      },
+      {
+        "id": "ttl_hunter",
+        "name": "Lâmina de Aluguel",
+        "kind": "counter",
+        "target": "contracts",
+        "count": 5,
+        "stat": "gold",
+        "value": 0.05,
+        "condition": "Cumprir 5 contratos de caça do Capitão Kael",
+        "bonus": "+5% de ouro"
+      },
+      {
+        "id": "ttl_alarm",
+        "name": "Quem Atende ao Alarme",
+        "kind": "counter",
+        "target": "event",
+        "count": 6,
+        "stat": "speed",
+        "value": 0.02,
+        "condition": "Vencer 6 eventos dos mapas",
+        "bonus": "+2% de velocidade"
+      },
+      {
+        "id": "ttl_echo",
+        "name": "Ouvinte das Brasas",
+        "kind": "counter",
+        "target": "echo",
+        "count": 5,
+        "stat": "damage",
+        "value": 0.02,
+        "condition": "Vencer 5 ecos da Cripta",
+        "bonus": "+2% de dano"
+      }
+    ],
+    "oaths": {
+      "level": 20,
+      "classes": {
+        "blade_vanguard": [
+          {
+            "id": "oath_wall",
+            "name": "Muralha",
+            "note": "+6% de vida",
+            "stat": "health_ratio",
+            "value": 0.06
+          },
+          {
+            "id": "oath_execution",
+            "name": "Execução",
+            "note": "+6% de dano em quem está abaixo de 30% da vida",
+            "stat": "execute",
+            "value": 0.06
+          }
+        ],
+        "aether_arcanist": [
+          {
+            "id": "oath_spring",
+            "name": "Fonte Etérea",
+            "note": "+1,5 de mana por segundo",
+            "stat": "regen",
+            "value": 1.5
+          },
+          {
+            "id": "oath_rupture",
+            "name": "Ruptura",
+            "note": "+12% de dano crítico",
+            "stat": "crit_damage",
+            "value": 0.12
+          }
+        ],
+        "sylvan_ranger": [
+          {
+            "id": "oath_wind",
+            "name": "Passo do Vento",
+            "note": "A esquiva volta 0,2 s antes",
+            "stat": "dash",
+            "value": 0.2
+          },
+          {
+            "id": "oath_eye",
+            "name": "Olho Certeiro",
+            "note": "+3% de chance crítica",
+            "stat": "crit_chance",
+            "value": 0.03
+          }
+        ],
+        "rune_gunblade": [
+          {
+            "id": "oath_boiler",
+            "name": "Caldeira Extra",
+            "note": "A torreta dura mais 2 s",
+            "stat": "turret",
+            "value": 2.0
+          },
+          {
+            "id": "oath_edge",
+            "name": "Fio Rúnico",
+            "note": "+5% de dano no golpe comum",
+            "stat": "basic_damage",
+            "value": 0.05
+          }
+        ]
+      }
+    },
+    "contracts": {
+      "giver": "npc_guild_captain_kael",
+      "count": [
+        12,
+        20
+      ],
+      "elite_count": [
+        4,
+        7
+      ],
+      "gold_per_level": 35
+    },
+    "reset": {
+      "free_until": 10,
+      "attributes": 30,
+      "skills": 40,
+      "masteries": 30,
+      "oath": 60
+    }
+  }
+}

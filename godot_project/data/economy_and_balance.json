@@ -1,0 +1,640 @@
+{
+  "_meta": {
+    "project": "Aetherfall: Crônicas de Valen",
+    "generated_by": "economy_balance_agent",
+    "strategy_domain": "xp_curve_drops_and_upgrades",
+    "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
+    "generated_at": "2026-12-26T18:16:57.555311+00:00",
+    "schema_version": "1.0.0"
+  },
+  "data": {
+    "xp_curve": [
+      {
+        "level": 1,
+        "xp_to_next": 100,
+        "recommended_power": 28
+      },
+      {
+        "level": 2,
+        "xp_to_next": 313,
+        "recommended_power": 37
+      },
+      {
+        "level": 3,
+        "xp_to_next": 612,
+        "recommended_power": 45
+      },
+      {
+        "level": 4,
+        "xp_to_next": 984,
+        "recommended_power": 54
+      },
+      {
+        "level": 5,
+        "xp_to_next": 1423,
+        "recommended_power": 62
+      },
+      {
+        "level": 6,
+        "xp_to_next": 1922,
+        "recommended_power": 71
+      },
+      {
+        "level": 7,
+        "xp_to_next": 2479,
+        "recommended_power": 79
+      },
+      {
+        "level": 8,
+        "xp_to_next": 3090,
+        "recommended_power": 88
+      },
+      {
+        "level": 9,
+        "xp_to_next": 3754,
+        "recommended_power": 96
+      },
+      {
+        "level": 10,
+        "xp_to_next": 4466,
+        "recommended_power": 105
+      },
+      {
+        "level": 11,
+        "xp_to_next": 5227,
+        "recommended_power": 113
+      },
+      {
+        "level": 12,
+        "xp_to_next": 6034,
+        "recommended_power": 122
+      },
+      {
+        "level": 13,
+        "xp_to_next": 6886,
+        "recommended_power": 130
+      },
+      {
+        "level": 14,
+        "xp_to_next": 7782,
+        "recommended_power": 139
+      },
+      {
+        "level": 15,
+        "xp_to_next": 8720,
+        "recommended_power": 147
+      },
+      {
+        "level": 16,
+        "xp_to_next": 9700,
+        "recommended_power": 156
+      },
+      {
+        "level": 17,
+        "xp_to_next": 10721,
+        "recommended_power": 164
+      },
+      {
+        "level": 18,
+        "xp_to_next": 11781,
+        "recommended_power": 173
+      },
+      {
+        "level": 19,
+        "xp_to_next": 12880,
+        "recommended_power": 181
+      },
+      {
+        "level": 20,
+        "xp_to_next": 14018,
+        "recommended_power": 190
+      },
+      {
+        "level": 21,
+        "xp_to_next": 15193,
+        "recommended_power": 198
+      },
+      {
+        "level": 22,
+        "xp_to_next": 16405,
+        "recommended_power": 207
+      },
+      {
+        "level": 23,
+        "xp_to_next": 17654,
+        "recommended_power": 215
+      },
+      {
+        "level": 24,
+        "xp_to_next": 18938,
+        "recommended_power": 224
+      },
+      {
+        "level": 25,
+        "xp_to_next": 20258,
+        "recommended_power": 232
+      },
+      {
+        "level": 26,
+        "xp_to_next": 21612,
+        "recommended_power": 241
+      },
+      {
+        "level": 27,
+        "xp_to_next": 23001,
+        "recommended_power": 249
+      },
+      {
+        "level": 28,
+        "xp_to_next": 24423,
+        "recommended_power": 258
+      },
+      {
+        "level": 29,
+        "xp_to_next": 25879,
+        "recommended_power": 266
+      },
+      {
+        "level": 30,
+        "xp_to_next": 27368,
+        "recommended_power": 275
+      },
+      {
+        "level": 31,
+        "xp_to_next": 28889,
+        "recommended_power": 283
+      },
+      {
+        "level": 32,
+        "xp_to_next": 30443,
+        "recommended_power": 292
+      },
+      {
+        "level": 33,
+        "xp_to_next": 32029,
+        "recommended_power": 300
+      },
+      {
+        "level": 34,
+        "xp_to_next": 33646,
+        "recommended_power": 309
+      },
+      {
+        "level": 35,
+        "xp_to_next": 35294,
+        "recommended_power": 317
+      },
+      {
+        "level": 36,
+        "xp_to_next": 36974,
+        "recommended_power": 326
+      },
+      {
+        "level": 37,
+        "xp_to_next": 38684,
+        "recommended_power": 334
+      },
+      {
+        "level": 38,
+        "xp_to_next": 40424,
+        "recommended_power": 343
+      },
+      {
+        "level": 39,
+        "xp_to_next": 42194,
+        "recommended_power": 351
+      },
+      {
+        "level": 40,
+        "xp_to_next": 43994,
+        "recommended_power": 360
+      },
+      {
+        "level": 41,
+        "xp_to_next": 45824,
+        "recommended_power": 368
+      },
+      {
+        "level": 42,
+        "xp_to_next": 47682,
+        "recommended_power": 377
+      },
+      {
+        "level": 43,
+        "xp_to_next": 49570,
+        "recommended_power": 385
+      },
+      {
+        "level": 44,
+        "xp_to_next": 51486,
+        "recommended_power": 394
+      },
+      {
+        "level": 45,
+        "xp_to_next": 53431,
+        "recommended_power": 402
+      },
+      {
+        "level": 46,
+        "xp_to_next": 55405,
+        "recommended_power": 411
+      },
+      {
+        "level": 47,
+        "xp_to_next": 57406,
+        "recommended_power": 419
+      },
+      {
+        "level": 48,
+        "xp_to_next": 59435,
+        "recommended_power": 428
+      },
+      {
+        "level": 49,
+        "xp_to_next": 61492,
+        "recommended_power": 436
+      },
+      {
+        "level": 50,
+        "xp_to_next": 63577,
+        "recommended_power": 445
+      }
+    ],
+    "materials": [
+      {
+        "id": "mat_aether_dust",
+        "name": "Pó etéreo básico",
+        "color_hex": "#8BE9FF"
+      },
+      {
+        "id": "gem_bless",
+        "name": "Joia da Bênção",
+        "color_hex": "#6EA8FF"
+      },
+      {
+        "id": "gem_soul",
+        "name": "Joia da Alma",
+        "color_hex": "#5EEAD4"
+      },
+      {
+        "id": "gem_chaos",
+        "name": "Joia do Caos",
+        "color_hex": "#C084FC"
+      },
+      {
+        "id": "mat_star_crystal",
+        "name": "Cristal Estelar",
+        "color_hex": "#FDE68A"
+      },
+      {
+        "id": "mat_cinder_core",
+        "name": "Núcleo do Rei Cinza",
+        "color_hex": "#FB7185"
+      },
+      {
+        "id": "mat_protection",
+        "name": "Amuleto de Proteção",
+        "color_hex": "#F5F5F4"
+      }
+    ],
+    "upgrade_table": [
+      {
+        "target_upgrade": "+1",
+        "success_rate": 1.0,
+        "gold_cost": 150,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.09
+      },
+      {
+        "target_upgrade": "+2",
+        "success_rate": 1.0,
+        "gold_cost": 300,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.18
+      },
+      {
+        "target_upgrade": "+3",
+        "success_rate": 1.0,
+        "gold_cost": 450,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.27
+      },
+      {
+        "target_upgrade": "+4",
+        "success_rate": 1.0,
+        "gold_cost": 600,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.36
+      },
+      {
+        "target_upgrade": "+5",
+        "success_rate": 1.0,
+        "gold_cost": 750,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.45
+      },
+      {
+        "target_upgrade": "+6",
+        "success_rate": 1.0,
+        "gold_cost": 900,
+        "material": "Joia da Bênção (ou pó etéreo básico)",
+        "material_options": [
+          [
+            "mat_aether_dust",
+            "gem_bless"
+          ]
+        ],
+        "fail_penalty": "nenhuma",
+        "power_multiplier": 1.54
+      },
+      {
+        "target_upgrade": "+7",
+        "success_rate": 0.85,
+        "gold_cost": 3150,
+        "material": "Joia da Alma",
+        "material_options": [
+          [
+            "gem_soul"
+          ]
+        ],
+        "fail_penalty": "mantém nível (sem perda total no modo offline amigável)",
+        "power_multiplier": 1.63
+      },
+      {
+        "target_upgrade": "+8",
+        "success_rate": 0.75,
+        "gold_cost": 3600,
+        "material": "Joia da Alma",
+        "material_options": [
+          [
+            "gem_soul"
+          ]
+        ],
+        "fail_penalty": "mantém nível (sem perda total no modo offline amigável)",
+        "power_multiplier": 1.72
+      },
+      {
+        "target_upgrade": "+9",
+        "success_rate": 0.65,
+        "gold_cost": 4050,
+        "material": "Joia da Alma",
+        "material_options": [
+          [
+            "gem_soul"
+          ]
+        ],
+        "fail_penalty": "mantém nível (sem perda total no modo offline amigável)",
+        "power_multiplier": 1.81
+      },
+      {
+        "target_upgrade": "+10",
+        "success_rate": 0.6,
+        "gold_cost": 11000,
+        "material": "Joia do Caos + Cristal Estelar",
+        "material_options": [
+          [
+            "gem_chaos"
+          ],
+          [
+            "mat_star_crystal"
+          ]
+        ],
+        "fail_penalty": "reduz 1 nível (evitável com Amuleto de Proteção)",
+        "power_multiplier": 1.9
+      },
+      {
+        "target_upgrade": "+11",
+        "success_rate": 0.52,
+        "gold_cost": 12100,
+        "material": "Joia do Caos + Cristal Estelar",
+        "material_options": [
+          [
+            "gem_chaos"
+          ],
+          [
+            "mat_star_crystal"
+          ]
+        ],
+        "fail_penalty": "reduz 1 nível (evitável com Amuleto de Proteção)",
+        "power_multiplier": 1.99
+      },
+      {
+        "target_upgrade": "+12",
+        "success_rate": 0.44,
+        "gold_cost": 13200,
+        "material": "Joia do Caos + Cristal Estelar",
+        "material_options": [
+          [
+            "gem_chaos"
+          ],
+          [
+            "mat_star_crystal"
+          ]
+        ],
+        "fail_penalty": "reduz 1 nível (evitável com Amuleto de Proteção)",
+        "power_multiplier": 2.08
+      },
+      {
+        "target_upgrade": "+13",
+        "success_rate": 0.4,
+        "gold_cost": 28600,
+        "material": "Núcleo do Rei Cinza + Joia do Caos",
+        "material_options": [
+          [
+            "mat_cinder_core"
+          ],
+          [
+            "gem_chaos"
+          ]
+        ],
+        "fail_penalty": "reduz 2 níveis (evitável com Amuleto de Proteção)",
+        "power_multiplier": 2.17
+      },
+      {
+        "target_upgrade": "+14",
+        "success_rate": 0.33,
+        "gold_cost": 30800,
+        "material": "Núcleo do Rei Cinza + Joia do Caos",
+        "material_options": [
+          [
+            "mat_cinder_core"
+          ],
+          [
+            "gem_chaos"
+          ]
+        ],
+        "fail_penalty": "reduz 2 níveis (evitável com Amuleto de Proteção)",
+        "power_multiplier": 2.26
+      },
+      {
+        "target_upgrade": "+15",
+        "success_rate": 0.26,
+        "gold_cost": 33000,
+        "material": "Núcleo do Rei Cinza + Joia do Caos",
+        "material_options": [
+          [
+            "mat_cinder_core"
+          ],
+          [
+            "gem_chaos"
+          ]
+        ],
+        "fail_penalty": "reduz 2 níveis (evitável com Amuleto de Proteção)",
+        "power_multiplier": 2.35
+      }
+    ],
+    "drop_tables": {
+      "normal_monster": {
+        "gold_chance": 0.72,
+        "potion_chance": 0.04,
+        "equipment_chance": 0.14,
+        "unique_chance": 0.0015,
+        "rarity_weights": {
+          "normal": 0.58,
+          "magic": 0.28,
+          "rare": 0.1,
+          "excellent": 0.035,
+          "ancient": 0.005
+        },
+        "material_chances": {
+          "mat_aether_dust": 0.45,
+          "gem_bless": 0.06,
+          "gem_soul": 0.03,
+          "gem_chaos": 0.012,
+          "mat_star_crystal": 0.012,
+          "mat_protection": 0.008
+        }
+      },
+      "elite_monster": {
+        "gold_chance": 1.0,
+        "potion_chance": 0.12,
+        "equipment_chance": 0.48,
+        "unique_chance": 0.03,
+        "rarity_weights": {
+          "normal": 0.2,
+          "magic": 0.34,
+          "rare": 0.28,
+          "excellent": 0.14,
+          "ancient": 0.04
+        },
+        "material_chances": {
+          "mat_aether_dust": 0.8,
+          "gem_bless": 0.25,
+          "gem_soul": 0.15,
+          "gem_chaos": 0.08,
+          "mat_star_crystal": 0.08,
+          "mat_protection": 0.04
+        }
+      },
+      "boss_ignis_cinder_king": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 3,
+        "equipment_rolls": 3,
+        "unique_chance": 0.35,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.05,
+          "rare": 0.35,
+          "excellent": 0.4,
+          "ancient": 0.2
+        },
+        "featured_drops": [
+          "wpn_crimson_fang",
+          "acc_ember_ring",
+          "arm_valen_plate"
+        ],
+        "material_chances": {
+          "mat_cinder_core": 1.0,
+          "gem_chaos": 0.6,
+          "mat_star_crystal": 0.4,
+          "mat_protection": 0.25
+        }
+      },
+      "boss_hiberna_winter_regent": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 5,
+        "equipment_rolls": 4,
+        "unique_chance": 0.5,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.25,
+          "excellent": 0.45,
+          "ancient": 0.3
+        },
+        "featured_drops": [
+          "acc_glacier_ring",
+          "acc_broken_moon_pendant",
+          "acc_living_crystal_earrings"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 0.85,
+          "mat_protection": 0.5,
+          "mat_cinder_core": 0.35
+        }
+      }
+    },
+    "mounts": [
+      {
+        "id": "mnt_brass_steed",
+        "name": "Corcel de Latão",
+        "price": 2500,
+        "level": 8,
+        "speed": 0.45,
+        "text": "O modelo do estábulo do Bastião: caldeira pequena, coração teimoso."
+      },
+      {
+        "id": "mnt_steam_stag",
+        "name": "Cervo a Vapor",
+        "price": 12000,
+        "level": 18,
+        "speed": 0.6,
+        "text": "Feito para as trilhas de Sylvara. Os galhos acendem quando ele corre."
+      },
+      {
+        "id": "mnt_winter_courser",
+        "name": "Corcel do Inverno",
+        "price": 0,
+        "level": 26,
+        "speed": 0.75,
+        "text": "Só atende a quem venceu a dona da Torre Perdida."
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeons/crypt_of_embers.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/map_base.tscn" id="base"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.05, 0.025, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.55, 0.68, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 3
+glow_enabled = true
+glow_hdr_threshold = 0.9
+adjustment_enabled = true
+adjustment_saturation = 1.0
+fog_enabled = true
+fog_light_color = Color(0.3, 0.1, 0.13, 1)
+fog_density = 0.007
+
+[sub_resource type="ParticleProcessMaterial" id="ember_process"]
+emission_shape = 3
+emission_box_extents = Vector3(16, 4, 16)
+direction = Vector3(0.2, 1, 0.1)
+spread = 40.0
+initial_velocity_min = 0.2
+initial_velocity_max = 1.1
+gravity = Vector3(0, 0, 0)
+turbulence_enabled = true
+turbulence_noise_strength = 0.4
+
+[sub_resource type="StandardMaterial3D" id="ember_material"]
+shading_mode = 0
+billboard_mode = 3
+transparency = 1
+albedo_color = Color(1, 0.5, 0.16, 0.9)
+
+[sub_resource type="SphereMesh" id="ember_mesh"]
+material = SubResource("ember_material")
+radius = 0.03
+height = 0.06
+radial_segments = 4
+rings = 2
+
+[node name="CryptOfEmbers" instance=ExtResource("base")]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_edit_mode = 0
+rotation = Vector3(-0.95, 0.7, 0)
+light_color = Color(0.86, 0.82, 1, 1)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 104)
+
+[node name="Embers" type="GPUParticles3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+amount = 60
+lifetime = 7.0
+preprocess = 7.0
+local_coords = false
+visibility_aabb = AABB(-24, -8, -24, 48, 16, 48)
+process_material = SubResource("ember_process")
+draw_pass_1 = SubResource("ember_mesh")

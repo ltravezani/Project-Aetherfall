@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/leaves_wind.gdshader" id="1_ve7ff"]
+[ext_resource type="Texture2D" path="res://assets/environment/nature/Leaves_NormalTree_C.png" id="2_sah01"]
+
+[resource]
+resource_name = "Leaves_TwistedTree"
+render_priority = 0
+shader = ExtResource("1_ve7ff")
+shader_parameter/albedo_texture = ExtResource("2_sah01")
+shader_parameter/tint = Color(0.86, 1, 0.9, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/sway = 0.04
+shader_parameter/wind_speed = null

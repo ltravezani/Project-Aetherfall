@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/leaves_wind.gdshader" id="1_uxado"]
+[ext_resource type="Texture2D" path="res://assets/environment/props/T_Trim_Cloth_BaseColor.png" id="2_k26uh"]
+
+[resource]
+resource_name = "MI_Banner"
+render_priority = 0
+shader = ExtResource("1_uxado")
+shader_parameter/albedo_texture = ExtResource("2_k26uh")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/sway = 0.05
+shader_parameter/wind_speed = null

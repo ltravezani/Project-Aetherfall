@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/leaves_wind.gdshader" id="1_wlsoh"]
+[ext_resource type="Texture2D" path="res://assets/environment/nature/Leaves_NormalTree_C.png" id="2_c6axo"]
+
+[resource]
+resource_name = "Leaves_NormalTree"
+render_priority = 0
+shader = ExtResource("1_wlsoh")
+shader_parameter/albedo_texture = ExtResource("2_c6axo")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/alpha_cut = null
+shader_parameter/sway = 0.06
+shader_parameter/wind_speed = null

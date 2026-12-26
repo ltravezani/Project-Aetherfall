@@ -1,0 +1,431 @@
+{
+  "_meta": {
+    "project": "Aetherfall: Crônicas de Valen",
+    "generated_by": "narrative_lore_agent",
+    "strategy_domain": "lore_factions_and_dialogues",
+    "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
+    "generated_at": "2026-12-26T18:16:57.554496+00:00",
+    "schema_version": "1.0.0"
+  },
+  "data": {
+    "world_name": "Continente de Valen",
+    "title": "Aetherfall: Crônicas de Valen",
+    "premise": "Há séculos, a Queda do Coração Etéreo espalhou cristais luminosos por Valen, criando florestas radiantes, cidadelas de gelo e grandes reinos prósperos. Agora, fendas abissais reabrem antigas criptas como a Cripta das Brasas, ameaçando corromper os cristais.",
+    "factions": [
+      {
+        "id": "order_of_valen",
+        "name": "Ordem do Bastião",
+        "theme": "Protetores dourados e forjadores do Bastião de Valen"
+      },
+      {
+        "id": "sylvara_wardens",
+        "name": "Guardiões de Sylvara",
+        "theme": "Arqueiros e botânicos dedicados à Árvore-Mãe"
+      },
+      {
+        "id": "frost_conclave",
+        "name": "Conclave Ártico",
+        "theme": "Estudiosos de runas e criadores de asas cristalinas"
+      },
+      {
+        "id": "cinder_cult",
+        "name": "Culto das Cinzas",
+        "theme": "Facção antagonista liderada por Ignis, o Rei Cinza"
+      }
+    ],
+    "npc_dialogues": {
+      "npc_blacksmith_garin": {
+        "npc_name": "Garin, o Ferreiro Etéreo",
+        "map_id": "valen_bastion",
+        "role": "blacksmith_upgrade",
+        "greeting": "Sinta o calor desta forja! Traga seus cristais etéreos e farei sua arma cantar até +15.",
+        "choices": [
+          "Forjar / Refinar (+0 a +15)",
+          "Consertar equipamento",
+          "Ouvir rumores da Cripta"
+        ],
+        "responses": {
+          "Ouvir rumores da Cripta": "Dizem que as brasas da Cripta nunca se apagam. Meu avô forjou o selo da entrada, e na semana passada eu o ouvi estalar."
+        },
+        "closing_choices": []
+      },
+      "npc_merchant_lyra": {
+        "npc_name": "Lyra, Mercadora Ambulante",
+        "map_id": "valen_bastion",
+        "role": "general_shop",
+        "greeting": "Trago provisões de Sylvara e da Cidadela! Poções frescas, pergaminhos de retorno e bugigangas raras.",
+        "choices": [
+          "Abrir loja",
+          "Vender itens da mochila",
+          "Fechar"
+        ],
+        "responses": {},
+        "closing_choices": [
+          "Fechar"
+        ]
+      },
+      "npc_guild_captain_kael": {
+        "npc_name": "Capitão Kael",
+        "map_id": "valen_bastion",
+        "role": "main_quest_giver",
+        "greeting": "As fendas abissais voltaram a tremer perto de Valen. Preciso de aventureiros que aguentem a linha de frente.",
+        "choices": [
+          "Aceitar missão principal",
+          "Ver mural de caçadas",
+          "Perguntar sobre os cristais"
+        ],
+        "responses": {
+          "Perguntar sobre os cristais": "Há séculos, a Queda do Coração Etéreo espalhou cristais luminosos por Valen, criando florestas radiantes, cidadelas de gelo e grandes reinos prósperos. Agora, fendas abissais reabrem antigas criptas como a Cripta das Brasas, ameaçando corromper os cristais."
+        },
+        "closing_choices": []
+      },
+      "npc_alchemist_mirelle": {
+        "npc_name": "Mirelle, Alquimista",
+        "map_id": "valen_bastion",
+        "role": "potions_and_buffs",
+        "greeting": "Cuidado com o frasco azul, ele morde! A água desta fonte é a melhor base para poções de Valen.",
+        "choices": [
+          "Comprar poções",
+          "Receber bênção",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "O Jardim da Fonte nasceu onde caiu um estilhaço do Coração Etéreo. As flores aqui nunca murcham."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_stable_toren": {
+        "npc_name": "Toren, Mestre de Montarias",
+        "map_id": "valen_bastion",
+        "role": "mounts_and_pets",
+        "greeting": "Shhh, devagar. Os animais sentem quando as fendas tremem, e hoje eles não dormiram.",
+        "choices": [
+          "Ver montarias e pets",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "O Estábulo Leste já abrigou cem cavalos da Ordem do Bastião. Hoje cuido dos poucos que voltaram."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_archivist_elena": {
+        "npc_name": "Elena, Cronista",
+        "map_id": "valen_bastion",
+        "role": "lore_and_bestiary",
+        "greeting": "Um rosto novo! Sente-se, viajante. Cada pessoa que passa por Valen deixa uma página para eu escrever.",
+        "choices": [
+          "Consultar bestiário",
+          "Perguntar sobre os cristais",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Perguntar sobre os cristais": "Há séculos, a Queda do Coração Etéreo espalhou cristais luminosos por Valen, criando florestas radiantes, cidadelas de gelo e grandes reinos prósperos. Agora, fendas abissais reabrem antigas criptas como a Cripta das Brasas, ameaçando corromper os cristais.",
+          "Sobre este lugar": "Esta é a Biblioteca Aberta. Quem tem teto tem dono, e o conhecimento de Valen não tem nenhum."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_warehouse_bram": {
+        "npc_name": "Bram, Guardião do Baú",
+        "map_id": "valen_bastion",
+        "role": "stash_vault",
+        "greeting": "Nada entra e nada sai do meu cofre sem eu anotar. Nem poeira.",
+        "choices": [
+          "Abrir baú",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "O Mercado Central abre antes do sol. Se procura preço bom, fale com a Lyra. Se procura segurança, fale comigo."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_sentinel_rui": {
+        "npc_name": "Sentinela Rui",
+        "map_id": "valen_bastion",
+        "role": "dungeon_gatekeeper",
+        "greeting": "Alto! Daqui para o norte é o Bosque de Sylvara. Não siga sozinho sem uma boa lâmina.",
+        "choices": [
+          "Pedir passagem",
+          "Ouvir rumores da Cripta",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Ouvir rumores da Cripta": "Fica a nordeste, depois do Pomar Invadido. À noite dá para ver a fumaça saindo da fenda.",
+          "Sobre este lugar": "O Portão Norte nunca caiu. Pretendo manter assim no meu turno."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_ranger_sylph": {
+        "npc_name": "Sylph, Capitã dos Guardiões",
+        "map_id": "sylvara_canopy",
+        "role": "zone_quest_giver",
+        "greeting": "O Bosque de Sylvara está inquieto. As teias rubras avançam mais perto da Árvore-Mãe a cada noite.",
+        "choices": [
+          "Curar e salvar checkpoint",
+          "Informações sobre o Santuário",
+          "Sobre este lugar",
+          "Até breve"
+        ],
+        "responses": {
+          "Informações sobre o Santuário": "Fica a noroeste, depois da Árvore-Mãe. A água de lá é um espelho desde a Queda. Há uma semana ela parou de refletir as estrelas, e quero saber por quê.",
+          "Sobre este lugar": "O Acampamento dos Arqueiros vigia a estrada de Valen. Dormimos em turnos e ninguém dorme bem."
+        },
+        "closing_choices": [
+          "Até breve"
+        ]
+      },
+      "npc_botanist_finn": {
+        "npc_name": "Finn, Botânico",
+        "map_id": "sylvara_canopy",
+        "role": "gathering_and_quests",
+        "greeting": "Encoste a mão no tronco. Sentiu? A seiva da Árvore-Mãe pulsa como um coração, só que um pouco mais rápido do que deveria.",
+        "choices": [
+          "Receber bênção",
+          "Sobre as raízes corrompidas",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre as raízes corrompidas": "Alguém enterrou engrenagens de ferro negro no Anfiteatro, a sudoeste. As árvores de lá beberam o óleo e acordaram zangadas.",
+          "Sobre este lugar": "A Árvore-Mãe brotou no dia da Queda, em volta de um estilhaço do Coração Etéreo. Os canos de latão são meus: eles só levam a seiva até as mudas."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_smith_lirael": {
+        "npc_name": "Lirael, Armeira Élfica",
+        "map_id": "sylvara_canopy",
+        "role": "equipment_vendor",
+        "greeting": "Em Valen batem no aço. Aqui eu escuto a madeira e só depois acendo a caldeira. Trouxe algo para refinar?",
+        "choices": [
+          "Forjar / Refinar (+0 a +15)",
+          "Vender itens da mochila",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "Cada lanterna desta ponte tem o nome de um guardião que atravessou o rio e não voltou. Eu mantenho todas acesas."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_spirit_ora": {
+        "npc_name": "Oráculo Ora",
+        "map_id": "sylvara_canopy",
+        "role": "shrine_blessing",
+        "greeting": "A água mostra quem você é. Às vezes ela demora, porque também está decidindo.",
+        "choices": [
+          "Receber bênção",
+          "Quem afundou as runas?",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Quem afundou as runas?": "Mãos com cheiro de cinza. O Culto quis cegar o Santuário para que Sylvara não visse Ignis acordar.",
+          "Sobre este lugar": "Aqui a lua desce para beber. Ande devagar pela margem, ela é tímida."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_scout_dario": {
+        "npc_name": "Batedor Dario",
+        "map_id": "sylvara_canopy",
+        "role": "dungeon_messenger",
+        "greeting": "Pssiu. Este atalho sai dentro da Cripta das Brasas, lá embaixo. Subir a escada foi fácil, difícil foi parar de tremer.",
+        "choices": [
+          "Comprar poções",
+          "Ouvir rumores da Cripta",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Ouvir rumores da Cripta": "Os cultistas chegam por baixo e soltam as aranhas por cima. Aquelas pernas de latão não nasceram em ovo nenhum.",
+          "Sobre este lugar": "A Entrada do Abismo era uma mina de cristal. Os mineiros saíram correndo e deixaram até o almoço."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_commander_valerie": {
+        "npc_name": "Comandante Valerie",
+        "map_id": "frostspire_citadel",
+        "role": "zone_quest_giver",
+        "greeting": "Se o frio não te quebrar, os golens da Cidadela vão tentar. Mantenha-se perto dos braseiros!",
+        "choices": [
+          "Curar e salvar checkpoint",
+          "Qual é a ameaça da Torre?",
+          "Sobre este lugar",
+          "Sair"
+        ],
+        "responses": {
+          "Qual é a ameaça da Torre?": "Os lanceiros eram a nossa guarnição. A Torre os chamou uma noite, e na manhã seguinte eles marchavam para o outro lado.",
+          "Sobre este lugar": "A Muralha dos Braseiros nunca apagou. Queimamos carvão, móveis e uma vez o piano do capitão."
+        },
+        "closing_choices": [
+          "Sair"
+        ]
+      },
+      "npc_jeweler_sora": {
+        "npc_name": "Sora, Lapidadora Rúnica",
+        "map_id": "frostspire_citadel",
+        "role": "wing_and_gem_crafter",
+        "greeting": "Asa boa não se costura, se lapida. Uma pena de cristal por vez, e nenhuma pode cantar desafinada.",
+        "choices": [
+          "Vender itens da mochila",
+          "Como nascem as asas?",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Como nascem as asas?": "O núcleo de um golem canta em uma nota só. Quando junto quatro na mesma nota, o cristal esquece que é pedra e quer voar.",
+          "Sobre este lugar": "A Catedral Cristalina cresceu sozinha, uma coluna por inverno. Eu só varro o chão."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_smith_borin": {
+        "npc_name": "Borin, Forjador Ártico",
+        "map_id": "frostspire_citadel",
+        "role": "blacksmith_upgrade",
+        "greeting": "Fogo eu tenho, bigorna também. O que falta aqui é dedo que não congele. Mostre logo esse aço!",
+        "choices": [
+          "Forjar / Refinar (+0 a +15)",
+          "Comprar poções",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "Esta forja bebe vapor da montanha. Se a caldeira apitar duas vezes, corra. Se apitar três, já não adianta."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_hermit_kuro": {
+        "npc_name": "Eremita Kuro",
+        "map_id": "frostspire_citadel",
+        "role": "hidden_quest_giver",
+        "greeting": "Shh. Os lanceiros marcham em círculos sobre o gelo. Conte os passos deles, e eles nunca vão contar os seus.",
+        "choices": [
+          "Receber bênção",
+          "O que há sob o gelo?",
+          "Despedir-se"
+        ],
+        "responses": {
+          "O que há sob o gelo?": "Um exército inteiro, em pé, de olhos abertos. O gelo não os matou. Só pediu que esperassem."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_keeper_nea": {
+        "npc_name": "Guardiã Nea",
+        "map_id": "frostspire_citadel",
+        "role": "portal_master",
+        "greeting": "A porta da Torre só reconhece quem já ouviu o gelo cantar. Enquanto a Sora não lhe der asas, ela nem vai olhar para você.",
+        "choices": [
+          "O que há na Torre?",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "O que há na Torre?": "Alguém que manda no inverno. Quando você subir, vá com amigos e com fogo.",
+          "Sobre este lugar": "São mil degraus até a porta. Os cem primeiros são de pedra, os outros são de teimosia."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_lost_scholar_vey": {
+        "npc_name": "Erudito Vey",
+        "map_id": "crypt_of_embers",
+        "role": "dungeon_quest_and_lore",
+        "greeting": "Não acredito... outro ser vivo aqui embaixo! Ignis despertou há três dias e trancou os selos da Cripta.",
+        "choices": [
+          "Como quebro os selos?",
+          "Curar e salvar checkpoint",
+          "Seguir adiante"
+        ],
+        "responses": {
+          "Como quebro os selos?": "Um selo vive nos esqueletos do corredor, o outro nos cultistas do altar. Derrote dez dos primeiros e seis dos segundos. E olhe para o chão: quando ele brilhar, saia de cima."
+        },
+        "closing_choices": [
+          "Seguir adiante"
+        ]
+      },
+      "npc_ghost_peddler_ren": {
+        "npc_name": "Mercador Espectral Ren",
+        "map_id": "crypt_of_embers",
+        "role": "emergency_merchant",
+        "greeting": "Não se assuste, morto também paga imposto. Tenho poções frescas, ou quase. Aqui embaixo ninguém confere a validade.",
+        "choices": [
+          "Comprar poções",
+          "Vender itens da mochila",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "O Salão das Correntes prendia reis. Agora prende só o altar. Se tocar nele, os cultistas vêm todos de uma vez, mas a relíquia vale o susto."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      },
+      "npc_clockmaker_isidro": {
+        "npc_name": "Relojoeiro Isidro",
+        "map_id": "lost_tower",
+        "role": "dungeon_quest_and_lore",
+        "greeting": "Sessenta e um, sessenta e dois... Perdão. Conto os segundos desde que o relógio parou. Já são quatrocentos anos, e eu errei uma vez.",
+        "choices": [
+          "Como solto os contrapesos?",
+          "Quem é Hiberna?",
+          "Curar e salvar checkpoint",
+          "Seguir adiante"
+        ],
+        "responses": {
+          "Como solto os contrapesos?": "São três alavancas: a oeste, nos Contrapesos; a leste, na Oficina; a noroeste, na Galeria. Cada uma acorda as sentinelas em volta. No corredor, espere o pêndulo passar e só então corra.",
+          "Quem é Hiberna?": "A rainha que pediu um inverno a mais, para o filho não partir na primavera. O relógio obedeceu. O filho partiu do mesmo jeito, e ela nunca mais deu corda. Quando a nevasca vier, corra para o braseiro aceso."
+        },
+        "closing_choices": [
+          "Seguir adiante"
+        ]
+      },
+      "npc_tower_peddler_quill": {
+        "npc_name": "Quill, Mascate de Corda",
+        "map_id": "lost_tower",
+        "role": "emergency_merchant",
+        "greeting": "Tique! Freguês! Taque! Tenho frascos cheios e bolsos vazios. Compro, vendo e não cobro pela corda.",
+        "choices": [
+          "Comprar poções",
+          "Vender itens da mochila",
+          "Sobre este lugar",
+          "Despedir-se"
+        ],
+        "responses": {
+          "Sobre este lugar": "O Vestíbulo dos Ponteiros. Aqui o frio não entra, porque o Isidro briga com ele. As sentinelas também não entram, porque eu devo dinheiro a elas."
+        },
+        "closing_choices": [
+          "Despedir-se"
+        ]
+      }
+    }
+  }
+}

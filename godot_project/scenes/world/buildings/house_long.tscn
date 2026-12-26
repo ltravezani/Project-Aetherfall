@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/house_long_mesh.res" id="1_j58k4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ptrqn"]
+size = Vector3(6.3, 3, 8.3)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_swx4q"]
+points = PackedVector3Array(-4, 2.5, -4.9, 4, 2.5, -4.9, 0, 7.7, -4.9, -4, 2.5, 4.9, 4, 2.5, 4.9, 0, 7.7, 4.9)
+
+[node name="HouseLong" type="Node3D" unique_id=610260650]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1805258368]
+mesh = ExtResource("1_j58k4")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1139321004]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=590237657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_ptrqn")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1856638979]
+shape = SubResource("ConvexPolygonShape3D_swx4q")

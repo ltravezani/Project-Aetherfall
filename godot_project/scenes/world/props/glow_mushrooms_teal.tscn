@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/nature_prop.gd" id="1"]
+
+[node name="GlowMushroomsTeal" type="Node3D"]
+script = ExtResource("1")
+kind = "mushrooms"
+color = Color(0.247, 0.878, 0.784, 1)
+lit = false

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/lamp_post_mesh.res" id="1_7r3xm"]
+
+[node name="LampPost" type="Node3D" unique_id=1801503822]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1264951058]
+mesh = ExtResource("1_7r3xm")

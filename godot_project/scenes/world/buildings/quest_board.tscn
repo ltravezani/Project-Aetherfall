@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/quest_board_mesh.res" id="1_u6dv6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8txbw"]
+size = Vector3(2.4, 2.4, 0.4)
+
+[node name="QuestBoard" type="Node3D" unique_id=1142738827]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=544299834]
+mesh = ExtResource("1_u6dv6")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1618226826]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=395925305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("BoxShape3D_8txbw")

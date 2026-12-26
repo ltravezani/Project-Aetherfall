@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/banner_post_red_mesh.res" id="1_hmxtp"]
+
+[node name="BannerPostRed" type="Node3D" unique_id=276329891]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=449046705]
+mesh = ExtResource("1_hmxtp")

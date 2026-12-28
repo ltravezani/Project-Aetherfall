@@ -8,7 +8,7 @@ const PAGES := {
 	"graphics": "Gráficos", "sound": "Sons", "inventory": "Jogo", "screen": "Tela", "controls": "Controles",
 }
 const CONTROLS := [
-	["WASD ou botão direito", "Mover"], ["Clique esquerdo", "Atacar"], ["1 a 6", "Usar o que está na barra"],
+	["WASD ou botão direito", "Mover"], ["Clique esquerdo", "Atacar"], ["1 a 7", "Usar o que está na barra"],
 	["Espaço", "Esquivar"], ["E", "Falar e abrir"], ["I", "Inventário"], ["K", "Habilidades"], ["C", "Personagem"], ["Q", "Missões"],
 	["M", "Mapa"], ["X", "Montar e descer"], ["T", "Voltar à cidade mais próxima"], ["Alt + 1 a 9", "Ir até a missão"], ["Roda do mouse", "Aproximar a câmera"], ["Enter", "Escrever no chat"], ["F10", "Trocar a qualidade gráfica"],
 ]
@@ -51,10 +51,10 @@ func _build() -> void:
 		_menu_button(side, "title", "Tela de título", _go_to_title.bind(false))
 		_menu_button(side, "exit", "Sair do jogo", _quit)
 	var sheet := PanelContainer.new()
-	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.13, 0.1, 0.085), SteamFrame.BRASS_DARK, 3, 16.0))
+	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.105, 0.072, 0.2), SteamFrame.BRASS_DARK, 3, 16.0))
 	sheet.custom_minimum_size = Vector2(440, 400)
 	body.add_child(sheet)
-	_page_box = UiStyle.column(sheet, 9)
+	_page_box = UiStyle.column(sheet, 7)
 	_status = UiStyle.label(_content, "", UiStyle.GOOD, 14)
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -77,10 +77,12 @@ func show_page(id: String) -> void:
 				GraphicsQuality.set_profile(value)
 				show_page.call_deferred("graphics"))
 			_add_option("Resolução do 3D", "scale", [["50%", 0.5], ["70%", 0.7], ["85%", 0.85], ["100%", 1.0]])
+			_add_switch("Resolução automática", "auto_scale")
 			_add_option("Sombras", "shadows", [["Sem", 0], ["Simples", 1], ["Completas", 2]])
 			_add_option("Serrilhado", "msaa", [["Sem filtro", 0], ["2x", 1], ["4x", 2]])
 			_add_option("Limite de quadros", "fps_limit", [["Sem", 0], ["30", 30], ["60", 60], ["120", 120]])
 			_add_switch("Brilho das luzes", "glow")
+			_add_switch("Contorno nos personagens", "outline")
 			_add_switch("Tela cheia", "fullscreen")
 			_add_switch("Sincronizar com a tela", "vsync")
 		"sound":

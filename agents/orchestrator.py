@@ -83,15 +83,17 @@ def write_markdown_report(context: AgentContext, results: list[AgentResult]) -> 
         "| Ordem | Agente | ID | Domínio | Resumo |",
         "| --- | --- | --- | --- | --- |",
     ]
+    names = {agent.agent_id: agent.display_name for agent in build_agents()}
     for idx, res in enumerate(results, start=1):
         lines.append(
-            f"| {idx} | {next(a.display_name for a in build_agents() if a.agent_id == res.agent_id)} | `{res.agent_id}` | `{res.output_key}` | {res.summary} |"
+            f"| {idx} | {names[res.agent_id]} | `{res.agent_id}` | `{res.output_key}` | {res.summary} |"
         )
 
     lines.extend(["", "## Arquivos Gerados para o Godot 4", ""])
     for res in results:
         for file_path in res.files_written:
-            lines.append(f"- `{file_path.relative_to(ROOT_DIR)}`")
+            shown = file_path.relative_to(ROOT_DIR) if file_path.is_relative_to(ROOT_DIR) else file_path
+            lines.append(f"- `{shown}`")
 
     if context.errors or context.warnings:
         lines.extend(["", "## Alertas e Erros", ""])

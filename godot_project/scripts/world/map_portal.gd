@@ -10,12 +10,17 @@ const COLORS := {
 	"valen_bastion": [Color("#2F5FC4"), Color("#A8D8FF")],
 	"crypt_of_embers": [Color("#8E2A1C"), Color("#FF9A3C")],
 	"lost_tower": [Color("#2A2F7A"), Color("#9FE8FF")],
+	"tomorrow_ruins": [Color("#5A1F7A"), Color("#FFB04A")],
+	"ysmerel_realm": [Color("#1c8f7a"), Color("#c9ffe6")],
+	"ithravel_castle": [Color("#2a1a6a"), Color("#b9a4ff")],
 }
 
 var to_map := ""
 var data := {}
 
 var _gears: Array[Node3D] = []
+## Os portais de Ysmerel têm forma própria ("shape" em maps.json), sem a máquina.
+var _elven: ElfPortal
 @onready var _label: Label3D = $Label
 
 
@@ -30,12 +35,22 @@ func setup(portal: Dictionary) -> void:
 	material.set_shader_parameter("color_b", colors[1])
 	$Swirl.material_override = material
 	$Light.light_color = colors[1]
-	_add_machine(colors[1])
+	if data.has("shape"):
+		_elven = ElfPortal.create(data["shape"], colors)
+		add_child(_elven)
+		for part: String in ["Base", "Ring", "RingGold", "Swirl", "Light"]:
+			(get_node(part) as Node3D).hide()
+		$Label.position.y = 9.6
+	else:
+		_add_machine(colors[1])
 
 
 func _ready() -> void:
+	if _elven != null:
+		_elven.set_open(is_open(), false)
 	if data.has("needs_quest"):
 		QuestLog.changed.connect(_update_lock)
+		HeroProgress.changed.connect(_update_lock)
 		_update_lock()
 
 
@@ -45,6 +60,10 @@ func is_open() -> bool:
 
 ## Fechado, o portal fica apagado e com as engrenagens paradas.
 func _update_lock() -> void:
+	if _elven != null:
+		if is_open() and _elven.opened <= 0.0:
+			_elven.set_open(true, true)
+		return
 	$Swirl.visible = is_open()
 	$Light.visible = is_open()
 

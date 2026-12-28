@@ -12,13 +12,14 @@ const PIXELS := 128
 ## Espaço livre em volta do desenho, em pontos do ícone.
 const MARGIN := 5
 const OUTLINE := Color("#0e0a09")
-const OTHERS: PackedStringArray = ["mat_aether_dust", "gem_bless", "gem_soul", "gem_chaos", "mat_star_crystal", "mat_cinder_core", "mat_protection", "gold", "potion"]
+const OTHERS: PackedStringArray = ["mat_aether_dust", "gem_bless", "gem_soul", "gem_chaos", "mat_star_crystal", "mat_cinder_core", "mat_protection", "mat_hour_shard", "mat_dew_drop", "gold", "potion"]
 ## Partes do traje que servem de base para cada peça.
 const OUTFIT_PARTS := {"helmet": [], "armor": ["Body"], "gloves": ["Arms"], "pants": ["Legs"], "boots": ["Feet"]}
 ## Como o modelo fica virado para a foto, em radianos.
 const POSES := {
 	"weapon": Vector3(0.0, 0.35, 0.0), "helmet": Vector3(0.4, PI - 0.55, 0.0), "armor": Vector3(0.1, PI - 0.35, 0.0), "gloves": Vector3(0.0, 0.0, 0.0),
 	"hlm_astral": Vector3(0.2, PI - 0.55, 0.0), "hlm_moon": Vector3(0.2, PI - 0.55, 0.0),
+	"hlm_moonsilk": Vector3(0.2, PI - 0.55, 0.0), "hlm_whitestag": Vector3(0.15, PI - 0.45, 0.0), "hlm_dawn": Vector3(0.15, PI - 0.45, 0.0), "hlm_heartwood": Vector3(0.15, PI - 0.5, 0.0), "hlm_thaw": Vector3(0.2, PI - 0.55, 0.0), "hlm_thirteen": Vector3(0.1, PI - 0.45, 0.0), "hlm_glass": Vector3(0.1, PI - 0.45, 0.0), "hlm_diver": Vector3(0.12, PI - 0.5, 0.0),
 	"pants": Vector3(0.05, PI - 0.4, 0.0), "boots": Vector3(0.3, PI - 0.75, 0.0), "wings": Vector3(0.0, 0.12, 0.0), "pet": Vector3(0.2, PI - 0.6, 0.0),
 	"ring": Vector3(0.35, 0.0, 0.0), "pendant": Vector3.ZERO, "earrings": Vector3.ZERO, "material": Vector3(0.3, 0.35, 0.0),
 }

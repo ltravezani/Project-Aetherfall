@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/future/painel.jpg" id="1_watd0"]
+[ext_resource type="Texture2D" path="res://assets/environment/future/painel_relevo.jpg" id="2_0f2ot"]
+
+[resource]
+resource_name = "MI_Futuro_painel"
+cull_mode = 2
+albedo_color = Color(0.7254902, 0.65882355, 0.78431374, 1)
+albedo_texture = ExtResource("1_watd0")
+metallic_specular = 0.4
+roughness = 0.55
+normal_enabled = true
+normal_texture = ExtResource("2_0f2ot")

@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_pavilion_mesh.res" id="1_apaxn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0moyu"]
+size = Vector3(0.6, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ogcq8"]
+size = Vector3(0.6, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_op14t"]
+size = Vector3(0.6, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uu41v"]
+size = Vector3(0.6, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_de7nw"]
+size = Vector3(0.6, 3, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iis50"]
+size = Vector3(0.6, 3, 0.6)
+
+[node name="YsmPavilion" type="Node3D" unique_id=1894695268]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=565282663]
+mesh = ExtResource("1_apaxn")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1226856161]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1201817068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.6, 2.7712812)
+shape = SubResource("BoxShape3D_0moyu")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=670196398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.6, -1.3987645e-07)
+shape = SubResource("BoxShape3D_ogcq8")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=296498558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6000003, 1.6, -2.7712812)
+shape = SubResource("BoxShape3D_op14t")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collision" unique_id=2008572005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5999999, 1.6, -2.7712812)
+shape = SubResource("BoxShape3D_uu41v")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collision" unique_id=1802433895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 1.6, 3.815962e-08)
+shape = SubResource("BoxShape3D_de7nw")
+
+[node name="Shape6" type="CollisionShape3D" parent="Collision" unique_id=1856116870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6000006, 1.6, 2.771281)
+shape = SubResource("BoxShape3D_iis50")

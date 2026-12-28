@@ -4,7 +4,7 @@
     "generated_by": "map_agent",
     "strategy_domain": "world_design_and_density",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.553046+00:00",
+    "generated_at": "2026-12-28T15:37:39.026851+00:00",
     "schema_version": "1.0.0"
   },
   "data": [
@@ -246,6 +246,28 @@
           ],
           "radius": 30,
           "max_alive": 7
+        },
+        {
+          "monster_id": "siege_breaker",
+          "pos": [
+            0,
+            0,
+            -188
+          ],
+          "radius": 22,
+          "max_alive": 4,
+          "needs_quest": "q_main_05_lost_tower"
+        },
+        {
+          "monster_id": "iron_beetle",
+          "pos": [
+            104,
+            0,
+            -124
+          ],
+          "radius": 24,
+          "max_alive": 6,
+          "needs_quest": "q_main_12_buried_gears"
         }
       ],
       "events": [
@@ -493,6 +515,28 @@
           ],
           "radius": 34,
           "max_alive": 6
+        },
+        {
+          "monster_id": "drowned_archer",
+          "pos": [
+            -116,
+            0,
+            -84
+          ],
+          "radius": 22,
+          "max_alive": 6,
+          "needs_quest": "q_main_05_lost_tower"
+        },
+        {
+          "monster_id": "scout_drone",
+          "pos": [
+            -140,
+            0,
+            108
+          ],
+          "radius": 26,
+          "max_alive": 7,
+          "needs_quest": "q_main_11_thirteenth_bell"
         }
       ],
       "events": [
@@ -621,9 +665,9 @@
           "role": "hidden_quest_giver",
           "zone": "Lago Congelado",
           "pos": [
-            125,
+            91,
             0,
-            -40
+            -31
           ]
         },
         {
@@ -750,6 +794,28 @@
           ],
           "radius": 34,
           "max_alive": 6
+        },
+        {
+          "monster_id": "thawed_soldier",
+          "pos": [
+            148,
+            0,
+            -98
+          ],
+          "radius": 24,
+          "max_alive": 7,
+          "needs_quest": "q_main_05_lost_tower"
+        }
+      ],
+      "summons": [
+        {
+          "monster_id": "boss_alaric_thaw_prince",
+          "pos": [
+            125,
+            0,
+            -40
+          ],
+          "quest": "q_main_10_promised_spring"
         }
       ],
       "events": [
@@ -1174,6 +1240,17 @@
           "max_alive": 9
         },
         {
+          "monster_id": "royal_guard",
+          "pos": [
+            -52,
+            0,
+            -52
+          ],
+          "radius": 20,
+          "max_alive": 5,
+          "needs_quest": "q_main_05_lost_tower"
+        },
+        {
           "monster_id": "frost_lancer",
           "pos": [
             -52,
@@ -1182,6 +1259,17 @@
           ],
           "radius": 20,
           "max_alive": 8
+        },
+        {
+          "monster_id": "black_sentinel",
+          "pos": [
+            -66,
+            0,
+            8
+          ],
+          "radius": 22,
+          "max_alive": 6,
+          "needs_quest": "q_main_10_promised_spring"
         },
         {
           "monster_id": "boss_hiberna_winter_regent",
@@ -1203,12 +1291,1866 @@
             0,
             117
           ]
+        },
+        {
+          "to_map": "tomorrow_ruins",
+          "label": "Porta do Amanhã",
+          "pos": [
+            -16.5,
+            0,
+            -6.5
+          ],
+          "needs_quest": "q_main_15_door_of_tomorrow",
+          "needs_level": 75,
+          "locked": "O mostrador marca uma hora que ainda não existe"
         }
       ],
       "godot_tooling": {
         "terrain": "Peças do Quaternius Modular Dungeon + engrenagens feitas por código",
         "scatter": "Cristais, sucata, barris e caixas quebráveis",
         "atmosphere": "Luz azul fria, latão e braseiros quentes; nevasca que entra pelos vitrais"
+      }
+    },
+    {
+      "id": "tomorrow_ruins",
+      "needs_quest": "q_main_15_door_of_tomorrow",
+      "name": "Ruínas do Amanhã",
+      "inspiration": "Valen cem anos depois: cidade murada em ruínas, fundição, estufa de vidro e arquivo de relojoaria",
+      "type": "open_field",
+      "level_range": [
+        75,
+        100
+      ],
+      "size_meters": {
+        "width": 896,
+        "depth": 896
+      },
+      "biome": "clockwork_future_ruins",
+      "density_rule": {
+        "max_empty_radius_meters": 22,
+        "min_pois": 9,
+        "min_npcs": 10,
+        "prop_layers": [
+          "muralha_partida_e_casas_remendadas",
+          "velas_lanternas_e_barricadas",
+          "altos_fornos_trilhos_e_escoria",
+          "arvores_e_flores_de_vidro_com_arame",
+          "estantes_de_relogios_e_mostradores_caidos",
+          "cinza_no_ar_e_luzes_de_vigia"
+        ]
+      },
+      "landmarks": [
+        "Vésper, a última cidade",
+        "Praça das Três Horas",
+        "Boca do Alto-Forno",
+        "Estufa-Mãe",
+        "Cratera do Meio-Dia"
+      ],
+      "npcs": [
+        {
+          "id": "npc_commander_vera",
+          "name": "Comandante Vera",
+          "role": "zone_quest_giver",
+          "zone": "Praça das Velas",
+          "pos": [
+            9,
+            0,
+            211
+          ]
+        },
+        {
+          "id": "npc_smith_brasa",
+          "name": "Brasa, Ferreira da Resistência",
+          "role": "blacksmith_upgrade",
+          "zone": "Forja da Segunda Brasa",
+          "pos": [
+            36,
+            0,
+            186
+          ]
+        },
+        {
+          "id": "npc_quartermaster_otto",
+          "name": "Intendente Otto",
+          "role": "hour_shop",
+          "zone": "Depósito da Resistência",
+          "pos": [
+            -35,
+            0,
+            186
+          ]
+        },
+        {
+          "id": "npc_healer_lumen",
+          "name": "Irmã Lúmen",
+          "role": "shrine_blessing",
+          "zone": "Enfermaria das Velas",
+          "pos": [
+            -34,
+            0,
+            224
+          ]
+        },
+        {
+          "id": "npc_scrapper_zeca",
+          "name": "Zeca Sucata",
+          "role": "general_shop",
+          "zone": "Feira dos Refugiados",
+          "pos": [
+            31,
+            0,
+            226
+          ]
+        },
+        {
+          "id": "npc_vault_dona_cida",
+          "name": "Dona Cida, do Cofre",
+          "role": "stash_vault",
+          "zone": "Feira dos Refugiados",
+          "pos": [
+            18,
+            0,
+            238
+          ]
+        },
+        {
+          "id": "npc_child_nina",
+          "name": "Nina",
+          "role": "hidden_quest_giver",
+          "zone": "Praça das Velas",
+          "pos": [
+            -10,
+            0,
+            198
+          ]
+        },
+        {
+          "id": "npc_copyist_abilio",
+          "name": "Mestre Abílio, Copista",
+          "role": "lore_and_bestiary",
+          "zone": "Biblioteca de Vésper",
+          "pos": [
+            -20,
+            0,
+            238
+          ]
+        },
+        {
+          "id": "npc_beacon_iris",
+          "name": "Faroleira Íris",
+          "role": "skirmish_master",
+          "zone": "Portão Norte de Vésper",
+          "pos": [
+            10,
+            0,
+            156
+          ]
+        },
+        {
+          "id": "npc_scout_baltazar",
+          "name": "Batedor Baltazar",
+          "role": "outpost_scout",
+          "zone": "Posto da Fundição",
+          "pos": [
+            -196,
+            0,
+            92
+          ]
+        },
+        {
+          "id": "npc_gardener_olivia",
+          "name": "Jardineira Olívia",
+          "role": "outpost_healer",
+          "zone": "Posto do Jardim",
+          "pos": [
+            196,
+            0,
+            92
+          ]
+        },
+        {
+          "id": "npc_sentinel_sete",
+          "name": "Sete",
+          "role": "hidden_quest_giver",
+          "zone": "Degraus do Arquivo",
+          "pos": [
+            -15,
+            0,
+            -132
+          ]
+        },
+        {
+          "id": "npc_ilvane_vesper",
+          "name": "Ilvane, a Emissária",
+          "role": "hidden_quest_giver",
+          "zone": "Portão Norte de Vésper",
+          "pos": [
+            -9,
+            0,
+            162
+          ],
+          "needs_quest": "q_main_20_last_hour",
+          "until_quest": "q_main_21_emissary"
+        },
+        {
+          "id": "npc_archkeeper_tamiel",
+          "name": "Tamiel, Guardião do Arco",
+          "role": "hidden_quest_giver",
+          "zone": "Desvio do Oeste",
+          "pos": [
+            -207,
+            0,
+            -143
+          ],
+          "needs_quest": "q_main_20_last_hour"
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_tomorrow_gate",
+          "name": "Porta do Amanhã",
+          "kind": "landmark",
+          "radius": 24,
+          "pos": [
+            0,
+            0,
+            372
+          ],
+          "activities": [
+            "portal"
+          ]
+        },
+        {
+          "id": "poi_vesper",
+          "name": "Vésper",
+          "kind": "outpost",
+          "radius": 60,
+          "pos": [
+            0,
+            0,
+            205
+          ],
+          "activities": [
+            "safe_zone",
+            "upgrade",
+            "quests",
+            "vendor"
+          ]
+        },
+        {
+          "id": "poi_three_hours",
+          "name": "Praça das Três Horas",
+          "kind": "world_event",
+          "radius": 40,
+          "pos": [
+            0,
+            0,
+            15
+          ],
+          "activities": [
+            "world_boss"
+          ]
+        },
+        {
+          "id": "poi_black_foundry",
+          "name": "Fundição Negra",
+          "kind": "hunting_zone",
+          "radius": 74,
+          "pos": [
+            -265,
+            0,
+            60
+          ],
+          "activities": [
+            "quest_hunt",
+            "skirmish"
+          ]
+        },
+        {
+          "id": "poi_furnace_mouth",
+          "name": "Boca do Alto-Forno",
+          "kind": "boss_arena",
+          "radius": 40,
+          "pos": [
+            -335,
+            0,
+            -50
+          ],
+          "activities": [
+            "boss_fight"
+          ]
+        },
+        {
+          "id": "poi_glass_garden",
+          "name": "Jardim de Vidro",
+          "kind": "hunting_zone",
+          "radius": 74,
+          "pos": [
+            265,
+            0,
+            60
+          ],
+          "activities": [
+            "quest_hunt",
+            "skirmish"
+          ]
+        },
+        {
+          "id": "poi_mother_greenhouse",
+          "name": "Estufa-Mãe",
+          "kind": "boss_arena",
+          "radius": 40,
+          "pos": [
+            330,
+            0,
+            -50
+          ],
+          "activities": [
+            "boss_fight"
+          ]
+        },
+        {
+          "id": "poi_hour_archive",
+          "name": "Arquivo do Relógio",
+          "kind": "hunting_zone",
+          "radius": 70,
+          "pos": [
+            0,
+            0,
+            -200
+          ],
+          "activities": [
+            "quest_hunt",
+            "skirmish",
+            "lore"
+          ]
+        },
+        {
+          "id": "poi_still_shelves",
+          "name": "Estantes Paradas",
+          "kind": "boss_arena",
+          "radius": 38,
+          "pos": [
+            130,
+            0,
+            -285
+          ],
+          "activities": [
+            "boss_fight"
+          ]
+        },
+        {
+          "id": "poi_noon_crater",
+          "name": "Cratera do Meio-Dia",
+          "kind": "boss_arena",
+          "radius": 42,
+          "pos": [
+            0,
+            0,
+            -372
+          ],
+          "activities": [
+            "boss_fight_meridian"
+          ]
+        },
+        {
+          "id": "poi_dew_arch_ruins",
+          "name": "Arco do Orvalho",
+          "kind": "landmark",
+          "radius": 20,
+          "pos": [
+            -215,
+            0,
+            -150
+          ],
+          "activities": [
+            "portal",
+            "escort"
+          ]
+        }
+      ],
+      "spawn_zones": [
+        {
+          "monster_id": "slag_beetle",
+          "pos": [
+            -284,
+            0,
+            84
+          ],
+          "radius": 36,
+          "max_alive": 10,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "slag_smith",
+          "pos": [
+            -246,
+            0,
+            24
+          ],
+          "radius": 28,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "glass_stalker",
+          "pos": [
+            284,
+            0,
+            84
+          ],
+          "radius": 36,
+          "max_alive": 10,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "wire_gardener",
+          "pos": [
+            246,
+            0,
+            24
+          ],
+          "radius": 28,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "hour_shade",
+          "pos": [
+            -30,
+            0,
+            -216
+          ],
+          "radius": 32,
+          "max_alive": 9,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "archive_trilobite",
+          "pos": [
+            38,
+            0,
+            -196
+          ],
+          "radius": 28,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "boss_hand_hours",
+          "pos": [
+            -335,
+            0,
+            -50
+          ],
+          "radius": 14,
+          "max_alive": 1,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "boss_hand_minutes",
+          "pos": [
+            330,
+            0,
+            -50
+          ],
+          "radius": 14,
+          "max_alive": 1,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "boss_hand_seconds",
+          "pos": [
+            130,
+            0,
+            -285
+          ],
+          "radius": 14,
+          "max_alive": 1,
+          "follows_hero": true
+        }
+      ],
+      "summons": [
+        {
+          "monster_id": "boss_meridian",
+          "pos": [
+            0,
+            0,
+            -372
+          ],
+          "quest": "q_main_20_last_hour",
+          "call_pos": [
+            7,
+            0,
+            -342
+          ]
+        }
+      ],
+      "world_bosses": [
+        {
+          "monster_id": "boss_bell_ringer",
+          "pos": [
+            0,
+            0,
+            15
+          ]
+        }
+      ],
+      "events": [],
+      "skirmishes": [
+        {
+          "id": "skm_north_gate",
+          "poi": "poi_vesper",
+          "name": "Farol do Portão Norte",
+          "kind": "hold",
+          "pos": [
+            0,
+            0,
+            106
+          ],
+          "reach": 22,
+          "monsters": [
+            "black_sentinel",
+            "scout_drone"
+          ],
+          "captain": "black_sentinel",
+          "captain_name": "Cabo Badalo"
+        },
+        {
+          "id": "skm_foundry",
+          "poi": "poi_black_foundry",
+          "name": "Farol da Fundição",
+          "kind": "waves",
+          "pos": [
+            -212,
+            0,
+            62
+          ],
+          "reach": 22,
+          "monsters": [
+            "slag_beetle",
+            "iron_beetle",
+            "black_sentinel"
+          ],
+          "captain": "slag_smith",
+          "captain_name": "Mestre Bigorna"
+        },
+        {
+          "id": "skm_garden",
+          "poi": "poi_glass_garden",
+          "name": "Farol do Jardim",
+          "kind": "hunt",
+          "pos": [
+            212,
+            0,
+            62
+          ],
+          "reach": 24,
+          "monsters": [
+            "glass_stalker",
+            "scout_drone"
+          ],
+          "captain": "wire_gardener",
+          "captain_name": "Tesoura Mestra"
+        },
+        {
+          "id": "skm_archive",
+          "poi": "poi_hour_archive",
+          "name": "Farol do Arquivo",
+          "kind": "waves",
+          "pos": [
+            0,
+            0,
+            -106
+          ],
+          "reach": 22,
+          "monsters": [
+            "hour_shade",
+            "black_sentinel"
+          ],
+          "captain": "archive_trilobite",
+          "captain_name": "Bibliotecário Mudo"
+        }
+      ],
+      "portals": [
+        {
+          "to_map": "lost_tower",
+          "label": "Torre Perdida (cem anos antes)",
+          "pos": [
+            0,
+            0,
+            386
+          ]
+        },
+        {
+          "to_map": "ysmerel_realm",
+          "label": "Ysmerel, o Reino do Orvalho",
+          "pos": [
+            -215,
+            0,
+            -158
+          ],
+          "shape": "dew",
+          "needs_quest": "q_main_21_emissary",
+          "locked": "As raízes ainda dormem. Só acordam quando alguém de Ysmerel chega até elas"
+        }
+      ],
+      "escorts": [
+        {
+          "id": "esc_dew_road",
+          "quest": "q_main_21_emissary",
+          "npc": "npc_ilvane_vesper",
+          "stays": true,
+          "who": "Ilvane",
+          "goal": "Leve Ilvane até o Arco do Orvalho",
+          "route": [
+            [
+              -3,
+              146
+            ],
+            [
+              0,
+              128
+            ],
+            [
+              -26,
+              106
+            ],
+            [
+              -34,
+              66
+            ],
+            [
+              -46,
+              24
+            ],
+            [
+              -40,
+              -30
+            ],
+            [
+              -24,
+              -78
+            ],
+            [
+              -22,
+              -118
+            ],
+            [
+              -46,
+              -160
+            ],
+            [
+              -88,
+              -172
+            ],
+            [
+              -130,
+              -174
+            ],
+            [
+              -172,
+              -162
+            ],
+            [
+              -208,
+              -152
+            ]
+          ],
+          "ambushes": [
+            {
+              "at": 3,
+              "monsters": [
+                "black_sentinel",
+                "black_sentinel",
+                "scout_drone",
+                "scout_drone"
+              ],
+              "before": "Pare. O chão está fazendo tique-taque.",
+              "after": "Eles ainda obedecem a quem já não manda. Isso é triste e é perigoso."
+            },
+            {
+              "at": 7,
+              "monsters": [
+                "hour_shade",
+                "hour_shade",
+                "hour_shade",
+                "black_sentinel"
+              ],
+              "before": "Sombras. Estas eram gente. Não deixe que me toquem.",
+              "after": "Uma delas agradeceu. Você ouviu?"
+            },
+            {
+              "at": 10,
+              "monsters": [
+                "dusk_blade",
+                "dusk_blade",
+                "dusk_archer",
+                "dusk_archer",
+                "dusk_blade"
+              ],
+              "before": "Não são máquinas. São os meus. Os que ficaram sem luz. Eles me seguiram!",
+              "after": "O de olhos claros se chama Ioren. Fugiu mancando. Foi ele que me ensinou a nadar."
+            }
+          ],
+          "lines": {
+            "0": "Ilvane de Ysmerel. Ande na frente ou ao meu lado. Eu acompanho o seu passo.",
+            "1": "Então é isto um portão. Os nossos abrem sozinhos, quando gostam de alguém.",
+            "5": "O sol daqui anda! Devagar, mas anda. Foi você, não foi?",
+            "8": "Ouço raízes. Estamos perto.",
+            "11": "Ali. Está vendo o arco? Parece morto. Está só esperando."
+          },
+          "finish": "Cheguei. Eu disse à minha senhora que voltaria acompanhada."
+        }
+      ],
+      "godot_tooling": {
+        "terrain": "Terrain3D (896x896, terras altas de cinza com três biomas)",
+        "scatter": "Peças feitas por código, Modular Sci-Fi MegaKit e Sci-Fi Essentials Kit do Quaternius, recoloridos",
+        "atmosphere": "Céu de pôr do sol parado, neblina violeta, brasas a oeste, brilho azul-esverdeado a leste"
+      }
+    },
+    {
+      "id": "ysmerel_realm",
+      "needs_quest": "q_main_21_emissary",
+      "name": "Ysmerel, o Reino do Orvalho",
+      "inspiration": "Reinos élficos de fantasia, com base no folclore europeu: metade parou no amanhecer, metade parou na noite",
+      "type": "hub_overworld",
+      "level_range": [
+        90,
+        110
+      ],
+      "size_meters": {
+        "width": 768,
+        "depth": 768
+      },
+      "biome": "elven_dew_realm",
+      "density_rule": {
+        "max_empty_radius_meters": 20,
+        "min_pois": 12,
+        "min_npcs": 14,
+        "prop_layers": [
+          "casas_curvas_de_pedra_clara_com_telhado_de_folha",
+          "arvores_brancas_pontes_e_quedas_dagua",
+          "lanternas_penduradas_harpas_e_canteiros",
+          "bosque_escuro_de_seiva_negra_e_espinhos",
+          "tendas_de_vidro_e_cinza_dos_semluz",
+          "vagalumes_petalas_e_neblina_baixa"
+        ]
+      },
+      "landmarks": [
+        "Altacopa, a cidade viva",
+        "Árvore-Coroa",
+        "Ponte da Alvorada",
+        "Acampamento sem Estrelas",
+        "Portão de Ithravel"
+      ],
+      "npcs": [
+        {
+          "id": "npc_oriel",
+          "name": "Oriel, Guardiã do Orvalho",
+          "role": "zone_quest_giver",
+          "zone": "Escada da Árvore-Coroa",
+          "pos": [
+            0,
+            0,
+            -207
+          ]
+        },
+        {
+          "id": "npc_ilvane_home",
+          "name": "Ilvane, a Emissária",
+          "role": "hidden_quest_giver",
+          "zone": "Escada da Árvore-Coroa",
+          "pos": [
+            -9,
+            0,
+            -202
+          ],
+          "needs_quest": "q_main_22_other_shore"
+        },
+        {
+          "id": "npc_smith_ferune",
+          "name": "Ferune, Ferreiro de Folhas",
+          "role": "blacksmith_upgrade",
+          "zone": "Forja de Orvalho",
+          "pos": [
+            37,
+            0,
+            -160
+          ]
+        },
+        {
+          "id": "npc_perfumer_mirsa",
+          "name": "Mirsa, Perfumista",
+          "role": "general_shop",
+          "zone": "Rua das Pétalas",
+          "pos": [
+            -36,
+            0,
+            -148
+          ]
+        },
+        {
+          "id": "npc_rootkeeper_eloen",
+          "name": "Eloen, Guardião das Raízes",
+          "role": "stash_vault",
+          "zone": "Rua das Pétalas",
+          "pos": [
+            22,
+            0,
+            -131
+          ]
+        },
+        {
+          "id": "npc_moonweaver_savra",
+          "name": "Savra, Tecelã de Luar",
+          "role": "dew_shop",
+          "zone": "Tear de Luar",
+          "pos": [
+            -38,
+            0,
+            -184
+          ]
+        },
+        {
+          "id": "npc_archivist_ondriel",
+          "name": "Ondriel, do Arquivo Vivo",
+          "role": "lore_and_bestiary",
+          "zone": "Arquivo Vivo",
+          "pos": [
+            38,
+            0,
+            -192
+          ]
+        },
+        {
+          "id": "npc_bard_lirio",
+          "name": "Lírio, o Bardo",
+          "role": "hidden_quest_giver",
+          "zone": "Praça da Fonte",
+          "pos": [
+            14,
+            0,
+            -178
+          ]
+        },
+        {
+          "id": "npc_child_pim",
+          "name": "Pim",
+          "role": "hidden_quest_giver",
+          "zone": "Praça da Fonte",
+          "pos": [
+            -13,
+            0,
+            -156
+          ]
+        },
+        {
+          "id": "npc_wellkeeper_nive",
+          "name": "Nive, do Poço da Lua",
+          "role": "shrine_blessing",
+          "zone": "Jardins do Orvalho",
+          "pos": [
+            -139,
+            0,
+            -140
+          ]
+        },
+        {
+          "id": "npc_clockmaker_tamsin",
+          "name": "Tamsin, a Relojoeira Herege",
+          "role": "hidden_quest_giver",
+          "zone": "Terraço dos Artesãos",
+          "pos": [
+            137,
+            0,
+            -160
+          ]
+        },
+        {
+          "id": "npc_marksman_calis",
+          "name": "Calis, Mestra de Tiro",
+          "role": "hidden_quest_giver",
+          "zone": "Terraço dos Artesãos",
+          "pos": [
+            160,
+            0,
+            -134
+          ]
+        },
+        {
+          "id": "npc_stagkeeper_thandor",
+          "name": "Thandor, Criador de Cervos",
+          "role": "mounts_and_pets",
+          "zone": "Prado dos Cervos",
+          "pos": [
+            -128,
+            0,
+            -272
+          ]
+        },
+        {
+          "id": "npc_captain_seren",
+          "name": "Capitã Seren",
+          "role": "outpost_scout",
+          "zone": "Posto da Raiz",
+          "pos": [
+            8,
+            0,
+            148
+          ]
+        },
+        {
+          "id": "npc_healer_bruma",
+          "name": "Bruma, Curandeira do Posto",
+          "role": "outpost_healer",
+          "zone": "Posto da Raiz",
+          "pos": [
+            -12,
+            0,
+            142
+          ]
+        },
+        {
+          "id": "npc_exile_corvane",
+          "name": "Corvane, a Exilada",
+          "role": "hidden_quest_giver",
+          "zone": "Portão de Ithravel",
+          "pos": [
+            -258,
+            0,
+            112
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_dew_arch",
+          "name": "Arco do Orvalho",
+          "kind": "landmark",
+          "radius": 20,
+          "pos": [
+            0,
+            0,
+            334
+          ],
+          "activities": [
+            "portal"
+          ]
+        },
+        {
+          "id": "poi_starless_camp",
+          "name": "Acampamento sem Estrelas",
+          "kind": "hunting_zone",
+          "radius": 66,
+          "pos": [
+            -190,
+            0,
+            215
+          ],
+          "activities": [
+            "quest_hunt"
+          ]
+        },
+        {
+          "id": "poi_pitch_wood",
+          "name": "Bosque de Breu",
+          "kind": "hunting_zone",
+          "radius": 66,
+          "pos": [
+            190,
+            0,
+            220
+          ],
+          "activities": [
+            "quest_hunt",
+            "event"
+          ]
+        },
+        {
+          "id": "poi_root_outpost",
+          "name": "Posto da Raiz",
+          "kind": "outpost",
+          "radius": 28,
+          "pos": [
+            0,
+            0,
+            150
+          ],
+          "activities": [
+            "safe_zone",
+            "quests"
+          ]
+        },
+        {
+          "id": "poi_runaway_bog",
+          "name": "Charco das Luzes Fujonas",
+          "kind": "hunting_zone",
+          "radius": 40,
+          "pos": [
+            120,
+            0,
+            100
+          ],
+          "activities": [
+            "quest_hunt"
+          ]
+        },
+        {
+          "id": "poi_hollow_glade",
+          "name": "Clareira Oca",
+          "kind": "boss_arena",
+          "radius": 38,
+          "pos": [
+            285,
+            0,
+            95
+          ],
+          "activities": [
+            "boss_fight"
+          ]
+        },
+        {
+          "id": "poi_moon_brazier",
+          "name": "Vigia da Lua",
+          "kind": "hunting_zone",
+          "radius": 24,
+          "pos": [
+            -110,
+            0,
+            108
+          ],
+          "activities": [
+            "event"
+          ]
+        },
+        {
+          "id": "poi_castle_gate",
+          "name": "Portão de Ithravel",
+          "kind": "landmark",
+          "radius": 32,
+          "pos": [
+            -285,
+            0,
+            96
+          ],
+          "activities": [
+            "portal"
+          ]
+        },
+        {
+          "id": "poi_dawn_bridge",
+          "name": "Ponte da Alvorada",
+          "kind": "landmark",
+          "radius": 26,
+          "pos": [
+            0,
+            0,
+            24
+          ],
+          "activities": [
+            "lore"
+          ]
+        },
+        {
+          "id": "poi_altacopa",
+          "name": "Altacopa",
+          "kind": "outpost",
+          "radius": 62,
+          "pos": [
+            0,
+            0,
+            -168
+          ],
+          "activities": [
+            "safe_zone",
+            "upgrade",
+            "quests",
+            "vendor"
+          ]
+        },
+        {
+          "id": "poi_crown_tree",
+          "name": "Árvore-Coroa",
+          "kind": "landmark",
+          "radius": 34,
+          "pos": [
+            0,
+            0,
+            -226
+          ],
+          "activities": [
+            "lore",
+            "pastime"
+          ]
+        },
+        {
+          "id": "poi_dew_gardens",
+          "name": "Jardins do Orvalho",
+          "kind": "outpost",
+          "radius": 40,
+          "pos": [
+            -150,
+            0,
+            -150
+          ],
+          "activities": [
+            "pastime",
+            "blessing"
+          ]
+        },
+        {
+          "id": "poi_artisan_terrace",
+          "name": "Terraço dos Artesãos",
+          "kind": "outpost",
+          "radius": 40,
+          "pos": [
+            150,
+            0,
+            -150
+          ],
+          "activities": [
+            "pastime"
+          ]
+        },
+        {
+          "id": "poi_stag_meadow",
+          "name": "Prado dos Cervos",
+          "kind": "outpost",
+          "radius": 40,
+          "pos": [
+            -150,
+            0,
+            -285
+          ],
+          "activities": [
+            "mounts",
+            "pastime"
+          ]
+        },
+        {
+          "id": "poi_lantern_lake",
+          "name": "Lago das Lanternas",
+          "kind": "outpost",
+          "radius": 40,
+          "pos": [
+            150,
+            0,
+            -285
+          ],
+          "activities": [
+            "pastime"
+          ]
+        }
+      ],
+      "spawn_zones": [
+        {
+          "monster_id": "dusk_blade",
+          "pos": [
+            -208,
+            0,
+            238
+          ],
+          "radius": 34,
+          "max_alive": 9,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "dusk_archer",
+          "pos": [
+            -164,
+            0,
+            190
+          ],
+          "radius": 30,
+          "max_alive": 7,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "dusk_weaver",
+          "pos": [
+            -192,
+            0,
+            214
+          ],
+          "radius": 20,
+          "max_alive": 3,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "gloom_hound",
+          "pos": [
+            166,
+            0,
+            196
+          ],
+          "radius": 36,
+          "max_alive": 9,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "rot_treant",
+          "pos": [
+            206,
+            0,
+            238
+          ],
+          "radius": 34,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "moon_wisp",
+          "pos": [
+            120,
+            0,
+            100
+          ],
+          "radius": 32,
+          "max_alive": 8,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "boss_othrael",
+          "pos": [
+            285,
+            0,
+            95
+          ],
+          "radius": 14,
+          "max_alive": 1,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "gloom_hound",
+          "pos": [
+            58,
+            0,
+            276
+          ],
+          "radius": 26,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "dusk_blade",
+          "pos": [
+            -62,
+            0,
+            262
+          ],
+          "radius": 26,
+          "max_alive": 5,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "dusk_archer",
+          "pos": [
+            -232,
+            0,
+            146
+          ],
+          "radius": 24,
+          "max_alive": 4,
+          "follows_hero": true
+        },
+        {
+          "monster_id": "rot_treant",
+          "pos": [
+            248,
+            0,
+            164
+          ],
+          "radius": 22,
+          "max_alive": 3,
+          "follows_hero": true
+        }
+      ],
+      "events": [
+        {
+          "id": "evt_moon_brazier",
+          "poi": "poi_moon_brazier",
+          "kind": "hold",
+          "machine": "moon",
+          "pos": [
+            -110,
+            0,
+            108
+          ],
+          "name": "Vigília da Lua",
+          "verb": "acender a chama lunar (desafio)",
+          "goal": "Fique perto da chama até ela encher a taça",
+          "stay": "Volte para perto da chama",
+          "monster_id": "dusk_blade"
+        },
+        {
+          "id": "evt_forgotten_root",
+          "poi": "poi_pitch_wood",
+          "kind": "giant",
+          "machine": "drum",
+          "pos": [
+            150,
+            0,
+            252
+          ],
+          "name": "O Carvalho que Lembra",
+          "verb": "bater no tambor de raiz (desafio)",
+          "goal": "Derrube o Avô Oco",
+          "monster_id": "rot_treant",
+          "helper_id": "gloom_hound",
+          "giant_name": "Avô Oco"
+        }
+      ],
+      "portals": [
+        {
+          "to_map": "tomorrow_ruins",
+          "label": "Ruínas do Amanhã",
+          "pos": [
+            0,
+            0,
+            346
+          ],
+          "shape": "dew"
+        },
+        {
+          "to_map": "ithravel_castle",
+          "label": "Ithravel, o Castelo Caído",
+          "pos": [
+            -285,
+            0,
+            82
+          ],
+          "shape": "gate",
+          "needs_quest": "q_main_25_borrowed_light",
+          "locked": "O portão é feito de noite e não deixa passar quem não traz uma luz de Altacopa"
+        }
+      ],
+      "escorts": [
+        {
+          "id": "esc_other_shore",
+          "quest": "q_main_22_other_shore",
+          "npc": "",
+          "who": "Ilvane",
+          "goal": "Leve Ilvane até o Posto da Raiz",
+          "route": [
+            [
+              -4,
+              326
+            ],
+            [
+              2,
+              302
+            ],
+            [
+              -6,
+              276
+            ],
+            [
+              6,
+              246
+            ],
+            [
+              2,
+              214
+            ],
+            [
+              -2,
+              186
+            ],
+            [
+              0,
+              162
+            ]
+          ],
+          "ambushes": [
+            {
+              "at": 2,
+              "monsters": [
+                "gloom_hound",
+                "gloom_hound",
+                "gloom_hound",
+                "gloom_hound"
+              ],
+              "before": "Está ouvindo? Quatro patas, e nenhuma respiração.",
+              "after": "Eram cães de caça. Dormiam ao pé da minha cama."
+            },
+            {
+              "at": 4,
+              "monsters": [
+                "dusk_blade",
+                "dusk_blade",
+                "dusk_archer",
+                "dusk_archer",
+                "dusk_weaver"
+              ],
+              "before": "Uma Entoadora! Cale a voz dela primeiro.",
+              "after": "Ela cantava em casamentos. Não me pergunte o nome dela hoje."
+            }
+          ],
+          "lines": {
+            "0": "Bem-vindo a Ysmerel. Era para estar amanhecendo.",
+            "1": "Daqui até a ponte a noite não anda há cem anos.",
+            "3": "Olhe para o norte. Aquele clarão é a minha casa.",
+            "5": "O Posto da Raiz! Seren deve estar furiosa comigo."
+          },
+          "finish": "Eu volto para Altacopa pela estrada dos correios. Fale com a Seren. Ela morde, mas é gentil."
+        }
+      ],
+      "pastimes": [
+        {
+          "id": "pst_wind_harp",
+          "kind": "harp",
+          "name": "Harpa do Vento",
+          "verb": "tocar a harpa",
+          "pos": [
+            -19,
+            0,
+            -172
+          ]
+        },
+        {
+          "id": "pst_dance",
+          "kind": "dance",
+          "name": "Roda de Dança",
+          "verb": "entrar na roda",
+          "pos": [
+            22,
+            0,
+            -160
+          ]
+        },
+        {
+          "id": "pst_dew_tea",
+          "kind": "tea",
+          "name": "Chá de Orvalho",
+          "verb": "tomar um chá",
+          "pos": [
+            -28,
+            0,
+            -136
+          ]
+        },
+        {
+          "id": "pst_crown_gift",
+          "kind": "gift",
+          "name": "Raiz das Promessas",
+          "verb": "deixar uma oferta (500 de ouro)",
+          "pos": [
+            16,
+            0,
+            -212
+          ]
+        },
+        {
+          "id": "pst_moon_well",
+          "kind": "well",
+          "name": "Poço da Lua",
+          "verb": "olhar no poço",
+          "pos": [
+            -150,
+            0,
+            -150
+          ]
+        },
+        {
+          "id": "pst_hero_bed",
+          "kind": "bed",
+          "name": "Canteiro de Quem Veio de Fora",
+          "verb": "cuidar do canteiro",
+          "pos": [
+            -166,
+            0,
+            -136
+          ]
+        },
+        {
+          "id": "pst_range",
+          "kind": "range",
+          "name": "Campo de Tiro",
+          "verb": "atirar nos alvos",
+          "pos": [
+            168,
+            0,
+            -140
+          ]
+        },
+        {
+          "id": "pst_stag",
+          "kind": "stag",
+          "name": "Cervo Manso",
+          "verb": "dar uma maçã ao cervo",
+          "pos": [
+            -150,
+            0,
+            -284
+          ]
+        },
+        {
+          "id": "pst_lantern",
+          "kind": "lantern",
+          "name": "Cais das Lanternas",
+          "verb": "soltar uma lanterna",
+          "pos": [
+            146,
+            0,
+            -262
+          ]
+        }
+      ],
+      "godot_tooling": {
+        "terrain": "Terrain3D (768x768): sul baixo e escuro, um rio com quedas d'água no meio e o norte em terraços verdes",
+        "scatter": "Construções élficas feitas por código e a natureza do Quaternius, recoloridas",
+        "atmosphere": "Manhã dourada e verde ao norte da ponte, noite violeta e azul ao sul"
+      }
+    },
+    {
+      "id": "ithravel_castle",
+      "needs_quest": "q_main_25_borrowed_light",
+      "name": "Ithravel, o Castelo Caído",
+      "inspiration": "Castelo élfico tomado pela noite: barbacã, ponte partida, pátio, duas torres, galeria, salão e trono",
+      "type": "dungeon",
+      "level_range": [
+        98,
+        110
+      ],
+      "size_meters": {
+        "width": 300,
+        "depth": 300
+      },
+      "biome": "fallen_elven_castle",
+      "floors": 1,
+      "density_rule": {
+        "max_empty_radius_meters": 14,
+        "min_pois": 8,
+        "min_npcs": 2,
+        "prop_layers": [
+          "arcos_quebrados_e_colunas_em_folha",
+          "vitrais_de_luar_e_espelhos_que_giram",
+          "raizes_e_espinhos_que_racham_o_piso",
+          "estatuas_de_guardas_e_estandartes_rasgados",
+          "lampioes_de_vagalume_no_jardim_escuro"
+        ]
+      },
+      "landmarks": [
+        "Barbacã (chegada segura)",
+        "Ponte das Lajes",
+        "Pátio da Fonte Seca",
+        "Salão dos Estandartes (Castelão)",
+        "Trono sem Aurora (chefe)"
+      ],
+      "npcs": [
+        {
+          "id": "npc_mirror_maelis",
+          "name": "Maelis, a do Espelho",
+          "role": "dungeon_quest_and_lore",
+          "zone": "Barbacã",
+          "pos": [
+            -7,
+            0,
+            122
+          ]
+        },
+        {
+          "id": "npc_page_orin",
+          "name": "Orin, o Pajem Escondido",
+          "role": "emergency_merchant",
+          "zone": "Barbacã",
+          "pos": [
+            8,
+            0,
+            122
+          ]
+        }
+      ],
+      "pois": [
+        {
+          "id": "poi_barbican",
+          "name": "Barbacã",
+          "kind": "safe_zone",
+          "radius": 14,
+          "pos": [
+            0,
+            0,
+            124
+          ],
+          "activities": [
+            "checkpoint",
+            "vendor"
+          ]
+        },
+        {
+          "id": "poi_slab_bridge",
+          "name": "Ponte das Lajes",
+          "kind": "puzzle_trap",
+          "radius": 16,
+          "pos": [
+            0,
+            0,
+            94
+          ],
+          "activities": [
+            "trap_avoidance"
+          ]
+        },
+        {
+          "id": "poi_dry_court",
+          "name": "Pátio da Fonte Seca",
+          "kind": "hunting_zone",
+          "radius": 28,
+          "pos": [
+            0,
+            0,
+            52
+          ],
+          "activities": [
+            "quest_hunt"
+          ]
+        },
+        {
+          "id": "poi_moon_tower",
+          "name": "Torre das Luas",
+          "kind": "puzzle_trap",
+          "radius": 22,
+          "pos": [
+            -66,
+            0,
+            52
+          ],
+          "activities": [
+            "seal",
+            "prisms"
+          ]
+        },
+        {
+          "id": "poi_dark_garden",
+          "name": "Jardim sem Luz",
+          "kind": "puzzle_trap",
+          "radius": 28,
+          "pos": [
+            68,
+            0,
+            52
+          ],
+          "activities": [
+            "seal",
+            "light_path"
+          ]
+        },
+        {
+          "id": "poi_statue_gallery",
+          "name": "Galeria dos Guardas",
+          "kind": "puzzle_trap",
+          "radius": 26,
+          "pos": [
+            -38,
+            0,
+            -10
+          ],
+          "activities": [
+            "seal",
+            "statues"
+          ]
+        },
+        {
+          "id": "poi_drowned_library",
+          "name": "Biblioteca das Gaiolas",
+          "kind": "hunting_zone",
+          "radius": 26,
+          "pos": [
+            38,
+            0,
+            -10
+          ],
+          "activities": [
+            "rescue",
+            "lore"
+          ]
+        },
+        {
+          "id": "poi_banner_hall",
+          "name": "Salão dos Estandartes",
+          "kind": "boss_arena",
+          "radius": 22,
+          "pos": [
+            0,
+            0,
+            -53
+          ],
+          "activities": [
+            "boss_fight"
+          ]
+        },
+        {
+          "id": "poi_dawnless_throne",
+          "name": "Trono sem Aurora",
+          "kind": "boss_arena",
+          "radius": 28,
+          "pos": [
+            0,
+            0,
+            -112
+          ],
+          "activities": [
+            "boss_fight_naevra"
+          ]
+        }
+      ],
+      "seals": [
+        {
+          "id": "ithravel_seal_moon",
+          "name": "Selo da Torre das Luas",
+          "pos": [
+            -66,
+            0,
+            52
+          ]
+        },
+        {
+          "id": "ithravel_seal_garden",
+          "name": "Selo do Jardim sem Luz",
+          "pos": [
+            84,
+            0,
+            52
+          ]
+        },
+        {
+          "id": "ithravel_seal_gallery",
+          "name": "Selo da Galeria dos Guardas",
+          "pos": [
+            -60,
+            0,
+            -10
+          ]
+        }
+      ],
+      "captives": [
+        {
+          "id": "ithravel_cage_isaura",
+          "name": "Isaura",
+          "pos": [
+            22,
+            0,
+            -21
+          ]
+        },
+        {
+          "id": "ithravel_cage_davin",
+          "name": "Davin",
+          "pos": [
+            58,
+            0,
+            -20
+          ]
+        },
+        {
+          "id": "ithravel_cage_lume",
+          "name": "Lume",
+          "pos": [
+            58,
+            0,
+            1
+          ]
+        }
+      ],
+      "spawn_zones": [
+        {
+          "monster_id": "fallen_knight",
+          "pos": [
+            0,
+            0,
+            52
+          ],
+          "radius": 21,
+          "max_alive": 7
+        },
+        {
+          "monster_id": "mirror_maiden",
+          "pos": [
+            -66,
+            0,
+            52
+          ],
+          "radius": 17,
+          "max_alive": 5
+        },
+        {
+          "monster_id": "living_statue",
+          "pos": [
+            -38,
+            0,
+            -10
+          ],
+          "radius": 22,
+          "max_alive": 5
+        },
+        {
+          "monster_id": "boss_castellan",
+          "pos": [
+            0,
+            0,
+            -53
+          ],
+          "radius": 12,
+          "max_alive": 1
+        },
+        {
+          "monster_id": "boss_naevra",
+          "pos": [
+            0,
+            0,
+            -112
+          ],
+          "radius": 14,
+          "max_alive": 1
+        },
+        {
+          "monster_id": "gloom_hound",
+          "pos": [
+            68,
+            0,
+            52
+          ],
+          "radius": 22,
+          "max_alive": 5
+        },
+        {
+          "monster_id": "mirror_maiden",
+          "pos": [
+            38,
+            0,
+            -10
+          ],
+          "radius": 20,
+          "max_alive": 4
+        },
+        {
+          "monster_id": "fallen_knight",
+          "pos": [
+            38,
+            0,
+            -10
+          ],
+          "radius": 20,
+          "max_alive": 4
+        }
+      ],
+      "portals": [
+        {
+          "to_map": "ysmerel_realm",
+          "label": "Sair para Ysmerel",
+          "pos": [
+            0,
+            0,
+            133
+          ],
+          "shape": "gate"
+        }
+      ],
+      "godot_tooling": {
+        "terrain": "Salas do DungeonBuilder em planta de castelo: portão, pátio redondo, duas torres, galerias, salão e trono",
+        "scatter": "Vitrais, espelhos, estátuas, raízes e estandartes feitos por código",
+        "atmosphere": "Luar azul que entra pelos vitrais, violeta nas sombras e vaga-lumes no jardim"
       }
     }
   ]

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_pier_mesh.res" id="1_mr4c2"]
+
+[node name="YsmPier" type="Node3D" unique_id=94574273]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1067334923]
+mesh = ExtResource("1_mr4c2")

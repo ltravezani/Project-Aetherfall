@@ -4,7 +4,7 @@
     "generated_by": "character_gear_agent",
     "strategy_domain": "characters_classes_and_items",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.553786+00:00",
+    "generated_at": "2026-12-28T15:37:39.028196+00:00",
     "schema_version": "1.0.0"
   },
   "data": {
@@ -284,6 +284,206 @@
         "rarity": "excellent",
         "req_level": 20,
         "power": 83,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_spring_oath",
+        "name": "Jura da Primavera",
+        "slot": "weapon",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 45,
+        "power": 172,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_thaw_heart",
+        "name": "Coração do Degelo",
+        "slot": "weapon",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 45,
+        "power": 180,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_last_lantern",
+        "name": "Arco da Última Lanterna",
+        "slot": "weapon",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 45,
+        "power": 170,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_lake_tide",
+        "name": "Maré de Ferro",
+        "slot": "weapon",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 45,
+        "power": 175,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_unborn_iron",
+        "name": "Montante do Ferro por Nascer",
+        "slot": "weapon",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 60,
+        "power": 232,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_thirteenth_bell",
+        "name": "Cajado da Décima Terceira Badalada",
+        "slot": "weapon",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 60,
+        "power": 243,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_pendulum_bow",
+        "name": "Arco do Pêndulo",
+        "slot": "weapon",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 60,
+        "power": 229,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_early_shot",
+        "name": "Tiro Adiantado",
+        "slot": "weapon",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 60,
+        "power": 236,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_vesper_oath",
+        "name": "Palavra de Vésper",
+        "slot": "weapon",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 75,
+        "power": 296,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_glass_garden",
+        "name": "Cajado do Jardim de Vidro",
+        "slot": "weapon",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 75,
+        "power": 310,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_wire_bow",
+        "name": "Arco de Arame Vivo",
+        "slot": "weapon",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 75,
+        "power": 292,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_slag_cannon",
+        "name": "Canhão de Escória",
+        "slot": "weapon",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 75,
+        "power": 301,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_hour_hand",
+        "name": "Ponteiro das Horas",
+        "slot": "weapon",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 90,
+        "power": 364,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_noon_star",
+        "name": "Estrela do Meio-Dia",
+        "slot": "weapon",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 90,
+        "power": 381,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_second_bow",
+        "name": "Arco do Segundo Exato",
+        "slot": "weapon",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 90,
+        "power": 359,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_minute_cutter",
+        "name": "Corta-Minutos",
+        "slot": "weapon",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 90,
+        "power": 370,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_dawn_branch",
+        "name": "Ramo da Alvorada",
+        "slot": "weapon",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 412,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_moon_bough",
+        "name": "Cajado do Luar Colhido",
+        "slot": "weapon",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 431,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_stag_bow",
+        "name": "Arco do Cervo Branco",
+        "slot": "weapon",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 406,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wpn_rootlock",
+        "name": "Trava-Raiz",
+        "slot": "weapon",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 419,
         "upgrade_max": 15
       },
       {
@@ -803,6 +1003,950 @@
         "set_id": "set_boilermaker"
       },
       {
+        "id": "hlm_lake",
+        "name": "Elmo do Lago",
+        "slot": "helmet",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 15,
+        "bonus": "+5% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_lake_oath"
+      },
+      {
+        "id": "glv_lake",
+        "name": "Manoplas do Lago",
+        "slot": "gloves",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 10,
+        "bonus": "+7% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_lake_oath"
+      },
+      {
+        "id": "pnt_lake",
+        "name": "Coxotes do Lago",
+        "slot": "pants",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 20,
+        "bonus": "+5% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_lake_oath"
+      },
+      {
+        "id": "bts_lake",
+        "name": "Grevas do Lago",
+        "slot": "boots",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 10,
+        "bonus": "+5% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_lake_oath"
+      },
+      {
+        "id": "arm_lake",
+        "name": "Couraça do Lago",
+        "slot": "armor",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 45,
+        "set_id": "set_lake_oath",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_thaw",
+        "name": "Tiara do Degelo",
+        "slot": "helmet",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 11,
+        "bonus": "+5% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_thaw_veil"
+      },
+      {
+        "id": "glv_thaw",
+        "name": "Luvas do Degelo",
+        "slot": "gloves",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 8,
+        "bonus": "+7% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_thaw_veil"
+      },
+      {
+        "id": "pnt_thaw",
+        "name": "Saiote do Degelo",
+        "slot": "pants",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 15,
+        "bonus": "+5% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_thaw_veil"
+      },
+      {
+        "id": "bts_thaw",
+        "name": "Botas do Degelo",
+        "slot": "boots",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 8,
+        "bonus": "+5% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_thaw_veil"
+      },
+      {
+        "id": "arm_thaw",
+        "name": "Manto do Degelo",
+        "slot": "armor",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 34,
+        "set_id": "set_thaw_veil",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_lantern",
+        "name": "Coroa da Vigília",
+        "slot": "helmet",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 13,
+        "bonus": "+5% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_lantern_watch"
+      },
+      {
+        "id": "glv_lantern",
+        "name": "Braçadeiras da Vigília",
+        "slot": "gloves",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 9,
+        "bonus": "+7% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_lantern_watch"
+      },
+      {
+        "id": "pnt_lantern",
+        "name": "Calças da Vigília",
+        "slot": "pants",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 17,
+        "bonus": "+5% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_lantern_watch"
+      },
+      {
+        "id": "bts_lantern",
+        "name": "Botas da Vigília",
+        "slot": "boots",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 9,
+        "bonus": "+5% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_lantern_watch"
+      },
+      {
+        "id": "arm_lantern",
+        "name": "Traje da Vigília",
+        "slot": "armor",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 39,
+        "set_id": "set_lantern_watch",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_diver",
+        "name": "Capacete do Escafandro",
+        "slot": "helmet",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 14,
+        "bonus": "+5% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_iron_diver"
+      },
+      {
+        "id": "glv_diver",
+        "name": "Luvas do Escafandro",
+        "slot": "gloves",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 9,
+        "bonus": "+7% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_iron_diver"
+      },
+      {
+        "id": "pnt_diver",
+        "name": "Calças do Escafandro",
+        "slot": "pants",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 18,
+        "bonus": "+5% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_iron_diver"
+      },
+      {
+        "id": "bts_diver",
+        "name": "Botas do Escafandro",
+        "slot": "boots",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 9,
+        "bonus": "+5% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_iron_diver"
+      },
+      {
+        "id": "arm_diver",
+        "name": "Couraça do Escafandro",
+        "slot": "armor",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 40,
+        "defense": 41,
+        "set_id": "set_iron_diver",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_sentinel",
+        "name": "Elmo da Sentinela",
+        "slot": "helmet",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 22,
+        "bonus": "+6% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_clock_sentinel"
+      },
+      {
+        "id": "glv_sentinel",
+        "name": "Manoplas da Sentinela",
+        "slot": "gloves",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 15,
+        "bonus": "+9% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_clock_sentinel"
+      },
+      {
+        "id": "pnt_sentinel",
+        "name": "Coxotes da Sentinela",
+        "slot": "pants",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 30,
+        "bonus": "+6% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_clock_sentinel"
+      },
+      {
+        "id": "bts_sentinel",
+        "name": "Grevas da Sentinela",
+        "slot": "boots",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 15,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_clock_sentinel"
+      },
+      {
+        "id": "arm_sentinel",
+        "name": "Couraça da Sentinela",
+        "slot": "armor",
+        "class_id": "blade_vanguard",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 68,
+        "set_id": "set_clock_sentinel",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_thirteen",
+        "name": "Tiara da Décima Terceira Hora",
+        "slot": "helmet",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 17,
+        "bonus": "+6% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_thirteenth_hour"
+      },
+      {
+        "id": "glv_thirteen",
+        "name": "Luvas da Décima Terceira Hora",
+        "slot": "gloves",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 11,
+        "bonus": "+9% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_thirteenth_hour"
+      },
+      {
+        "id": "pnt_thirteen",
+        "name": "Saiote da Décima Terceira Hora",
+        "slot": "pants",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 23,
+        "bonus": "+6% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_thirteenth_hour"
+      },
+      {
+        "id": "bts_thirteen",
+        "name": "Botas da Décima Terceira Hora",
+        "slot": "boots",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 11,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_thirteenth_hour"
+      },
+      {
+        "id": "arm_thirteen",
+        "name": "Manto da Décima Terceira Hora",
+        "slot": "armor",
+        "class_id": "aether_arcanist",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 51,
+        "set_id": "set_thirteenth_hour",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_tomorrow",
+        "name": "Visor da Trilha do Amanhã",
+        "slot": "helmet",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 19,
+        "bonus": "+6% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_tomorrow_scout"
+      },
+      {
+        "id": "glv_tomorrow",
+        "name": "Braçadeiras da Trilha do Amanhã",
+        "slot": "gloves",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 13,
+        "bonus": "+9% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_tomorrow_scout"
+      },
+      {
+        "id": "pnt_tomorrow",
+        "name": "Calças da Trilha do Amanhã",
+        "slot": "pants",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 26,
+        "bonus": "+6% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_tomorrow_scout"
+      },
+      {
+        "id": "bts_tomorrow",
+        "name": "Botas da Trilha do Amanhã",
+        "slot": "boots",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 13,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_tomorrow_scout"
+      },
+      {
+        "id": "arm_tomorrow",
+        "name": "Traje da Trilha do Amanhã",
+        "slot": "armor",
+        "class_id": "sylvan_ranger",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 58,
+        "set_id": "set_tomorrow_scout",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_mainspring",
+        "name": "Monóculo da Mola-Mestra",
+        "slot": "helmet",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 21,
+        "bonus": "+6% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_mainspring"
+      },
+      {
+        "id": "glv_mainspring",
+        "name": "Luvas da Mola-Mestra",
+        "slot": "gloves",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 14,
+        "bonus": "+9% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_mainspring"
+      },
+      {
+        "id": "pnt_mainspring",
+        "name": "Calças da Mola-Mestra",
+        "slot": "pants",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 28,
+        "bonus": "+6% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_mainspring"
+      },
+      {
+        "id": "bts_mainspring",
+        "name": "Botas da Mola-Mestra",
+        "slot": "boots",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 14,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_mainspring"
+      },
+      {
+        "id": "arm_mainspring",
+        "name": "Sobretudo da Mola-Mestra",
+        "slot": "armor",
+        "class_id": "rune_gunblade",
+        "rarity": "excellent",
+        "req_level": 60,
+        "defense": 62,
+        "set_id": "set_mainspring",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_vesper",
+        "name": "Elmo de Vésper",
+        "slot": "helmet",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 31,
+        "bonus": "+7% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_vesper_wall"
+      },
+      {
+        "id": "glv_vesper",
+        "name": "Manoplas de Vésper",
+        "slot": "gloves",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 20,
+        "bonus": "+11% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_vesper_wall"
+      },
+      {
+        "id": "pnt_vesper",
+        "name": "Coxotes de Vésper",
+        "slot": "pants",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 41,
+        "bonus": "+8% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_vesper_wall"
+      },
+      {
+        "id": "bts_vesper",
+        "name": "Grevas de Vésper",
+        "slot": "boots",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 20,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_vesper_wall"
+      },
+      {
+        "id": "arm_vesper",
+        "name": "Couraça de Vésper",
+        "slot": "armor",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 92,
+        "set_id": "set_vesper_wall",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_glass",
+        "name": "Tiara de Vidro Vivo",
+        "slot": "helmet",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 23,
+        "bonus": "+7% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_living_glass"
+      },
+      {
+        "id": "glv_glass",
+        "name": "Luvas de Vidro Vivo",
+        "slot": "gloves",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 16,
+        "bonus": "+11% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_living_glass"
+      },
+      {
+        "id": "pnt_glass",
+        "name": "Saiote de Vidro Vivo",
+        "slot": "pants",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 31,
+        "bonus": "+8% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_living_glass"
+      },
+      {
+        "id": "bts_glass",
+        "name": "Botas de Vidro Vivo",
+        "slot": "boots",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 16,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_living_glass"
+      },
+      {
+        "id": "arm_glass",
+        "name": "Manto de Vidro Vivo",
+        "slot": "armor",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 70,
+        "set_id": "set_living_glass",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_sunless",
+        "name": "Galhada da Caçada sem Sol",
+        "slot": "helmet",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 27,
+        "bonus": "+7% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_sunless_hunt"
+      },
+      {
+        "id": "glv_sunless",
+        "name": "Braçadeiras da Caçada sem Sol",
+        "slot": "gloves",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 18,
+        "bonus": "+11% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_sunless_hunt"
+      },
+      {
+        "id": "pnt_sunless",
+        "name": "Calças da Caçada sem Sol",
+        "slot": "pants",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 35,
+        "bonus": "+8% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_sunless_hunt"
+      },
+      {
+        "id": "bts_sunless",
+        "name": "Botas da Caçada sem Sol",
+        "slot": "boots",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 18,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_sunless_hunt"
+      },
+      {
+        "id": "arm_sunless",
+        "name": "Traje da Caçada sem Sol",
+        "slot": "armor",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 80,
+        "set_id": "set_sunless_hunt",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_foundry",
+        "name": "Elmo da Fundição Negra",
+        "slot": "helmet",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 28,
+        "bonus": "+7% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_black_foundry"
+      },
+      {
+        "id": "glv_foundry",
+        "name": "Luvas da Fundição Negra",
+        "slot": "gloves",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 19,
+        "bonus": "+11% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_black_foundry"
+      },
+      {
+        "id": "pnt_foundry",
+        "name": "Calças da Fundição Negra",
+        "slot": "pants",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 38,
+        "bonus": "+8% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_black_foundry"
+      },
+      {
+        "id": "bts_foundry",
+        "name": "Botas da Fundição Negra",
+        "slot": "boots",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 19,
+        "bonus": "+6% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_black_foundry"
+      },
+      {
+        "id": "arm_foundry",
+        "name": "Couraça da Fundição Negra",
+        "slot": "armor",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 85,
+        "set_id": "set_black_foundry",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_dawn",
+        "name": "Elmo da Alvorada",
+        "slot": "helmet",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 39,
+        "bonus": "+8% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_dawn_warden"
+      },
+      {
+        "id": "glv_dawn",
+        "name": "Manoplas da Alvorada",
+        "slot": "gloves",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 26,
+        "bonus": "+13% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_dawn_warden"
+      },
+      {
+        "id": "pnt_dawn",
+        "name": "Coxotes da Alvorada",
+        "slot": "pants",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 52,
+        "bonus": "+10% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_dawn_warden"
+      },
+      {
+        "id": "bts_dawn",
+        "name": "Grevas da Alvorada",
+        "slot": "boots",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 26,
+        "bonus": "+7% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_dawn_warden"
+      },
+      {
+        "id": "arm_dawn",
+        "name": "Couraça da Alvorada",
+        "slot": "armor",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 118,
+        "set_id": "set_dawn_warden",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_moonsilk",
+        "name": "Diadema de Luar",
+        "slot": "helmet",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 30,
+        "bonus": "+8% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_moon_silk"
+      },
+      {
+        "id": "glv_moonsilk",
+        "name": "Luvas de Luar",
+        "slot": "gloves",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 20,
+        "bonus": "+13% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_moon_silk"
+      },
+      {
+        "id": "pnt_moonsilk",
+        "name": "Saiote de Luar",
+        "slot": "pants",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 40,
+        "bonus": "+10% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_moon_silk"
+      },
+      {
+        "id": "bts_moonsilk",
+        "name": "Botas de Luar",
+        "slot": "boots",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 20,
+        "bonus": "+7% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_moon_silk"
+      },
+      {
+        "id": "arm_moonsilk",
+        "name": "Manto de Luar",
+        "slot": "armor",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 90,
+        "set_id": "set_moon_silk",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_whitestag",
+        "name": "Galhada do Cervo Branco",
+        "slot": "helmet",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 34,
+        "bonus": "+8% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_white_stag"
+      },
+      {
+        "id": "glv_whitestag",
+        "name": "Braçadeiras do Cervo Branco",
+        "slot": "gloves",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 23,
+        "bonus": "+13% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_white_stag"
+      },
+      {
+        "id": "pnt_whitestag",
+        "name": "Calças do Cervo Branco",
+        "slot": "pants",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 45,
+        "bonus": "+10% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_white_stag"
+      },
+      {
+        "id": "bts_whitestag",
+        "name": "Botas do Cervo Branco",
+        "slot": "boots",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 23,
+        "bonus": "+7% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_white_stag"
+      },
+      {
+        "id": "arm_whitestag",
+        "name": "Traje do Cervo Branco",
+        "slot": "armor",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 102,
+        "set_id": "set_white_stag",
+        "upgrade_max": 15
+      },
+      {
+        "id": "hlm_heartwood",
+        "name": "Elmo do Cerne Vivo",
+        "slot": "helmet",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 36,
+        "bonus": "+8% Redução de Recarga",
+        "upgrade_max": 15,
+        "set_id": "set_heartwood"
+      },
+      {
+        "id": "glv_heartwood",
+        "name": "Luvas do Cerne Vivo",
+        "slot": "gloves",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 24,
+        "bonus": "+13% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "set_id": "set_heartwood"
+      },
+      {
+        "id": "pnt_heartwood",
+        "name": "Calças do Cerne Vivo",
+        "slot": "pants",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 48,
+        "bonus": "+10% Vida Máxima",
+        "upgrade_max": 15,
+        "set_id": "set_heartwood"
+      },
+      {
+        "id": "bts_heartwood",
+        "name": "Botas do Cerne Vivo",
+        "slot": "boots",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 24,
+        "bonus": "+7% Velocidade",
+        "upgrade_max": 15,
+        "set_id": "set_heartwood"
+      },
+      {
+        "id": "arm_heartwood",
+        "name": "Couraça do Cerne Vivo",
+        "slot": "armor",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "defense": 108,
+        "set_id": "set_heartwood",
+        "upgrade_max": 15
+      },
+      {
         "id": "unq_whirlwind_gauntlets",
         "name": "Manoplas do Redemoinho",
         "slot": "gloves",
@@ -992,6 +2136,70 @@
         }
       },
       {
+        "id": "unq_last_gate_helm",
+        "name": "Elmo do Último Portão",
+        "slot": "helmet",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 34,
+        "bonus": "+8% Redução de Recarga",
+        "upgrade_max": 15,
+        "unique": {
+          "skill": "sk_valen_rift",
+          "effect": "rift_return",
+          "text": "A Fenda de Valen volta pelo mesmo caminho 1 s depois, com 60% do dano."
+        }
+      },
+      {
+        "id": "unq_stolen_minutes",
+        "name": "Luvas dos Minutos Roubados",
+        "slot": "gloves",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 18,
+        "bonus": "+13% Dano do Golpe Comum",
+        "upgrade_max": 15,
+        "unique": {
+          "skill": "sk_star_chain",
+          "effect": "chain_refund",
+          "text": "Cada salto da Corrente Estelar tira 0,5 s da recarga das suas outras skills."
+        }
+      },
+      {
+        "id": "unq_patient_sky",
+        "name": "Botas do Céu Paciente",
+        "slot": "boots",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 20,
+        "bonus": "+7% Velocidade",
+        "upgrade_max": 15,
+        "unique": {
+          "skill": "sk_arrow_rain",
+          "effect": "rain_follow",
+          "text": "A Chuva de Flechas anda atrás do inimigo mais próximo e solta mais duas levas."
+        }
+      },
+      {
+        "id": "unq_restless_boiler",
+        "name": "Caldeira Inquieta",
+        "slot": "armor",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "defense": 92,
+        "bonus": "+8% Vida Máxima",
+        "upgrade_max": 15,
+        "unique": {
+          "skill": "sk_pressure_bomb",
+          "effect": "bomb_bounce",
+          "text": "Depois do estouro, a Bomba de Pressão quica até outro inimigo e estoura de novo, com 60% do dano."
+        }
+      },
+      {
         "id": "wing_brass_glider",
         "name": "Asas de Latão do Vigia",
         "slot": "wings",
@@ -1047,6 +2255,105 @@
         "upgrade_max": 15
       },
       {
+        "id": "wing_black_watch",
+        "name": "Asas do Vigia Negro",
+        "slot": "wings",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 55,
+        "power": 62,
+        "defense": 46,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_vesper_banner",
+        "name": "Asas do Estandarte de Vésper",
+        "slot": "wings",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 80,
+        "power": 92,
+        "defense": 70,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_glass_choir",
+        "name": "Asas do Coro de Vidro",
+        "slot": "wings",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 80,
+        "power": 104,
+        "defense": 56,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_sunless_moth",
+        "name": "Asas da Mariposa sem Sol",
+        "slot": "wings",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 80,
+        "power": 88,
+        "defense": 62,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_noon_gears",
+        "name": "Asas do Meio-Dia",
+        "slot": "wings",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 80,
+        "power": 96,
+        "defense": 66,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_dawn_feathers",
+        "name": "Asas da Alvorada",
+        "slot": "wings",
+        "class_id": "blade_vanguard",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 110,
+        "defense": 84,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_moon_veil",
+        "name": "Asas do Véu da Lua",
+        "slot": "wings",
+        "class_id": "aether_arcanist",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 124,
+        "defense": 67,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_living_leaf",
+        "name": "Asas de Folha Viva",
+        "slot": "wings",
+        "class_id": "sylvan_ranger",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 105,
+        "defense": 74,
+        "upgrade_max": 15
+      },
+      {
+        "id": "wing_brass_dragonfly",
+        "name": "Asas de Libélula de Latão",
+        "slot": "wings",
+        "class_id": "rune_gunblade",
+        "rarity": "ancient",
+        "req_level": 100,
+        "power": 115,
+        "defense": 79,
+        "upgrade_max": 15
+      },
+      {
         "id": "acc_ember_ring",
         "name": "Anel do Rei Cinza",
         "slot": "ring",
@@ -1094,6 +2401,16 @@
         "rarity": "excellent",
         "req_level": 24,
         "bonus": "+11% Dano Crítico",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_prince_ring",
+        "name": "Anel do Príncipe Perdido",
+        "slot": "ring",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 42,
+        "bonus": "+15% Dano Crítico",
         "upgrade_max": 9
       },
       {
@@ -1147,13 +2464,123 @@
         "upgrade_max": 9
       },
       {
+        "id": "acc_clear_ice_earrings",
+        "name": "Brincos de Gelo Claro",
+        "slot": "earrings",
+        "class_id": "any",
+        "rarity": "excellent",
+        "req_level": 42,
+        "bonus": "+7% Cura da Poção",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_lantern_pendant",
+        "name": "Amuleto da Lanterna Acesa",
+        "slot": "pendant",
+        "class_id": "any",
+        "rarity": "excellent",
+        "req_level": 44,
+        "bonus": "+26% Regeneração de Recurso",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_wrong_hour_ring",
+        "name": "Anel da Hora Errada",
+        "slot": "ring",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 62,
+        "bonus": "+19% Dano Crítico",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_black_pendulum",
+        "name": "Pêndulo de Ferro Negro",
+        "slot": "pendant",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 64,
+        "bonus": "+31% Regeneração de Recurso",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_tick_earrings",
+        "name": "Brincos do Tique-Taque",
+        "slot": "earrings",
+        "class_id": "any",
+        "rarity": "excellent",
+        "req_level": 62,
+        "bonus": "+9% Cura da Poção",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_meridian_ring",
+        "name": "Anel do Meridiano",
+        "slot": "ring",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 84,
+        "bonus": "+24% Dano Crítico",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_vesper_hourglass",
+        "name": "Ampulheta de Vésper",
+        "slot": "pendant",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 82,
+        "bonus": "+36% Regeneração de Recurso",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_glass_seed_earrings",
+        "name": "Brincos da Semente de Vidro",
+        "slot": "earrings",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 82,
+        "bonus": "+12% Cura da Poção",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_leaf_earrings",
+        "name": "Brincos de Folha-Prata",
+        "slot": "earrings",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 90,
+        "bonus": "+14% Cura da Poção",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_dew_pendant",
+        "name": "Gota de Ysmerel",
+        "slot": "pendant",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 92,
+        "bonus": "+41% Regeneração de Recurso",
+        "upgrade_max": 9
+      },
+      {
+        "id": "acc_naevra_ring",
+        "name": "Anel da Rainha sem Aurora",
+        "slot": "ring",
+        "class_id": "any",
+        "rarity": "ancient",
+        "req_level": 102,
+        "bonus": "+29% Dano Crítico",
+        "upgrade_max": 9
+      },
+      {
         "id": "pet_luma_fox",
         "name": "Luma, Raposa Etérea",
         "slot": "pet",
         "class_id": "any",
         "rarity": "rare",
         "req_level": 1,
-        "bonus": "Coleta automática de ouro/itens (auto-loot estilo Torchlight) e pode vender lixo na cidade",
+        "bonus": "Recolhe sozinha o ouro e os itens do chão",
         "upgrade_max": 0
       }
     ],
@@ -1244,6 +2671,182 @@
           "skill": "sk_turret_beacon",
           "power": 0.1,
           "text": "Torreta Etérea causa 10% mais dano"
+        }
+      },
+      {
+        "id": "set_lake_oath",
+        "name": "Juramento do Lago",
+        "class_id": "blade_vanguard",
+        "two": "+6% Vida Máxima",
+        "four": {
+          "skill": "sk_valen_rift",
+          "power": 0.12,
+          "text": "Fenda de Valen causa 12% mais dano"
+        }
+      },
+      {
+        "id": "set_thaw_veil",
+        "name": "Véu do Degelo",
+        "class_id": "aether_arcanist",
+        "two": "+6% Regeneração de Recurso",
+        "four": {
+          "skill": "sk_star_chain",
+          "power": 0.12,
+          "text": "Corrente Estelar causa 12% mais dano"
+        }
+      },
+      {
+        "id": "set_lantern_watch",
+        "name": "Vigília das Lanternas",
+        "class_id": "sylvan_ranger",
+        "two": "+6% Dano do Golpe Comum",
+        "four": {
+          "skill": "sk_arrow_rain",
+          "power": 0.12,
+          "text": "Chuva de Flechas causa 12% mais dano"
+        }
+      },
+      {
+        "id": "set_iron_diver",
+        "name": "Escafandro de Ferro",
+        "class_id": "rune_gunblade",
+        "two": "+6% Redução de Recarga",
+        "four": {
+          "skill": "sk_pressure_bomb",
+          "power": 0.12,
+          "text": "Bomba de Pressão causa 12% mais dano"
+        }
+      },
+      {
+        "id": "set_clock_sentinel",
+        "name": "Sentinela da Torre",
+        "class_id": "blade_vanguard",
+        "two": "+7% Dano do Golpe Comum",
+        "four": {
+          "skill": "sk_twisting_slash",
+          "power": 0.14,
+          "text": "Corte Giratório causa 14% mais dano"
+        }
+      },
+      {
+        "id": "set_thirteenth_hour",
+        "name": "Décima Terceira Hora",
+        "class_id": "aether_arcanist",
+        "two": "+7% Redução de Recarga",
+        "four": {
+          "skill": "sk_evil_spirits_homage",
+          "power": 0.14,
+          "text": "Espiral Astral causa 14% mais dano"
+        }
+      },
+      {
+        "id": "set_tomorrow_scout",
+        "name": "Trilha do Amanhã",
+        "class_id": "sylvan_ranger",
+        "two": "+7% Velocidade",
+        "four": {
+          "skill": "sk_triple_shot",
+          "power": 0.14,
+          "text": "Disparo Triplo causa 14% mais dano"
+        }
+      },
+      {
+        "id": "set_mainspring",
+        "name": "Mola-Mestra",
+        "class_id": "rune_gunblade",
+        "two": "+7% Dano do Golpe Comum",
+        "four": {
+          "skill": "sk_overdrive_arc",
+          "power": 0.14,
+          "text": "Arco de Sobrecarga causa 14% mais dano"
+        }
+      },
+      {
+        "id": "set_vesper_wall",
+        "name": "Muralha de Vésper",
+        "class_id": "blade_vanguard",
+        "two": "+9% Vida Máxima",
+        "four": {
+          "skill": "sk_valen_leap",
+          "power": 0.16,
+          "text": "Salto do Bastião causa 16% mais dano"
+        }
+      },
+      {
+        "id": "set_living_glass",
+        "name": "Vidro Vivo",
+        "class_id": "aether_arcanist",
+        "two": "+9% Regeneração de Recurso",
+        "four": {
+          "skill": "sk_meteor_bloom",
+          "power": 0.16,
+          "text": "Chuva de Meteoros causa 16% mais dano"
+        }
+      },
+      {
+        "id": "set_sunless_hunt",
+        "name": "Caçada sem Sol",
+        "class_id": "sylvan_ranger",
+        "two": "+9% Dano do Golpe Comum",
+        "four": {
+          "skill": "sk_vine_snare",
+          "power": 0.16,
+          "text": "Prisão de Raízes causa 16% mais dano"
+        }
+      },
+      {
+        "id": "set_black_foundry",
+        "name": "Fundição Negra",
+        "class_id": "rune_gunblade",
+        "two": "+9% Vida Máxima",
+        "four": {
+          "skill": "sk_turret_beacon",
+          "power": 0.16,
+          "text": "Torreta Etérea causa 16% mais dano"
+        }
+      },
+      {
+        "id": "set_dawn_warden",
+        "name": "Sentinela da Alvorada",
+        "class_id": "blade_vanguard",
+        "two": "+10% Vida Máxima",
+        "four": {
+          "skill": "sk_valen_rift",
+          "power": 0.18,
+          "text": "Fenda de Valen causa 18% mais dano"
+        }
+      },
+      {
+        "id": "set_moon_silk",
+        "name": "Seda de Luar",
+        "class_id": "aether_arcanist",
+        "two": "+10% Redução de Recarga",
+        "four": {
+          "skill": "sk_star_chain",
+          "power": 0.18,
+          "text": "Corrente Estelar causa 18% mais dano"
+        }
+      },
+      {
+        "id": "set_white_stag",
+        "name": "Passo do Cervo Branco",
+        "class_id": "sylvan_ranger",
+        "two": "+10% Velocidade",
+        "four": {
+          "skill": "sk_triple_shot",
+          "power": 0.18,
+          "text": "Disparo Triplo causa 18% mais dano"
+        }
+      },
+      {
+        "id": "set_heartwood",
+        "name": "Cerne Vivo",
+        "class_id": "rune_gunblade",
+        "two": "+10% Dano do Golpe Comum",
+        "four": {
+          "skill": "sk_chrono_burst",
+          "power": 0.18,
+          "text": "Rajada Crono causa 18% mais dano"
         }
       }
     ],

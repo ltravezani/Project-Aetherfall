@@ -13,6 +13,8 @@ var current := 100.0
 var defense := 0.0
 ## Parte do dano de fogo que não passa, de 0 a MAX_FIRE_RESIST.
 var fire_resist := 0.0
+## Multiplica o dano recebido, como o de um chefe de joelhos.
+var vulnerability := 1.0
 ## Absorve dano antes da vida.
 var shield := 0.0
 
@@ -32,7 +34,7 @@ func is_dead() -> bool:
 func take_damage(raw: float, critical := false, source: Node3D = null, is_fire := false) -> int:
 	if is_dead():
 		return 0
-	var amount := CombatMath.reduce(raw * (1.0 - clampf(fire_resist, 0.0, MAX_FIRE_RESIST) if is_fire else 1.0), defense)
+	var amount := CombatMath.reduce(raw * vulnerability * (1.0 - clampf(fire_resist, 0.0, MAX_FIRE_RESIST) if is_fire else 1.0), defense)
 	var absorbed := minf(shield, amount)
 	shield -= absorbed
 	current = maxf(0.0, current - (amount - absorbed))

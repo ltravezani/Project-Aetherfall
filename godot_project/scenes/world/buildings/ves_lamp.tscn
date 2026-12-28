@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ves_lamp_mesh.res" id="1_qe0ji"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xvwoh"]
+size = Vector3(0.6, 3, 0.6)
+
+[node name="VesLamp" type="Node3D" unique_id=712047726]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1708208383]
+visibility_range_end = 70.0
+mesh = ExtResource("1_qe0ji")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=552815562]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1136087357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_xvwoh")

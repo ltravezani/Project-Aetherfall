@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ves_wall_broken_mesh.res" id="1_dq6h5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hu2lb"]
+size = Vector3(4.4, 5, 2.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ywhwe"]
+size = Vector3(4, 2.6, 2.8)
+
+[node name="VesWallBroken" type="Node3D" unique_id=868654323]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=488413017]
+mesh = ExtResource("1_dq6h5")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=19511914]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1588333011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 2.4, 0)
+shape = SubResource("BoxShape3D_hu2lb")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=71699241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.2, 0)
+shape = SubResource("BoxShape3D_ywhwe")

@@ -9,15 +9,15 @@ enum Profile { LIGHT, HIGH, CUSTOM }
 
 const NAMES := {Profile.LIGHT: "Leve", Profile.HIGH: "Alta", Profile.CUSTOM: "Personalizada"}
 const PRESETS := {
-	Profile.LIGHT: {"scale": 0.7, "shadows": 1, "msaa": 0, "glow": false},
-	Profile.HIGH: {"scale": 1.0, "shadows": 2, "msaa": 1, "glow": true},
+	Profile.LIGHT: {"scale": 0.7, "auto_scale": true, "shadows": 1, "msaa": 0, "glow": false},
+	Profile.HIGH: {"scale": 1.0, "auto_scale": true, "shadows": 2, "msaa": 1, "glow": true},
 }
 
 var settings_path := "user://ajustes.cfg"
 var profile := Profile.HIGH
-## "scale": resolução do 3D. "shadows": 0 desligadas, 1 simples, 2 completas. "msaa": 0, 1 (2x) ou 2 (4x). "fps_limit": 0 sem limite.
+## "scale": resolução do 3D. "auto_scale": baixa essa resolução um pouco enquanto a placa não acompanha a tela. "shadows": 0 desligadas, 1 simples, 2 completas. "msaa": 0, 1 (2x) ou 2 (4x). "fps_limit": 0 sem limite.
 var options := {
-	"scale": 1.0, "shadows": 2, "msaa": 1, "glow": true,
+	"scale": 1.0, "auto_scale": true, "shadows": 2, "msaa": 1, "glow": true, "outline": false,
 	"fullscreen": false, "vsync": true, "fps_limit": 0, "show_fps": false,
 	"shake": true, "hit_pause": true, "numbers": true, "weather": true, "auto_aim": true, "auto_mount": true,
 	"pointer": "engrenagem", "pointer_size": 1, "pointer_color": "latao",
@@ -37,7 +37,19 @@ const UI_VIEW := Vector2(1280, 720)
 const UI_MINIMUM := Vector2(1152, 648)
 const UI_SIZES: Array[float] = [0.8, 1.0, 1.2]
 
+## Resolução automática: de quanto em quanto muda, até onde desce e quanto tempo observa antes de descer ou subir.
+const SCALE_STEP := 0.05
+const SCALE_FLOOR := 0.5
+const SCALE_DOWN_AFTER := 1.0
+const SCALE_UP_AFTER := 6.0
+
 var _fps: Label
+## Resolução em uso agora: igual a "scale", ou menor enquanto a automática segura os quadros.
+var live_scale := 1.0
+var _watched := 0.0
+var _frames := 0
+var _gpu_sum := 0.0
+var _calm := 0.0
 
 
 func _ready() -> void:
@@ -46,7 +58,11 @@ func _ready() -> void:
 	profile = Profile.LIGHT if integrated else Profile.HIGH
 	options.merge(PRESETS[profile], true)
 	var config := ConfigFile.new()
-	config.load(settings_path)
+	# Sem tela só rodam os testes: eles partem do padrão e não mexem nos ajustes de quem joga.
+	if DisplayServer.get_name() == "headless":
+		settings_path = "user://ajustes_teste.cfg"
+	else:
+		config.load(settings_path)
 	for key: String in options:
 		var value: Variant = config.get_value("video", key, options[key])
 		if typeof(value) == typeof(options[key]):
@@ -72,9 +88,68 @@ func _ready() -> void:
 	_apply()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _fps.visible:
 		_fps.text = "%d fps" % Engine.get_frames_per_second()
+	if options["auto_scale"] and options["scale"] > SCALE_FLOOR and DisplayServer.get_name() != "headless":
+		_watch(delta)
+
+
+## Junta um segundo de quadros e decide se a resolução desce, sobe ou fica.
+func _watch(delta: float) -> void:
+	# Um quadro muito longo é carregamento, não falta de placa.
+	if delta > 0.15:
+		_restart_watch()
+		return
+	_watched += delta
+	_frames += 1
+	_gpu_sum += RenderingServer.viewport_get_measured_render_time_gpu(get_tree().root.get_viewport_rid())
+	if _watched < SCALE_DOWN_AFTER:
+		return
+	var next := next_scale(live_scale, options["scale"], _watched / _frames * 1000.0, _gpu_sum / _frames, frame_goal())
+	if next > live_scale:
+		_calm += _watched
+		if _calm < SCALE_UP_AFTER:
+			next = live_scale
+	else:
+		_calm = 0.0
+	if next != live_scale:
+		_calm = 0.0
+		_set_live_scale(next)
+	_restart_watch()
+
+
+func _restart_watch() -> void:
+	_watched = 0.0
+	_frames = 0
+	_gpu_sum = 0.0
+
+
+## Quanto cada quadro pode durar, em milésimos de segundo: o ritmo da tela, até 60 por segundo, ou o limite escolhido.
+func frame_goal() -> float:
+	var rate := DisplayServer.screen_get_refresh_rate()
+	rate = 60.0 if rate <= 0.0 else minf(rate, 60.0)
+	if options["fps_limit"] > 0:
+		rate = minf(rate, options["fps_limit"])
+	return 1000.0 / rate
+
+
+## Próxima resolução, dado o tempo médio do quadro e o da placa. Só desce quando o quadro atrasa por causa da placa,
+## e só sobe quando a conta feita com a resolução maior ainda cabe no quadro.
+static func next_scale(now: float, most: float, frame_ms: float, gpu_ms: float, goal: float) -> float:
+	if frame_ms > goal * 1.06 and gpu_ms > goal * 0.78:
+		var steps := 2.0 if frame_ms > goal * 1.35 else 1.0
+		return maxf(snappedf(now - SCALE_STEP * steps, 0.01), minf(SCALE_FLOOR, most))
+	var up := minf(snappedf(now + SCALE_STEP, 0.01), most)
+	# Parte do quadro não depende da resolução; na prática o tempo cresce junto com ela, não com o quadrado.
+	if up > now and gpu_ms * up / now < goal * 0.8:
+		return up
+	return now
+
+
+func _set_live_scale(value: float) -> void:
+	live_scale = value
+	get_tree().root.scaling_3d_scale = value
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -136,13 +211,17 @@ func _apply_window() -> void:
 
 func _apply() -> void:
 	var viewport := get_tree().root
-	viewport.scaling_3d_scale = options["scale"]
+	_set_live_scale(options["scale"])
+	RenderingServer.viewport_set_measure_render_time(viewport.get_viewport_rid(), options["auto_scale"])
+	_calm = 0.0
+	_restart_watch()
 	viewport.mesh_lod_threshold = 3.0 if options["scale"] < 0.8 else 1.0
 	viewport.msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][options["msaa"]]
 	RenderingServer.directional_shadow_atlas_set_size(4096 if options["shadows"] == 2 else 1024, true)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if options["vsync"] else DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = options["fps_limit"]
 	_fps.visible = options["show_fps"]
+	Outline.refresh(get_tree())
 	for node in viewport.find_children("*", "", true, false):
 		_apply_to_node(node)
 
@@ -151,6 +230,9 @@ func _apply_to_node(node: Node) -> void:
 	if node is WorldEnvironment and node.environment != null:
 		node.environment.glow_enabled = options["glow"]
 	elif node is DirectionalLight3D:
+		# A câmera nunca mostra o céu. Se o sol entrasse nele, cada mudança de cor da luz, como ao trocar de bioma,
+		# faria a placa refazer os reflexos do céu inteiro a cada quadro.
+		node.sky_mode = DirectionalLight3D.SKY_MODE_LIGHT_ONLY
 		# Só volta a dar sombra a luz que já dava.
 		if not node.has_meta("casts_shadow"):
 			node.set_meta("casts_shadow", node.shadow_enabled)

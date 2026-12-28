@@ -7,15 +7,18 @@ const MAPS := {
 	"frostspire_citadel": "res://scenes/world/frostspire_citadel.tscn",
 	"crypt_of_embers": "res://scenes/dungeons/crypt_of_embers.tscn",
 	"lost_tower": "res://scenes/dungeons/lost_tower.tscn",
+	"tomorrow_ruins": "res://scenes/world/tomorrow_ruins.tscn",
+	"ysmerel_realm": "res://scenes/world/ysmerel_realm.tscn",
+	"ithravel_castle": "res://scenes/dungeons/ithravel_castle.tscn",
 }
 
 ## Mapas com vila, para onde o retorno leva; "HOME" vale quando nenhum portal de vila está aberto.
-const TOWNS: PackedStringArray = ["valen_bastion", "sylvara_canopy", "frostspire_citadel"]
+const TOWNS: PackedStringArray = ["valen_bastion", "sylvara_canopy", "frostspire_citadel", "tomorrow_ruins", "ysmerel_realm"]
 const HOME := "valen_bastion"
 
 const DEFAULT_CLASS := "blade_vanguard"
-## Teclas 1 a 6, na ordem dos espaços da barra.
-const SLOT_ACTIONS: PackedStringArray = ["skill_1", "skill_2", "skill_3", "use_potion", "skill_5", "skill_6"]
+## Teclas 1 a 7, na ordem dos espaços da barra.
+const SLOT_ACTIONS: PackedStringArray = ["skill_1", "skill_2", "skill_3", "skill_4", "skill_5", "skill_6", "skill_7"]
 
 signal hotbar_changed
 
@@ -40,9 +43,10 @@ var opened: Array[String] = []
 var guided_quest := ""
 ## Evento do mapa -> instante, em Time.get_ticks_msec(), em que ele volta a aceitar desafio. Não é salvo.
 var event_rest: Dictionary[String, int] = {}
-## Visita aos ecos da Cripta em andamento: {"good", "bad", "level"}, ou vazio. Não é salva.
+## Visita aos ecos em andamento: {"good", "bad", "level", "map"}, ou vazio. Não é salva.
 var echo := {}
-var echo_offers: Array[Dictionary] = []
+## Masmorra -> as três visitas à escolha.
+var echo_offers := {}
 ## Linhas do chat, [tipo, texto]: passam de um mapa para o outro, mas não são salvas.
 var chat: Array[Array] = []
 
@@ -69,9 +73,9 @@ func can_travel_to(map_id: String) -> bool:
 	return MAPS.has(map_id)
 
 
-## Alguns portais só abrem depois de uma missão ("needs_quest" em maps.json).
+## Alguns portais só abrem depois de uma missão e em um nível ("needs_quest" e "needs_level" em maps.json).
 func is_portal_open(portal: Dictionary) -> bool:
-	return can_travel_to(portal["to_map"]) and (not portal.has("needs_quest") or portal["needs_quest"] in QuestLog.completed)
+	return can_travel_to(portal["to_map"]) and level >= int(portal.get("needs_level", 0)) and (not portal.has("needs_quest") or portal["needs_quest"] in QuestLog.completed)
 
 
 ## Primeiro portal do caminho entre dois mapas, passando só por mapas já prontos.
@@ -90,10 +94,10 @@ func next_map(from_map: String, to_map: String) -> String:
 
 func travel(from_map: String, to_map: String) -> void:
 	came_from = from_map
-	# Sair da Cripta encerra a visita aos ecos.
+	# Sair da masmorra encerra a visita aos ecos.
 	if from_map != to_map:
 		echo = {}
-	LoadingScreen.travel(get_tree(), MAPS[to_map], GameDatabase.get_map_by_id(to_map)["name"] if echo.is_empty() else "Ecos da Cripta")
+	LoadingScreen.travel(get_tree(), MAPS[to_map], GameDatabase.get_map_by_id(to_map)["name"] if echo.is_empty() else GameDatabase.echoes["places"][to_map]["name"])
 
 
 ## Volta a uma cidade sem passar por portal: o herói aparece na praça.
@@ -109,6 +113,9 @@ func display_name() -> String:
 
 ## Monta a barra padrão quando ela está vazia e tira o que não é da classe.
 func check_hotbar(skills: Array[Dictionary]) -> void:
+	# Partidas de antes da quarta skill tinham seis espaços: a nova entra na tecla 4, e o que vinha depois anda um.
+	if hotbar.size() == SLOT_ACTIONS.size() - 1 and skills.size() > 3:
+		hotbar.insert(3, skills[3]["id"])
 	if hotbar.size() != SLOT_ACTIONS.size():
 		hotbar.assign(skills.map(func(skill: Dictionary) -> String: return skill["id"]) + ["potion"])
 		while hotbar.size() < SLOT_ACTIONS.size():

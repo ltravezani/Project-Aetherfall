@@ -53,8 +53,8 @@ func _ready() -> void:
 
 
 func _test_player() -> void:
-	_check(_combat.skills.map(func(skill: Dictionary) -> String: return skill["id"]) == ["sk_twisting_slash", "sk_valen_leap", "sk_aether_bastion"], "3 skills da Vanguarda lidas do JSON")
-	_check(_world.hud.action_bar.slots.size() == 8, "barra com clique, 1 a 6 e espaço")
+	_check(_combat.skills.map(func(skill: Dictionary) -> String: return skill["id"]) == ["sk_twisting_slash", "sk_valen_leap", "sk_aether_bastion", "sk_valen_rift"], "4 skills da Vanguarda lidas do JSON")
+	_check(_world.hud.action_bar.slots.size() == 8, "barra com 1 a 7 e espaço")
 
 	await _go_to(_arena)
 	var front := _dummy(Vector3(0, 0, -2.2))
@@ -129,8 +129,8 @@ func _test_player() -> void:
 
 	_player.health.take_damage(120.0)
 	life = _player.health.current
-	await _press(KEY_4)
-	_check(_player.health.current > life and Inventory.potions == Inventory.BELT - 1, "tecla 4 bebe a poção")
+	await _press(KEY_5)
+	_check(_player.health.current > life and Inventory.potions == Inventory.BELT - 1, "tecla 5 bebe a poção")
 
 	var level := _combat.level
 	_combat.gain_experience(_combat.needed_experience())
@@ -149,6 +149,9 @@ func _test_zones() -> void:
 	var map := GameDatabase.get_map_by_id("valen_bastion")
 	var problems: Array[String] = []
 	for zone: Dictionary in map["spawn_zones"]:
+		if zone.has("needs_quest"):
+			_check(not _world.spawners.has(zone["monster_id"]), "%s só aparece mais adiante na história" % zone["monster_id"])
+			continue
 		var spawner: MonsterSpawner = _world.spawners[zone["monster_id"]]
 		var alive := spawner.alive()
 		if alive.size() != int(zone["max_alive"]):

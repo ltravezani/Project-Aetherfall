@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.36450982, 0.4227451, 0.55, 1)
+emission_enabled = true
+emission = Color(0.6627451, 0.76862746, 1, 1)
+emission_energy_multiplier = 0.825

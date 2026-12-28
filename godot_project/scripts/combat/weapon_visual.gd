@@ -26,6 +26,26 @@ const PALETTES := {
 	"wpn_lightning_rivet": [Color("#8fa6c4"), Color("#3b3b4a"), Color("#6fb4ff")],
 	"wpn_copper_thunder": [Color("#c4703f"), Color("#3f2a24"), Color("#ffe07a")],
 	"wpn_ember_railblade": [Color("#5a5f78"), Color("#2b2430"), Color("#ff8a2b")],
+	"wpn_spring_oath": [Color("#d5e2ee"), Color("#3f7a4a"), Color("#8dffb0")],
+	"wpn_thaw_heart": [Color("#b8c8d8"), Color("#3a5a6a"), Color("#6ff5e0")],
+	"wpn_last_lantern": [Color("#d8b060"), Color("#3a4a6a"), Color("#ffd98a")],
+	"wpn_lake_tide": [Color("#8fa4b8"), Color("#26404c"), Color("#4fe8f0")],
+	"wpn_unborn_iron": [Color("#4a4650"), Color("#2c2026"), Color("#ff7a2a")],
+	"wpn_thirteenth_bell": [Color("#c9a050"), Color("#33264a"), Color("#d08aff")],
+	"wpn_pendulum_bow": [Color("#c08a3c"), Color("#3a3038"), Color("#ffb85a")],
+	"wpn_early_shot": [Color("#8d7a5c"), Color("#4a2c22"), Color("#7fe3ff")],
+	"wpn_vesper_oath": [Color("#a8a2c8"), Color("#7a2440"), Color("#ff9ad0")],
+	"wpn_glass_garden": [Color("#8fb4d0"), Color("#2c3c60"), Color("#c49aff")],
+	"wpn_wire_bow": [Color("#6f7a8c"), Color("#2a2832"), Color("#ff6a9a")],
+	"wpn_slag_cannon": [Color("#3a363e"), Color("#7a3c22"), Color("#ff6a1e")],
+	"wpn_hour_hand": [Color("#e0b85a"), Color("#2a2440"), Color("#ffe6a0")],
+	"wpn_noon_star": [Color("#e8c060"), Color("#3a2c58"), Color("#fff0b0")],
+	"wpn_second_bow": [Color("#dcb45c"), Color("#2c2844"), Color("#9fe8ff")],
+	"wpn_minute_cutter": [Color("#d0a858"), Color("#2a2438"), Color("#ffc6f4")],
+	"wpn_dawn_branch": [Color("#e8dcb8"), Color("#8a6a4a"), Color("#ffd98a")],
+	"wpn_moon_bough": [Color("#dfe6ff"), Color("#c4b8a6"), Color("#a9c4ff")],
+	"wpn_stag_bow": [Color("#8fc498"), Color("#eae2d2"), Color("#8cf5d2")],
+	"wpn_rootlock": [Color("#c79a50"), Color("#5c4030"), Color("#c4ff86")],
 	"unq_lonely_comet": [Color("#7a4a34"), Color("#2c2238"), Color("#ff9a4a")],
 	"unq_split_prism": [Color("#c98f3c"), Color("#2e2a44"), Color("#ff9ae0")],
 }
@@ -160,7 +180,7 @@ func _apply(new_level: int) -> void:
 	_aura.set_shader_parameter("prismatic", look["prismatic"])
 	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		if mesh.has_meta("aura"):
-			mesh.material_overlay = _aura if look["aura"] > 0.0 else plain_overlay
+			mesh.material_overlay = _aura if look["aura"] > 0.0 else plain_overlay if plain_overlay != null else Outline.overlay()
 	_sparks.emitting = look["sparks"] > 0
 	if look["sparks"] > 0:
 		_sparks.amount = roundi(look["sparks"] * boost)
@@ -172,6 +192,7 @@ func _toon(color: Color) -> ShaderMaterial:
 	var toon := ShaderMaterial.new()
 	toon.shader = CharacterModel.TOON_SHADER
 	toon.set_shader_parameter("albedo_color", color)
+	toon.set_shader_parameter("shine", 0.7)
 	_toons.append(toon)
 	return toon
 
@@ -247,6 +268,77 @@ func _shape_sword(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) -> vo
 					MeshKit.tube(gem, [root, root + Vector3(side * (0.075 - i * 0.008), 0.09, 0)], [0.018, 0.004], 5)
 				MeshKit.tube(wood, [Vector3(0, 0.08, 0), Vector3(side * 0.1, 0.06, 0.01), Vector3(side * 0.19, 0.12, 0), Vector3(side * 0.17, 0.2, 0), Vector3(side * 0.13, 0.17, 0)], [0.034, 0.028, 0.021, 0.014, 0.005], 7)
 				MeshKit.plate(gem, PackedVector2Array([Vector2(side * 0.18, 0.12), Vector2(side * 0.24, 0.15), Vector2(side * 0.3, 0.24), Vector2(side * 0.21, 0.21)]), 0.014, 0.006)
+		"wpn_spring_oath":
+			# A espada do príncipe: lâmina reta de prata com um ramo em flor enrolado nela.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.06, 0.12), Vector2(-0.07, 0.86), Vector2(0, 1.26), Vector2(0.07, 0.86), Vector2(0.06, 0.12)]), 0.036, 0.03)
+			var vine := PackedVector3Array()
+			var thick := PackedFloat32Array()
+			for i in 17:
+				var angle := i * 0.8
+				vine.append(Vector3(cos(angle) * 0.085, 0.12 + i * 0.05, sin(angle) * 0.045))
+				thick.append(lerpf(0.017, 0.004, i / 16.0))
+			MeshKit.tube(wood, vine, thick, 5)
+			for i: int in [2, 5, 8, 11, 14]:
+				var out := Vector3(signf(vine[i].x), 0.3, signf(vine[i].z) * 0.6).normalized()
+				for k in 5:
+					MeshKit.crystal(gem, vine[i], (out + Vector3(0, cos(TAU * k / 5.0), sin(TAU * k / 5.0)) * 0.8).normalized(), 0.085 - i * 0.002, 0.018, Color.WHITE)
+			for side: float in [-1.0, 1.0]:
+				MeshKit.tube(metal, [Vector3(0, 0.09, 0), Vector3(side * 0.13, 0.08, 0), Vector3(side * 0.22, 0.17, 0), Vector3(side * 0.18, 0.23, 0)], [0.034, 0.028, 0.018, 0.004], 7)
+		"wpn_unborn_iron":
+			# Bloco de ferro que nunca terminou de ser forjado: sem ponta, trincado e ainda quente.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.09, 0.13), Vector2(-0.13, 0.24), Vector2(-0.12, 0.56), Vector2(-0.15, 0.7), Vector2(-0.13, 1.08), Vector2(-0.05, 1.2), Vector2(0.01, 1.13),
+					Vector2(0.09, 1.24), Vector2(0.14, 1.02), Vector2(0.12, 0.8), Vector2(0.15, 0.62), Vector2(0.11, 0.4), Vector2(0.13, 0.22), Vector2(0.08, 0.13)]), 0.062, 0.018)
+			for crack: Array in [[Vector2(-0.02, 0.18), Vector2(0.03, 0.34), Vector2(-0.03, 0.5), Vector2(0.02, 0.7), Vector2(-0.02, 0.88), Vector2(0.01, 1.1)], [Vector2(0.03, 0.34), Vector2(0.1, 0.44)], [Vector2(-0.03, 0.5), Vector2(-0.1, 0.6)], [Vector2(0.02, 0.7), Vector2(0.1, 0.84)], [Vector2(-0.02, 0.88), Vector2(-0.1, 1.0)]]:
+				for side: float in [-1.0, 1.0]:
+					var seam := PackedVector3Array()
+					var thick := PackedFloat32Array()
+					for i in crack.size():
+						seam.append(Vector3(crack[i].x, crack[i].y, side * 0.031))
+						thick.append(lerpf(0.016, 0.005, i / float(crack.size())))
+					MeshKit.tube(gem, seam, thick, 5)
+			MeshKit.box(metal, Transform3D(Basis(), Vector3(0, 0.1, 0)), Vector3(0.34, 0.06, 0.09))
+			for side: float in [-1.0, 1.0]:
+				MeshKit.lathe(metal, [Vector2(0.0, -0.055), Vector2(0.05, -0.03), Vector2(0.05, 0.03), Vector2(0.0, 0.055)], 6, Color.WHITE, Vector3(side * 0.18, 0.1, 0))
+		"wpn_vesper_oath":
+			# Lâmina de duas hastes, com a promessa escrita em luz no vão, e a guarda em forma de portão.
+			for side: float in [-1.0, 1.0]:
+				MeshKit.plate(metal, PackedVector2Array([Vector2(side * 0.03, 0.14), Vector2(side * 0.1, 0.16), Vector2(side * 0.115, 0.86), Vector2(side * 0.02, 1.26), Vector2(side * 0.0, 1.24), Vector2(side * 0.0, 1.02), Vector2(side * 0.034, 0.92)]), 0.04, 0.014)
+				for i in 2:
+					MeshKit.box(metal, Transform3D(Basis(), Vector3(side * (0.13 + i * 0.075), 0.15 + i * 0.02, 0)), Vector3(0.045, 0.13 - i * 0.03, 0.07))
+				MeshKit.tube(wood, [Vector3(side * 0.2, 0.08, 0), Vector3(side * 0.24, -0.06, 0.01), Vector3(side * 0.21, -0.2, 0.02)], [0.03, 0.022, 0.002], 6)
+			MeshKit.box(metal, Transform3D(Basis(), Vector3(0, 0.1, 0)), Vector3(0.46, 0.045, 0.085))
+			for i in 7:
+				var at := Vector3(0, 0.24 + i * 0.1, 0)
+				MeshKit.box(gem, Transform3D(Basis(Vector3.BACK, 0.5 if i % 2 == 0 else -0.5), at), Vector3(0.05, 0.014, 0.02))
+				MeshKit.box(gem, Transform3D(Basis(Vector3.BACK, -0.9 if i % 3 == 0 else PI / 2.0), at + Vector3(0, 0.03, 0)), Vector3(0.036, 0.012, 0.02))
+			MeshKit.lathe(gem, [Vector2(0.0, -0.05), Vector2(0.045, 0.0), Vector2(0.0, 0.05)], 8, Color.WHITE, Vector3(0, 0.1, 0.03))
+		"wpn_hour_hand":
+			# O ponteiro das horas da Torre: haste vazada que termina em folha, com o mostrador na guarda.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.045, 0.2), Vector2(-0.03, 0.62), Vector2(-0.12, 0.8), Vector2(-0.1, 0.94), Vector2(-0.035, 1.02), Vector2(0, 1.34), Vector2(0.035, 1.02), Vector2(0.1, 0.94), Vector2(0.12, 0.8), Vector2(0.03, 0.62), Vector2(0.045, 0.2)]), 0.042, 0.018)
+			MeshKit.tube(gem, [Vector3(0, 0.24, 0), Vector3(0, 0.62, 0), Vector3(0, 0.98, 0)], [0.024, 0.026, 0.004], 6)
+			for side: float in [-1.0, 1.0]:
+				MeshKit.hoop(metal, Vector3(side * 0.085, 0.6, 0), 0.06, 0.013, -PI * 0.6, PI * 0.9)
+				MeshKit.lathe(gem, [Vector2(0.0, -0.03), Vector2(0.03, 0.0), Vector2(0.0, 0.03)], 8, Color.WHITE, Vector3(side * 0.055, 0.86, 0))
+			MeshKit.hoop(metal, Vector3(0, 0.12, 0), 0.17, 0.02)
+			MeshKit.hoop(wood, Vector3(0, 0.12, 0), 0.13, 0.012)
+			for i in 12:
+				var way := Vector3(cos(TAU * i / 12.0), sin(TAU * i / 12.0), 0)
+				MeshKit.tube(gem, [Vector3(0, 0.12, 0) + way * 0.11, Vector3(0, 0.12, 0) + way * 0.15], [0.008, 0.008], 4)
+			metal.append_from(Steampunk.gear_mesh(0.085, 12, 0.07), 0, Transform3D(Basis(), Vector3(0, 0.12, 0)))
+		"wpn_dawn_branch":
+			# Galho que virou lâmina: o fio é uma folha comprida, e a madeira sobe trançada até o meio.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.03, 0.12), Vector2(-0.085, 0.3), Vector2(-0.1, 0.52), Vector2(-0.075, 0.84), Vector2(-0.02, 1.16), Vector2(0.03, 1.34), Vector2(0.075, 1.08), Vector2(0.11, 0.76), Vector2(0.105, 0.46), Vector2(0.06, 0.24), Vector2(0.03, 0.12)]), 0.04, 0.03)
+			ElfKit.braid(wood, [Vector3(0, 0.02, 0), Vector3(0.012, 0.22, 0), Vector3(-0.008, 0.44, 0), Vector3(0.008, 0.66, 0)], 0.034, 2, 5.0, 0.3)
+			for side: float in [-1.0, 1.0]:
+				MeshKit.tube(gem, [Vector3(0.0, 0.62, side * 0.022), Vector3(0.006, 0.9, side * 0.02), Vector3(0.024, 1.2, side * 0.006)], [0.013, 0.01, 0.002], 5)
+				for i in 3:
+					var root := Vector3(0.0, 0.42 + i * 0.2, side * 0.024)
+					for turn: float in [-1.0, 1.0]:
+						MeshKit.tube(gem, [root, root + Vector3(turn * 0.05, 0.07, -side * 0.004)], [0.008, 0.002], 4)
+				# A guarda são duas folhas abertas.
+				MeshKit.plate(metal, PackedVector2Array([Vector2(side * 0.02, 0.05), Vector2(side * 0.12, 0.03), Vector2(side * 0.25, 0.1), Vector2(side * 0.32, 0.2), Vector2(side * 0.2, 0.18), Vector2(side * 0.09, 0.14)]), 0.05, 0.02)
+				MeshKit.tube(wood, [Vector3(0, 0.08, 0), Vector3(side * 0.12, 0.07, 0.01), Vector3(side * 0.2, -0.03, 0.02), Vector3(side * 0.15, -0.1, 0.02)], [0.024, 0.02, 0.012, 0.003], 6)
+			MeshKit.lathe(gem, [Vector2(0.0, -0.05), Vector2(0.042, 0.0), Vector2(0.0, 0.06)], 8, Color.WHITE, Vector3(0, 0.1, 0.03))
 		"wpn_blizzard_breaker":
 			# Cristal de gelo em lascas, preso por uma guarda de ferro.
 			MeshKit.crystal(gem, Vector3(0, 0.12, 0), Vector3.UP, 1.12, 0.1, Color.WHITE)
@@ -280,6 +372,69 @@ func _shape_staff(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) -> vo
 					MeshKit.crystal(gem, Vector3(0, 1.08, 0) + way * 0.13, (way + side * turn).normalized(), 0.1, 0.015, Color(0.85, 0.95, 1.0))
 			MeshKit.hoop(metal, Vector3(0, 1.08, 0), 0.105, 0.012)
 			MeshKit.crystal(gem, Vector3(0, 0.98, 0), Vector3.UP, 0.2, 0.05, Color.WHITE)
+		"wpn_thaw_heart":
+			# Coração de água preso em duas mãos de gelo, com gotas em volta.
+			MeshKit.lathe(gem, [Vector2(0.0, -0.13), Vector2(0.08, -0.03), Vector2(0.115, 0.06), Vector2(0.08, 0.13), Vector2(0.0, 0.1)], 12, Color.WHITE, Vector3(0, 1.12, 0))
+			for i in 6:
+				var out := Vector3(cos(TAU * i / 6.0), 0, sin(TAU * i / 6.0))
+				MeshKit.tube(metal, [Vector3(0, 0.82, 0), out * 0.17 + Vector3.UP * 0.95, out * 0.2 + Vector3.UP * 1.12, out * 0.13 + Vector3.UP * (1.3 if i % 2 == 0 else 1.22)], [0.026, 0.024, 0.018, 0.004], 6)
+			for i in 5:
+				var angle := TAU * i / 5.0 + 0.4
+				MeshKit.lathe(gem, [Vector2(0.0, -0.03), Vector2(0.024, 0.0), Vector2(0.0, 0.055)], 7, Color.WHITE, Vector3(cos(angle) * 0.28, 1.05 + 0.07 * (i % 3), sin(angle) * 0.28))
+			MeshKit.hoop(metal, Vector3(0, 1.08, 0), 0.28, 0.01, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
+		"wpn_thirteenth_bell":
+			# Sino pendurado em um arco, com as treze marcas em volta.
+			var ring := Vector3(0, 1.1, 0)
+			MeshKit.hoop(metal, ring, 0.23, 0.02, -PI * 0.32, PI * 1.32)
+			MeshKit.lathe(metal, [Vector2(0.0, -0.1), Vector2(0.11, -0.13), Vector2(0.125, -0.12), Vector2(0.085, -0.07), Vector2(0.065, 0.02), Vector2(0.045, 0.12), Vector2(0.0, 0.13)], 14, Color.WHITE, ring + Vector3(0, 0.02, 0))
+			MeshKit.tube(metal, [ring + Vector3(0, 0.23, 0), ring + Vector3(0, 0.13, 0)], [0.012, 0.016], 6)
+			MeshKit.lathe(gem, [Vector2(0.0, -0.04), Vector2(0.036, 0.0), Vector2(0.0, 0.04)], 9, Color.WHITE, ring + Vector3(0, -0.145, 0))
+			MeshKit.hoop(gem, ring + Vector3(0, -0.055, 0), 0.087, 0.008, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
+			for i in 13:
+				var angle := lerpf(-PI * 0.3, PI * 1.3, i / 12.0)
+				var way := Vector3(cos(angle), sin(angle), 0)
+				MeshKit.crystal(gem if i % 2 == 0 else metal, ring + way * 0.235, way, 0.11 if i == 6 else 0.06, 0.012, Color.WHITE)
+		"wpn_glass_garden":
+			# Flor de vidro: três voltas de pétalas em torno de uma semente acesa.
+			var bud := Vector3(0, 0.98, 0)
+			for layer: Array in [[5, 0.95, 0.3, 0.0], [6, 0.5, 0.26, 0.4], [7, 0.05, 0.2, 0.1]]:
+				for i: int in layer[0]:
+					var angle: float = TAU * i / layer[0] + layer[3]
+					var out := Vector3(cos(angle), 0, sin(angle))
+					var way := (out + Vector3.UP * float(layer[1]) * 1.6).normalized()
+					MeshKit.crystal(gem if i % 2 == 0 else metal, bud + out * 0.035, way, layer[2], 0.036, Color.WHITE if i % 2 == 0 else Color(0.9, 0.95, 1.0))
+			MeshKit.lathe(gem, [Vector2(0.0, -0.06), Vector2(0.055, 0.0), Vector2(0.0, 0.1)], 9, Color.WHITE, bud + Vector3(0, 0.08, 0))
+			for i in 4:
+				var turn := i * 1.9
+				var knot := Vector3(0, 0.2 + i * 0.15, 0)
+				MeshKit.crystal(gem, knot, Vector3(cos(turn), 0.9, sin(turn)).normalized(), 0.15 - i * 0.012, 0.02, Color.WHITE)
+				MeshKit.crystal(metal, knot, Vector3(cos(turn + 0.7), 0.5, sin(turn + 0.7)).normalized(), 0.1, 0.014, Color.WHITE)
+		"wpn_noon_star":
+			# Estrela do meio-dia dentro de um planetário de três aros.
+			var sun := Vector3(0, 1.14, 0)
+			for i in 12:
+				var way := Vector3(sin(TAU * i / 12.0), cos(TAU * i / 12.0), 0)
+				MeshKit.crystal(gem if i % 3 == 0 else metal, sun + way * 0.04, way, 0.3 if i == 0 else 0.22 if i % 3 == 0 else 0.13, 0.03, Color.WHITE)
+			MeshKit.lathe(gem, [Vector2(0.0, -0.085), Vector2(0.06, -0.06), Vector2(0.085, 0.0), Vector2(0.06, 0.06), Vector2(0.0, 0.085)], 12, Color.WHITE, sun)
+			for tilt: Array in [[Basis(Vector3.RIGHT, 1.15), 0.2], [Basis(Vector3.RIGHT, 1.3) * Basis(Vector3.UP, 0.9), 0.245], [Basis(Vector3.UP, 1.2), 0.29]]:
+				MeshKit.hoop(metal, sun, tilt[1], 0.011, 0.0, TAU, tilt[0])
+				MeshKit.lathe(gem, [Vector2(0.0, -0.028), Vector2(0.028, 0.0), Vector2(0.0, 0.028)], 8, Color.WHITE, sun + (tilt[0] as Basis) * Vector3(cos(tilt[1] * 20.0), sin(tilt[1] * 20.0), 0) * float(tilt[1]))
+			for side: float in [-1.0, 1.0]:
+				MeshKit.tube(metal, [Vector3(0, 0.8, 0), Vector3(side * 0.12, 0.84, 0), Vector3(side * 0.27, 1.0, 0), Vector3(side * 0.29, 1.16, 0)], [0.026, 0.022, 0.016, 0.004], 6)
+		"wpn_moon_bough":
+			# Galho que se fecha em volta de uma lua crescente, com gotas de luar penduradas.
+			var moon := Vector3(0, 1.14, 0)
+			MeshKit.plate(gem, ElfKit.crescent(0.21, 0.16), 0.05, 0.02, Transform3D(Basis(Vector3.BACK, 0.35), moon))
+			for side: float in [-1.0, 1.0]:
+				ElfKit.braid(wood, ElfKit.curve([Vector3(0, 0.78, 0), Vector3(side * 0.13, 0.86, 0), Vector3(side * 0.27, 1.04, 0), Vector3(side * 0.25, 1.28, 0), Vector3(side * 0.09, 1.43 if side > 0.0 else 1.36, 0)], 4), 0.026, 2, 5.0, 0.15)
+				for i in 3:
+					var top := Vector3(side * (0.12 + i * 0.075), 0.86 + i * 0.1, 0)
+					MeshKit.tube(metal, [top, top + Vector3(0, -0.09 - i * 0.03, 0)], [0.004, 0.004], 4)
+					MeshKit.lathe(gem, [Vector2(0.0, -0.035), Vector2(0.02, -0.012), Vector2(0.0, 0.03)], 7, Color.WHITE, top + Vector3(0, -0.12 - i * 0.03, 0))
+				for i in 3:
+					ElfKit.blade(metal, Vector3(side * 0.25, 1.05 + i * 0.12, 0), Vector3(side, 0.7, 0.25 * (i - 1)).normalized(), Vector3.UP, 0.13, 0.055)
+			MeshKit.lathe(metal, [Vector2(0.0, -0.05), Vector2(0.045, 0.0), Vector2(0.0, 0.05)], 9, Color.WHITE, moon + Vector3(0.05, 0.02, 0))
+			ElfKit.braid(wood, [Vector3(0, -0.3, 0), Vector3(0.012, 0.1, 0), Vector3(-0.01, 0.5, 0), Vector3(0, 0.8, 0)], 0.032, 2, 7.0, 0.8)
 		"unq_lonely_comet":
 			# Cometa preso na ponta, com a cauda descendo em volta do cabo.
 			var heart := Vector3(0.02, 1.1, 0)
@@ -339,6 +494,72 @@ func _shape_bow(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) -> void
 					var root := Vector2(0.06 - i * 0.045, side * (0.24 + i * 0.16)) * size
 					var place := Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(0, root.y, -root.x))
 					MeshKit.plate(gem if i % 2 == 0 else metal, PackedVector2Array([Vector2(0, 0), Vector2(0.07, side * 0.02), Vector2(0.16, side * 0.1), Vector2(0.05, side * 0.09)]), 0.014, 0.006, place)
+			"wpn_last_lantern":
+				# Braços de latão que terminam em lanternas acesas.
+				MeshKit.tube(metal, [Vector3.ZERO, Vector3(0, side * 0.24, -0.08) * size, Vector3(0, side * 0.5, -0.01) * size, Vector3(0, side * 0.72, 0.2) * size], [0.036, 0.034, 0.026, 0.016], 7)
+				MeshKit.tube(wood, [Vector3(0, side * 0.2, -0.07) * size, Vector3(0, side * 0.36, -0.06) * size], [0.05, 0.042], 8)
+				var lamp := Vector3(0, side * 0.58, -0.09) * size
+				MeshKit.tube(metal, [Vector3(0, side * 0.52, 0.0) * size, lamp + Vector3(0, 0.1, 0)], [0.012, 0.01], 5)
+				MeshKit.lathe(gem, [Vector2(0.0, -0.07), Vector2(0.045, -0.05), Vector2(0.05, 0.03), Vector2(0.0, 0.06)], 8, Color.WHITE, lamp)
+				MeshKit.lathe(metal, [Vector2(0.065, 0.04), Vector2(0.03, 0.09), Vector2(0.0, 0.11)], 8, Color.WHITE, lamp)
+				MeshKit.lathe(metal, [Vector2(0.0, -0.1), Vector2(0.055, -0.07), Vector2(0.055, -0.055)], 8, Color.WHITE, lamp)
+			"wpn_pendulum_bow":
+				# Braços de ferro com um pêndulo de latão pendurado em cada ponta.
+				MeshKit.tube(wood, [Vector3.ZERO, Vector3(0, side * 0.2, -0.07) * size, Vector3(0, side * 0.44, -0.05) * size, Vector3(0, side * 0.62, 0.06) * size, Vector3(0, side * 0.73, 0.21) * size], [0.036, 0.036, 0.03, 0.022, 0.012], 7)
+				MeshKit.plate(metal, PackedVector2Array([Vector2(0.03, side * 0.16), Vector2(0.12, side * 0.3), Vector2(0.09, side * 0.5), Vector2(-0.03, side * 0.62), Vector2(0.04, side * 0.44), Vector2(0.05, side * 0.3)]), 0.026, 0.008, Transform3D(Basis(Vector3.UP, PI / 2.0).scaled(Vector3.ONE * size), Vector3.ZERO))
+				var pin := Vector3(0, side * 0.5, -0.05) * size
+				var weight := pin + Vector3(0, -0.2, -0.05)
+				MeshKit.tube(metal, [pin, weight], [0.009, 0.009], 5)
+				MeshKit.hoop(metal, weight, 0.055, 0.014, 0.0, TAU, Basis(Vector3.UP, PI / 2.0))
+				MeshKit.lathe(gem, [Vector2(0.0, -0.05), Vector2(0.042, 0.0), Vector2(0.0, 0.05)], 10, Color.WHITE, weight)
+				metal.append_from(Steampunk.gear_mesh(0.075, 9, 0.05), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), pin))
+			"wpn_wire_bow":
+				# Três arames trançados, com farpas e uma flor de sucata na ponta.
+				for strand in 3:
+					var points := PackedVector3Array()
+					var radii := PackedFloat32Array()
+					for i in 19:
+						var part := i / 18.0
+						var middle := Vector3(0, side * part * 0.76, -0.09 * sin(part * PI * 0.9) + 0.2 * pow(part, 3.0)) * size
+						var angle := part * 11.0 + TAU * strand / 3.0
+						var wide := lerpf(0.03, 0.012, part)
+						points.append(middle + Vector3(cos(angle) * wide, 0, sin(angle) * wide))
+						radii.append(lerpf(0.016, 0.007, part))
+						if i % 4 == strand and i > 2:
+							var out := Vector3(cos(angle), side * 0.5, sin(angle)).normalized()
+							MeshKit.tube(metal, [points[i], points[i] + out * 0.07], [0.01, 0.001], 4)
+					MeshKit.tube(gem if strand == 2 else metal, points, radii, 5)
+				var flower := Vector3(0, side * 0.42, -0.1) * size
+				for i in 5:
+					var way := Vector3(-0.0, cos(TAU * i / 5.0), sin(TAU * i / 5.0))
+					MeshKit.crystal(gem, flower, (way + Vector3(0, 0, -0.5)).normalized(), 0.1, 0.02, Color.WHITE)
+			"wpn_stag_bow":
+				# Os braços são a galhada do cervo branco, com flores nas pontas.
+				MeshKit.tube(wood, [Vector3.ZERO, Vector3(0, side * 0.18, -0.06) * size, Vector3(0, side * 0.4, -0.07) * size, Vector3(0, side * 0.6, 0.04) * size, Vector3(0, side * 0.73, 0.2) * size], [0.036, 0.038, 0.031, 0.022, 0.009], 8)
+				for branch: Array in [[0.26, -0.07, 0.07, -0.17], [0.42, -0.065, 0.17, -0.15], [0.56, 0.01, 0.2, -0.09]]:
+					var root := Vector3(0, side * float(branch[0]), branch[1]) * size
+					var end := root + Vector3(0, side * float(branch[2]), branch[3]) * size
+					MeshKit.tube(wood, [root, root.lerp(end, 0.5) + Vector3(0, -side * 0.02, 0), end], [0.022, 0.015, 0.003], 6)
+					ElfKit.flower(gem, end, (end - root).normalized(), 0.05, Color.WHITE)
+				for i in 3:
+					ElfKit.blade(metal, Vector3(0, side * (0.2 + i * 0.16), -0.05 + i * 0.03) * size, Vector3(0.5 if i % 2 == 0 else -0.5, side * 0.8, -0.3).normalized(), Vector3.FORWARD, 0.13, 0.05)
+			"wpn_second_bow":
+				# Meio mostrador: o braço é o aro, com os segundos marcados por fora.
+				var rim := PackedVector3Array()
+				var thick := PackedFloat32Array()
+				for i in 13:
+					var angle := i / 12.0 * 1.32
+					rim.append(Vector3(0, side * sin(angle) * 0.74, 0.28 - cos(angle) * 0.32) * size)
+					thick.append(lerpf(0.032, 0.01, i / 12.0))
+				MeshKit.tube(metal, rim, thick, 7)
+				for i in 11:
+					var angle := (i + 1) / 12.0 * 1.32
+					var way := Vector3(0, side * sin(angle), -cos(angle))
+					var foot := Vector3(0, side * sin(angle) * 0.74, 0.28 - cos(angle) * 0.32) * size
+					MeshKit.tube(gem if i % 3 == 1 else metal, [foot, foot + way * (0.12 if i % 3 == 1 else 0.06)], [0.012, 0.004], 5)
+				MeshKit.tube(wood, [Vector3.ZERO, Vector3(0, side * 0.13, -0.03) * size], [0.04, 0.042], 8)
+				metal.append_from(Steampunk.gear_mesh(0.09, 12, 0.04), 0, Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(0, side * 0.3, -0.03) * size))
+				MeshKit.crystal(gem, Vector3(0, side * 0.7, 0.2) * size, Vector3(0, side, 0.25).normalized(), 0.2, 0.022, Color.WHITE)
 			"wpn_aurora_bow":
 				# Lascas de cristal que se afastam do punho.
 				for i in 4:
@@ -371,6 +592,15 @@ func _shape_gunblade(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) ->
 			MeshKit.plate(metal, PackedVector2Array([Vector2(0.02, 0.17), Vector2(0.13, 0.2), Vector2(0.15, 0.62), Vector2(0.06, 1.0), Vector2(0.03, 0.7)]), 0.026, 0.016)
 			MeshKit.lathe(gem, [Vector2(0.0, -0.045), Vector2(0.045, 0.0), Vector2(0.0, 0.045)], 10, Color.WHITE, Vector3(-0.04, 0.22, 0.045))
 			MeshKit.lathe(gem, [Vector2(0.0, 0.89), Vector2(0.05, 0.93), Vector2(0.0, 0.95)], 10, Color.WHITE, Vector3(-0.04, 0, 0))
+		"wpn_lake_tide":
+			# Lâmina em onda, com o cano por dentro da crista e água presa em um visor.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.06, 0.16), Vector2(0.07, 0.17), Vector2(0.1, 0.36), Vector2(0.05, 0.54), Vector2(0.14, 0.72), Vector2(0.1, 0.92), Vector2(0.2, 1.16),
+					Vector2(0.03, 1.08), Vector2(-0.04, 0.9), Vector2(-0.01, 0.7), Vector2(-0.07, 0.5)]), 0.042, 0.02)
+			MeshKit.tube(wood, [Vector3(-0.075, 0.12, 0), Vector3(-0.085, 0.5, 0), Vector3(-0.07, 0.86, 0)], [0.036, 0.032, 0.036], 9)
+			MeshKit.tube(gem, [Vector3(-0.07, 0.85, 0), Vector3(-0.07, 0.89, 0)], [0.026, 0.02], 9)
+			MeshKit.tube(gem, [Vector3(0.03, 0.22, 0), Vector3(0.05, 0.38, 0), Vector3(0.01, 0.54, 0), Vector3(0.07, 0.74, 0), Vector3(0.05, 0.94, 0)], [0.026, 0.026, 0.024, 0.022, 0.004], 6)
+			for at: float in [0.28, 0.66]:
+				MeshKit.hoop(metal, Vector3(-0.08, at, 0), 0.042, 0.012, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
 		"unq_split_prism":
 			# Prisma rachado ao meio: a lâmina se abre em duas pontas que não se tocam.
 			for side: float in [-1.0, 1.0]:
@@ -380,6 +610,49 @@ func _shape_gunblade(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) ->
 			MeshKit.crystal(gem, Vector3(0, 0.34, 0), Vector3.UP, 0.22, 0.02, Color(0.8, 0.95, 1.0))
 			for at: float in [0.24, 0.36]:
 				MeshKit.hoop(metal, Vector3(0, at, 0), 0.105, 0.014, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
+		"wpn_early_shot":
+			# Pistola de duelo com tambor de seis tiros e um relógio que marca o segundo seguinte.
+			MeshKit.tube(metal, [Vector3(-0.03, 0.14, 0), Vector3(-0.03, 0.98, 0)], [0.036, 0.028], 8)
+			MeshKit.hoop(metal, Vector3(-0.03, 0.97, 0), 0.03, 0.014, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
+			MeshKit.tube(gem, [Vector3(-0.03, 0.97, 0), Vector3(-0.03, 1.0, 0)], [0.02, 0.016], 8)
+			for i in 6:
+				var out := Vector3(cos(TAU * i / 6.0), 0, sin(TAU * i / 6.0)) * 0.045 + Vector3(-0.03, 0, 0)
+				MeshKit.tube(wood if i % 2 == 0 else metal, [out + Vector3(0, 0.2, 0), out + Vector3(0, 0.36, 0)], [0.024, 0.024], 7)
+				MeshKit.tube(gem, [out + Vector3(0, 0.355, 0), out + Vector3(0, 0.37, 0)], [0.014, 0.01], 6)
+			MeshKit.plate(metal, PackedVector2Array([Vector2(0.015, 0.4), Vector2(0.075, 0.44), Vector2(0.09, 0.86), Vector2(0.02, 1.2), Vector2(0.01, 0.8)]), 0.022, 0.01)
+			MeshKit.hoop(metal, Vector3(0.06, 0.28, 0), 0.055, 0.012)
+			MeshKit.lathe(gem, [Vector2(0.0, -0.02), Vector2(0.04, 0.0), Vector2(0.0, 0.02)], 12, Color.WHITE, Vector3(0.06, 0.28, 0))
+		"wpn_slag_cannon":
+			# Canhão curto e grosso, com a escória derretida aparecendo entre as chapas.
+			MeshKit.lathe(gem, [Vector2(0.08, 0.17), Vector2(0.086, 0.5), Vector2(0.078, 0.94), Vector2(0.0, 0.95)], 12)
+			for i in 5:
+				var turn := Basis(Vector3.UP, TAU * i / 5.0)
+				MeshKit.box(metal, Transform3D(turn, turn * Vector3(0, 0.52, 0.095)), Vector3(0.088, 0.66, 0.035))
+			for ring: Array in [[0.19, 0.125], [0.5, 0.122], [0.86, 0.13]]:
+				MeshKit.hoop(wood, Vector3(0, ring[0], 0), ring[1], 0.022, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0))
+			MeshKit.lathe(metal, [Vector2(0.1, 0.9), Vector2(0.145, 0.98), Vector2(0.15, 1.04), Vector2(0.11, 1.05), Vector2(0.085, 0.97)], 12)
+			MeshKit.plate(metal, PackedVector2Array([Vector2(0.12, 0.3), Vector2(0.2, 0.36), Vector2(0.23, 0.8), Vector2(0.17, 1.16), Vector2(0.13, 0.8)]), 0.03, 0.014)
+			MeshKit.tube(wood, [Vector3(-0.12, 0.24, 0), Vector3(-0.2, 0.32, 0), Vector3(-0.2, 0.62, 0), Vector3(-0.13, 0.72, 0)], [0.022, 0.024, 0.024, 0.02], 7)
+		"wpn_minute_cutter":
+			# O ponteiro dos minutos afiado, com uma serra de relógio na base.
+			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.03, 0.18), Vector2(-0.045, 0.5), Vector2(-0.02, 0.96), Vector2(0.015, 1.36), Vector2(0.045, 1.0), Vector2(0.1, 0.72), Vector2(0.06, 0.62), Vector2(0.095, 0.5), Vector2(0.05, 0.4), Vector2(0.05, 0.18)]), 0.036, 0.015)
+			MeshKit.tube(gem, [Vector3(0, 0.36, 0), Vector3(0.0, 0.7, 0), Vector3(0.012, 1.18, 0)], [0.023, 0.022, 0.003], 6)
+			metal.append_from(Steampunk.gear_mesh(0.19, 20, 0.03), 0, Transform3D(Basis(), Vector3(0.02, 0.3, 0)))
+			MeshKit.hoop(gem, Vector3(0.02, 0.3, 0), 0.115, 0.011)
+			MeshKit.hoop(wood, Vector3(0.02, 0.3, 0), 0.065, 0.018)
+			MeshKit.tube(wood, [Vector3(-0.075, 0.1, 0), Vector3(-0.075, 0.8, 0)], [0.026, 0.022], 8)
+			MeshKit.tube(gem, [Vector3(-0.075, 0.79, 0), Vector3(-0.075, 0.83, 0)], [0.018, 0.012], 8)
+		"wpn_rootlock":
+			# Cano de latão que uma raiz resolveu abraçar; a baioneta é uma folha, e a culatra dá brotos.
+			MeshKit.lathe(metal, [Vector2(0.055, 0.14), Vector2(0.06, 0.32), Vector2(0.044, 0.4), Vector2(0.042, 0.92), Vector2(0.062, 0.98), Vector2(0.066, 1.04), Vector2(0.04, 1.04), Vector2(0.03, 0.94), Vector2(0.0, 0.92)], 12, Color.WHITE, Vector3(-0.035, 0, 0))
+			ElfKit.braid(wood, [Vector3(-0.035, 0.1, 0), Vector3(-0.035, 0.4, 0), Vector3(-0.035, 0.72, 0), Vector3(-0.03, 0.98, 0)], 0.066, 2, 9.0, 0.45)
+			MeshKit.plate(metal, PackedVector2Array([Vector2(0.03, 0.2), Vector2(0.11, 0.3), Vector2(0.15, 0.56), Vector2(0.12, 0.9), Vector2(0.05, 1.24), Vector2(0.03, 0.9)]), 0.026, 0.018)
+			MeshKit.tube(gem, [Vector3(0.05, 0.3, 0.014), Vector3(0.085, 0.6, 0.016), Vector3(0.06, 1.05, 0.01)], [0.008, 0.008, 0.001], 5)
+			metal.append_from(Steampunk.gear_mesh(0.085, 9, 0.04), 0, Transform3D(Basis(), Vector3(-0.02, 0.24, 0.06)))
+			MeshKit.lathe(gem, [Vector2(0.0, -0.045), Vector2(0.04, 0.0), Vector2(0.0, 0.045)], 9, Color.WHITE, Vector3(-0.02, 0.24, 0.08))
+			for i in 4:
+				ElfKit.blade(gem, Vector3(-0.09, 0.34 + i * 0.17, 0), Vector3(-1, 0.8, 0.5 if i % 2 == 0 else -0.5).normalized(), Vector3.UP, 0.1, 0.05)
+			MeshKit.lathe(gem, [Vector2(0.0, 0.93), Vector2(0.03, 0.97), Vector2(0.0, 0.99)], 9, Color.WHITE, Vector3(-0.035, 0, 0))
 		"wpn_ember_railblade":
 			# Lâmina larga partida ao meio por um trilho em brasa.
 			MeshKit.plate(metal, PackedVector2Array([Vector2(-0.12, 0.17), Vector2(-0.02, 0.17), Vector2(-0.02, 1.02), Vector2(-0.12, 0.84)]), 0.05, 0.014)
@@ -395,5 +668,5 @@ func _shape_gunblade(metal: SurfaceTool, wood: SurfaceTool, gem: SurfaceTool) ->
 			MeshKit.box(gem, Transform3D(Basis(), Vector3(0.03, 0.42, 0)), Vector3(0.022, 0.3, 0.036))
 			for side: float in [-1.0, 1.0]:
 				MeshKit.lathe(gem, [Vector2(0.0, -0.034), Vector2(0.034, 0.0), Vector2(0.0, 0.034)], 10, Color.WHITE, Vector3(0.01, 0.15, side * 0.045))
-	if _item_id != "wpn_ember_railblade":
+	if not _item_id in ["wpn_ember_railblade", "wpn_slag_cannon", "wpn_minute_cutter"]:
 		metal.append_from(Steampunk.gear_mesh(0.1, 9, 0.09), 0, Transform3D(Basis(), Vector3(0.01, 0.15, 0)))

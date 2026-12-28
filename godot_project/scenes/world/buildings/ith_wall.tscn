@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ith_wall_mesh.res" id="1_ngp66"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6rkw0"]
+size = Vector3(10.2, 7, 2.6)
+
+[node name="IthWall" type="Node3D" unique_id=1973820395]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1640611745]
+mesh = ExtResource("1_ngp66")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1737259731]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=416056803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+shape = SubResource("BoxShape3D_6rkw0")

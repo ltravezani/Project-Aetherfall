@@ -3,7 +3,7 @@ extends HumanoidVisual
 
 const ICE := Color("#8fe0ff")
 
-static var _meshes: Dictionary[String, ArrayMesh] = {}
+var _meshes := MeshKit.shelf("lancer")
 
 
 func _ready() -> void:
@@ -35,7 +35,7 @@ func die() -> float:
 	return super()
 
 
-static func _make_meshes() -> void:
+func _make_meshes() -> void:
 	var shaft := MeshKit.begin()
 	MeshKit.tube(shaft, [Vector3(0, -1.0, 0), Vector3(0, 1.1, 0)], [0.025, 0.025], 7)
 	MeshKit.lathe(shaft, [Vector2(0.03, 1.0), Vector2(0.08, 1.08), Vector2(0.03, 1.16)], 8)

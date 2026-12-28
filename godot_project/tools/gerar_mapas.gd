@@ -12,9 +12,9 @@ const TILE := 64.0
 const TILE_PIXELS := 384
 const PIXELS_PER_METER := 2.5
 const HEIGHT := 70.0
-const OUTSIDE := Color("#0f0d10")
+const OUTSIDE := Color("#0d0918")
 ## Cada mapa tem a sua luz; aqui todos ficam legíveis.
-const BRIGHTNESS := {"valen_bastion": 0.92, "sylvara_canopy": 1.15, "frostspire_citadel": 0.72, "crypt_of_embers": 1.35, "lost_tower": 1.2}
+const BRIGHTNESS := {"valen_bastion": 0.92, "sylvara_canopy": 1.15, "frostspire_citadel": 0.72, "crypt_of_embers": 1.35, "lost_tower": 1.2, "tomorrow_ruins": 1.05, "ysmerel_realm": 0.86, "ithravel_castle": 0.95}
 ## Vãos menores que isto, em células, são casas e pedras cercadas de chão, e não o lado de fora.
 const SMALL_GAP := 220
 
@@ -126,6 +126,10 @@ func _finish(map: GameMap, picture: Image, extent: float) -> Image:
 		var pixel := cell + Vector2i.ONE * cells / 2
 		if Rect2i(0, 0, cells, cells).has_point(pixel):
 			area.set_pixelv(pixel, Color.WHITE)
+	for x in cells:
+		for y in cells:
+			if map.is_water((Vector2(x, y) - Vector2.ONE * cells / 2.0) * MapDetail.CELL):
+				area.set_pixel(x, y, Color.WHITE)
 	_fill_gaps(area)
 	var viewport := SubViewport.new()
 	viewport.size = picture.get_size()

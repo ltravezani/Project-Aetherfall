@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/arq_books_mesh.res" id="1_43pcb"]
+
+[node name="ArqBooks" type="Node3D" unique_id=1817253143]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=17575253]
+visibility_range_end = 50.0
+mesh = ExtResource("1_43pcb")

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/fdy_gears_mesh.res" id="1_i4hy1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ubgdc"]
+size = Vector3(5, 3, 2.2)
+
+[node name="FdyGears" type="Node3D" unique_id=1427297370]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=400868786]
+visibility_range_end = 80.0
+mesh = ExtResource("1_i4hy1")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=836329573]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1060293949]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.2)
+shape = SubResource("BoxShape3D_ubgdc")

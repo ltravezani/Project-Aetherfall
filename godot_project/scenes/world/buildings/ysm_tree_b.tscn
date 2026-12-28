@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_tree_b_mesh.res" id="1_c2v72"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b1nif"]
+size = Vector3(0.792, 4, 0.792)
+
+[node name="YsmTreeB" type="Node3D" unique_id=1376336907]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=29447250]
+visibility_range_end = 100.0
+mesh = ExtResource("1_c2v72")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1995792413]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1318903760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+shape = SubResource("BoxShape3D_b1nif")

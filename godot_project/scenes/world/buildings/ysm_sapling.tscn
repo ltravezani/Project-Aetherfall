@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_sapling_mesh.res" id="1_pn18k"]
+
+[node name="YsmSapling" type="Node3D" unique_id=1847027574]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=362190438]
+visibility_range_end = 75.0
+mesh = ExtResource("1_pn18k")

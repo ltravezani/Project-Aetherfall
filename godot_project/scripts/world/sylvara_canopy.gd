@@ -177,6 +177,7 @@ func _is_spawn_point(point: Vector3) -> bool:
 	return point.y > -0.1
 
 
-func _add_spawner(zone: Dictionary) -> void:
-	super(zone)
-	spawners[zone["monster_id"]].accepts = _is_spawn_point
+func _add_spawner(zone: Dictionary) -> MonsterSpawner:
+	var spawner := super(zone)
+	spawner.accepts = _is_spawn_point
+	return spawner

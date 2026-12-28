@@ -125,7 +125,7 @@ func _build_web() -> void:
 	var wood := MeshKit.begin()
 	for side: float in [-1.0, 1.0]:
 		MeshKit.tube(wood, [Vector3(side * 1.9, -0.3, 0), Vector3(side * 2.1, 1.4, 0.1), Vector3(side * 1.7, 2.7, 0), Vector3(side * 1.0, 3.5, 0.1)], [0.22, 0.16, 0.11, 0.03], 7)
-	MeshKit.instance(self, wood, MeshKit.matte(Color("#6b5450")))
+	MeshKit.instance(self, wood, Surface.wood(Color("#6b5450")))
 	var silk := MeshKit.begin()
 	var center := Vector3(0.15, 1.7, 0.05)
 	var spokes: Array[Vector3] = []
@@ -183,7 +183,7 @@ func _build_rune_stone() -> void:
 	var stone := MeshKit.begin()
 	MeshKit.box(stone, Transform3D(Basis(Vector3.FORWARD, 0.06), Vector3(0, 0.95, 0)), Vector3(1.0, 2.2, 0.42))
 	MeshKit.box(stone, Transform3D(Basis(), Vector3(0, 0.1, 0)), Vector3(1.5, 0.3, 0.95))
-	MeshKit.instance(self, stone, MeshKit.matte(Color("#6b7280")))
+	MeshKit.instance(self, stone, Surface.stone(Color("#6b7280")))
 	var runes := MeshKit.begin()
 	for i in 4:
 		var y := 0.55 + i * 0.38
@@ -203,7 +203,7 @@ func _build_theater() -> void:
 			var height := (tier + 1) * 0.6
 			MeshKit.box(stone, Transform3D(Basis(Vector3.UP, PI / 2.0 - angle), Vector3(cos(angle) * radius, height / 2.0 - 0.1, sin(angle) * radius)),
 				Vector3(radius * PI / 12.0 - 0.12, height + _rng.randf_range(-0.08, 0.04), 2.1), Color.WHITE.darkened(_rng.randf() * 0.25))
-	MeshKit.instance(self, stone, MeshKit.matte(Color("#707783")))
+	MeshKit.instance(self, stone, Surface.stone(Color("#707783")))
 
 
 ## Ponte ao longo do eixo X: tábuas, guarda-corpos e lanternas.
@@ -228,7 +228,7 @@ func _build_bridge() -> void:
 				MeshKit.box(brass, Transform3D(Basis(), top + Vector3.DOWN * 0.2), Vector3(0.36, 0.06, 0.36))
 				MeshKit.box(glow, Transform3D(Basis(), top + Vector3.UP * 0.05), Vector3(0.26, 0.42, 0.26))
 		MeshKit.tube(wood, rail, radii, 7, Color("#7d573a"))
-	MeshKit.instance(self, wood, MeshKit.matte(Color.WHITE))
+	MeshKit.instance(self, wood, Surface.wood(Color.WHITE))
 	MeshKit.instance(self, brass, Steampunk.metal_material(Steampunk.BRASS))
 	MeshKit.instance(self, glow, MeshKit.matte(color, 2.0))
 
@@ -325,6 +325,6 @@ func _build_rampart() -> void:
 	for x: float in [-2.7, 2.7]:
 		MeshKit.box(iron, Transform3D(Basis(), Vector3(x, 1.5, 0)), Vector3(0.24, 3.3, 1.6))
 	MeshKit.tube(iron, [Vector3(-3, 1.9, 0.78), Vector3(3, 1.9, 0.78)], [0.1, 0.1], 7)
-	MeshKit.instance(self, stone, MeshKit.matte(Color("#66738a")))
+	MeshKit.instance(self, stone, Surface.create("tijolo", Color("#66738a")))
 	MeshKit.instance(self, snow, MeshKit.matte(Color("#c4d5ea")))
 	MeshKit.instance(self, iron, Steampunk.metal_material(Steampunk.IRON))

@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_garland_mesh.res" id="1_gi60f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_axd82"]
+size = Vector3(0.5, 3, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_47jyh"]
+size = Vector3(0.5, 3, 0.5)
+
+[node name="YsmGarland" type="Node3D" unique_id=1124258740]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=86976504]
+visibility_range_end = 75.0
+mesh = ExtResource("1_gi60f")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=458406282]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=223202771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.65, 1.5, 0)
+shape = SubResource("BoxShape3D_axd82")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1706878073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.65, 1.5, 0)
+shape = SubResource("BoxShape3D_47jyh")

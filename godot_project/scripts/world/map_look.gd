@@ -11,46 +11,74 @@ const LEAVES: PackedStringArray = ["leaves", "leaves_normal_tree", "leaves_pine"
 ## Texturas do chão na ordem de assets/terrain/terrain_assets.tres.
 const GROUND: PackedStringArray = ["grama", "terra", "calcamento", "rocha"]
 
-## Bastião de Valen: cidade industrial ao anoitecer, com fuligem na pedra e folhas de outono.
+## Bastião de Valen: cidade industrial no pôr do sol, com pedra violeta e árvores carmim.
 const VALEN := {
-	"vegetation": Color(0.95, 0.52, 0.5),
-	"ground": {"grama": Color(0.86, 0.62, 0.72), "terra": Color(0.68, 0.7, 0.76), "calcamento": Color(0.66, 0.69, 0.78), "rocha": Color(0.66, 0.68, 0.78)},
+	"vegetation": Color(0.5, 0.62, 0.86),
+	"ground": {"grama": Color(0.6, 0.6, 1.0), "terra": Color(0.6, 0.64, 0.84), "calcamento": Color(0.6, 0.66, 0.84), "rocha": Color(0.6, 0.62, 0.82)},
 	"materials": {
-		"leaves": Color(0.95, 0.7, 0.42), "leaves_normal_tree": Color(1.0, 0.6, 0.3), "leaves_pine": Color(0.75, 0.78, 0.7),
-		"leaves_twisted_tree": Color(0.95, 0.55, 0.3), "flowers": Color(0.8, 0.6, 0.62),
-		"plaster": Color(0.56, 0.5, 0.45), "round_tiles": Color(0.6, 0.62, 0.72), "uneven_brick": Color(0.68, 0.66, 0.7), "brick": Color(0.68, 0.6, 0.6),
-		"wood_trim": Color(0.82, 0.8, 0.8), "wood_trim_wear": Color(0.82, 0.8, 0.8), "rocks": Color(0.85, 0.85, 0.92), "rock_trim": Color(0.75, 0.75, 0.82),
-		"trim_props": Color(0.85, 0.82, 0.8), "trim_props_vertex": Color(0.85, 0.82, 0.8), "trim_furniture": Color(0.85, 0.82, 0.8), "trim_cloth": Color(0.8, 0.75, 0.75),
+		"leaves": Color(1.0, 0.42, 1.5), "leaves_normal_tree": Color(1.0, 0.36, 1.5), "leaves_pine": Color(0.45, 0.72, 0.9),
+		"leaves_twisted_tree": Color(0.85, 0.46, 0.78), "flowers": Color(0.6, 1.0, 1.05),
+		"plaster": Color(0.56, 0.5, 0.56), "round_tiles": Color(0.56, 0.52, 0.8), "uneven_brick": Color(0.64, 0.62, 0.76), "brick": Color(0.68, 0.58, 0.66),
+		"wood_trim": Color(0.82, 0.8, 0.8), "wood_trim_wear": Color(0.82, 0.8, 0.8), "rocks": Color(0.74, 0.76, 0.98), "rock_trim": Color(0.68, 0.68, 0.88),
+		"trim_props": Color(0.85, 0.82, 0.8), "trim_props_vertex": Color(0.85, 0.82, 0.8), "trim_furniture": Color(0.85, 0.82, 0.8), "trim_cloth": Color(0.82, 0.68, 0.82),
 	},
 }
 
 
-## Bosque de Sylvara: noite azul-esverdeada, folhas frias e chão úmido, para os brilhos se destacarem.
+## Bosque de Sylvara: noite violeta, copas magenta e azuis, para os brilhos azul-esverdeados se destacarem.
 const SYLVARA := {
-	"vegetation": Color(0.58, 0.6, 0.85),
-	"ground": {"grama": Color(0.66, 0.56, 0.82), "terra": Color(0.52, 0.55, 0.66), "calcamento": Color(0.52, 0.62, 0.72), "rocha": Color(0.5, 0.58, 0.72)},
+	"vegetation": Color(0.48, 0.66, 0.98),
+	"ground": {"grama": Color(0.5, 0.58, 0.92), "terra": Color(0.48, 0.54, 0.74), "calcamento": Color(0.5, 0.6, 0.8), "rocha": Color(0.48, 0.56, 0.8)},
 	"materials": {
-		"leaves": Color(0.42, 0.5, 0.72), "leaves_normal_tree": Color(0.4, 0.58, 0.72), "leaves_pine": Color(0.5, 0.72, 0.85),
-		"leaves_twisted_tree": Color(0.6, 0.6, 0.9), "flowers": Color(0.8, 0.72, 0.95),
-		"plaster": Color(0.5, 0.52, 0.55), "round_tiles": Color(0.5, 0.6, 0.72), "uneven_brick": Color(0.6, 0.66, 0.75), "brick": Color(0.6, 0.64, 0.72),
-		"wood_trim": Color(0.72, 0.74, 0.8), "wood_trim_wear": Color(0.72, 0.74, 0.8), "rocks": Color(0.62, 0.72, 0.85), "rock_trim": Color(0.6, 0.68, 0.8),
+		"leaves": Color(0.72, 0.42, 0.86), "leaves_normal_tree": Color(0.95, 0.42, 0.7), "leaves_pine": Color(0.4, 0.78, 0.9),
+		"leaves_twisted_tree": Color(0.78, 0.48, 1.0), "flowers": Color(1.0, 0.66, 1.05),
+		"plaster": Color(0.5, 0.52, 0.55), "round_tiles": Color(0.56, 0.46, 0.84), "uneven_brick": Color(0.6, 0.66, 0.75), "brick": Color(0.6, 0.64, 0.72),
+		"wood_trim": Color(0.72, 0.74, 0.8), "wood_trim_wear": Color(0.72, 0.74, 0.8), "rocks": Color(0.6, 0.68, 0.94), "rock_trim": Color(0.6, 0.62, 0.86),
 		"trim_props": Color(0.8, 0.8, 0.84), "trim_props_vertex": Color(0.8, 0.8, 0.84), "trim_furniture": Color(0.8, 0.8, 0.84), "trim_cloth": Color(0.75, 0.78, 0.82),
 	},
 }
 
 
-## Cidadela de Gelo Eterno: neve azulada ao anoitecer, contra o laranja dos braseiros.
+## Cidadela de Gelo Eterno: neve lilás ao anoitecer, contra o laranja dos braseiros.
 const FROSTSPIRE := {
-	"vegetation": Color(1.3, 1.5, 2.0),
-	"ground": {"grama": Color(0.86, 0.92, 1.0), "terra": Color(0.72, 0.74, 0.86), "calcamento": Color(0.66, 0.74, 0.88), "rocha": Color(0.62, 0.7, 0.86)},
+	"vegetation": Color(1.3, 1.4, 2.0),
+	"ground": {"grama": Color(0.88, 0.92, 1.03), "terra": Color(0.72, 0.72, 0.9), "calcamento": Color(0.66, 0.72, 0.9), "rocha": Color(0.62, 0.68, 0.88)},
 	"leaf_snow": 0.6,
 	"snow": {"grama": 1.0, "terra": 0.55, "calcamento": 0.3, "rocha": 0.55},
 	"materials": {
-		"leaves": Color(1.0, 1.3, 1.7), "leaves_normal_tree": Color(1.0, 1.3, 1.7), "leaves_pine": Color(1.0, 1.35, 1.75),
-		"leaves_twisted_tree": Color(1.0, 1.2, 1.6), "flowers": Color(0.8, 0.9, 1.2),
-		"plaster": Color(0.6, 0.66, 0.76), "round_tiles": Color(0.55, 0.8, 1.25), "uneven_brick": Color(0.62, 0.7, 0.82), "brick": Color(0.6, 0.68, 0.8),
-		"wood_trim": Color(0.62, 0.64, 0.74), "wood_trim_wear": Color(0.62, 0.64, 0.74), "rocks": Color(0.95, 1.1, 1.35), "rock_trim": Color(0.66, 0.76, 0.9),
+		"leaves": Color(1.4, 1.0, 1.7), "leaves_normal_tree": Color(1.4, 1.0, 1.7), "leaves_pine": Color(1.05, 1.2, 1.8),
+		"leaves_twisted_tree": Color(1.35, 1.0, 1.65), "flowers": Color(0.8, 0.9, 1.2),
+		"plaster": Color(0.6, 0.66, 0.76), "round_tiles": Color(0.72, 0.6, 1.25), "uneven_brick": Color(0.62, 0.7, 0.82), "brick": Color(0.6, 0.68, 0.8),
+		"wood_trim": Color(0.62, 0.64, 0.74), "wood_trim_wear": Color(0.62, 0.64, 0.74), "rocks": Color(0.98, 1.06, 1.38), "rock_trim": Color(0.7, 0.74, 0.94),
 		"trim_props": Color(0.76, 0.78, 0.86), "trim_props_vertex": Color(0.76, 0.78, 0.86), "trim_furniture": Color(0.76, 0.78, 0.86), "trim_cloth": Color(0.72, 0.78, 0.9),
+	},
+}
+
+
+## Ruínas do Amanhã: pedra cinza e fuligem sob um céu partido. O tom de cada bioma vem pintado no próprio terreno.
+const TOMORROW := {
+	"vegetation": Color(0.42, 0.5, 0.66),
+	"ground": {"grama": Color(0.5, 0.5, 0.66), "terra": Color(0.52, 0.5, 0.62), "calcamento": Color(0.6, 0.58, 0.72), "rocha": Color(0.5, 0.48, 0.64)},
+	"materials": {
+		"leaves": Color(0.5, 0.62, 0.8), "leaves_normal_tree": Color(0.5, 0.62, 0.8), "leaves_pine": Color(0.4, 0.55, 0.7),
+		"leaves_twisted_tree": Color(0.5, 0.45, 0.7), "flowers": Color(0.5, 1.0, 1.0),
+		"plaster": Color(0.46, 0.43, 0.52), "round_tiles": Color(0.46, 0.42, 0.62), "uneven_brick": Color(0.5, 0.48, 0.62), "brick": Color(0.52, 0.45, 0.55),
+		"wood_trim": Color(0.62, 0.58, 0.62), "wood_trim_wear": Color(0.62, 0.58, 0.62), "rocks": Color(0.5, 0.48, 0.68), "rock_trim": Color(0.52, 0.5, 0.66),
+		"trim_props": Color(0.72, 0.68, 0.7), "trim_props_vertex": Color(0.72, 0.68, 0.7), "trim_furniture": Color(0.72, 0.68, 0.7), "trim_cloth": Color(0.74, 0.6, 0.62),
+	},
+}
+
+
+## Ysmerel: verde de manhã cedo ao norte; ao sul, o tom escuro vem pintado no terreno e na luz.
+const YSMEREL := {
+	"vegetation": Color(0.72, 0.86, 0.6),
+	"ground": {"grama": Color(0.74, 0.84, 0.66), "terra": Color(0.9, 0.86, 0.94), "calcamento": Color(0.84, 0.86, 0.84), "rocha": Color(0.74, 0.76, 0.82)},
+	"materials": {
+		"leaves": Color(0.78, 0.98, 0.62), "leaves_normal_tree": Color(0.72, 0.95, 0.55), "leaves_pine": Color(0.6, 0.9, 0.7),
+		"leaves_twisted_tree": Color(0.95, 0.6, 0.85), "flowers": Color(1.1, 0.95, 1.05),
+		"plaster": Color(0.8, 0.8, 0.74), "round_tiles": Color(0.6, 0.82, 0.7), "uneven_brick": Color(0.78, 0.78, 0.76), "brick": Color(0.74, 0.72, 0.7),
+		"wood_trim": Color(0.86, 0.82, 0.76), "wood_trim_wear": Color(0.86, 0.82, 0.76), "rocks": Color(0.76, 0.8, 0.78), "rock_trim": Color(0.74, 0.76, 0.76),
+		"trim_props": Color(0.9, 0.87, 0.8), "trim_props_vertex": Color(0.9, 0.87, 0.8), "trim_furniture": Color(0.9, 0.87, 0.8), "trim_cloth": Color(0.72, 0.88, 0.8),
 	},
 }
 
@@ -98,7 +126,7 @@ static func add_vignette(parent: Node) -> void:
 static func add_hero_light(player: Player) -> void:
 	var light := OmniLight3D.new()
 	light.name = "HeroLight"
-	light.light_color = Color(1.0, 0.86, 0.68)
+	light.light_color = Color(1.0, 0.82, 0.72)
 	light.light_energy = 1.35
 	light.light_specular = 0.0
 	light.omni_range = 9.0

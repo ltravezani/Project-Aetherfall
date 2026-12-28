@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/smb_barricade_mesh.res" id="1_54gfv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cv23a"]
+size = Vector3(5.2, 1.5, 1.2)
+
+[node name="SmbBarricade" type="Node3D" unique_id=1816434294]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=962747165]
+visibility_range_end = 80.0
+mesh = ExtResource("1_54gfv")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1224479626]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1073194063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_cv23a")

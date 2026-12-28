@@ -3,6 +3,8 @@ extends RefCounted
 ## Ergue o chão, as paredes e as colisões a partir de retângulos e círculos em uma grade de 2 m.
 ## A câmera olha sempre para o norte: por isso as paredes do sul são baixas e nunca escondem o jogador.
 
+## Camada das paredes e dos selos, além da de objetos: é o que tapa a visão da mira automática. Colunas e barris não tapam.
+const WALL_LAYER := 32
 const CELL := 2
 const CHUNK := 24
 const DEPTH := -5.0
@@ -19,18 +21,30 @@ const STONE_WALL := preload("res://assets/environment/materials/brick.tres")
 const STONE_TONE := Color(0.88, 0.87, 0.9)
 
 ## Cor das paredes, na frente e nas costas.
-var wall_tint := Color(0.66, 0.6, 0.66)
-var wall_back := Color(0.5, 0.3, 0.32)
+var wall_tint := Color(0.62, 0.54, 0.74)
+var wall_back := Color(0.4, 0.22, 0.42)
+## Pedra polida em lajes com junta e losangos embutidos, em vez do calçamento bruto.
+var is_polished := false
+var inlay: Material
 ## Trechos de parede: lado ("n", "s", "w", "e"), começo, fim e normal para dentro da sala.
 var walls: Array[Dictionary] = []
 
 var _cells: Dictionary[Vector2i, Color] = {}
+## Células sem piso: as paredes em volta continuam, e lá embaixo se vê o vazio.
+var _pits: Dictionary[Vector2i, bool] = {}
 
 
 func add_room(from: Vector2, to: Vector2, tint: Color) -> void:
 	for x in range(roundi(from.x) / CELL, roundi(to.x) / CELL):
 		for z in range(roundi(from.y) / CELL, roundi(to.y) / CELL):
 			_cells[Vector2i(x, z)] = tint
+
+
+## Abre um fosso em um trecho que já é sala.
+func dig(from: Vector2, to: Vector2) -> void:
+	for x in range(roundi(from.x) / CELL, roundi(to.x) / CELL):
+		for z in range(roundi(from.y) / CELL, roundi(to.y) / CELL):
+			_pits[Vector2i(x, z)] = true
 
 
 func add_circle(center: Vector2, radius: float, tint: Color) -> void:
@@ -57,25 +71,77 @@ func build(parent: Node3D) -> void:
 	_find_walls()
 	var chunks: Dictionary[Vector2i, SurfaceTool] = {}
 	for cell in _cells:
+		if _pits.has(cell):
+			_add_brink(chunks, cell)
+			continue
 		var tool := _chunk(chunks, Vector2(cell) * CELL)
 		var shade := 0.86 + 0.14 * _noise(cell)
+		if is_polished:
+			_add_tile(tool, cell, _cells[cell] * (shade * (0.8 if (cell.x + cell.y) % 2 == 0 else 1.0)))
+			continue
 		_quad(tool, Vector3(cell.x, 0, cell.y) * CELL, Vector3(CELL, 0, 0), Vector3(0, 0, CELL), Vector3.UP, _cells[cell] * shade, 0.25)
-	_commit(chunks, parent, _stone(STONE_FLOOR), "Chao")
+	_commit(chunks, parent, _marble() if is_polished else _stone(STONE_FLOOR), "Chao")
+	if is_polished:
+		_add_inlays(parent)
 	chunks = {}
 	var body := StaticBody3D.new()
 	body.name = "Paredes"
-	body.collision_layer = 16
+	body.collision_layer = 16 | WALL_LAYER
 	body.collision_mask = 0
 	parent.add_child(body)
 	for wall in walls:
 		_add_wall(chunks, body, wall)
-	_commit(chunks, parent, _stone(STONE_WALL), "Muros")
+	_commit(chunks, parent, _marble() if is_polished else _stone(STONE_WALL), "Muros")
 	var ground := StaticBody3D.new()
 	ground.name = "Piso"
 	var shape := CollisionShape3D.new()
 	shape.shape = WorldBoundaryShape3D.new()
 	ground.add_child(shape)
 	parent.add_child(ground)
+
+
+## Laje com os cantos cortados sobre uma junta escura.
+func _add_tile(tool: SurfaceTool, cell: Vector2i, color: Color) -> void:
+	const GAP := 0.035
+	var corner := Vector3(cell.x, 0, cell.y) * CELL
+	_quad(tool, corner + Vector3.DOWN * 0.02, Vector3(CELL, 0, 0), Vector3(0, 0, CELL), Vector3.UP, color * 0.35, 0.25)
+	_quad(tool, corner + Vector3(GAP, 0, GAP), Vector3(CELL - GAP * 2.0, 0, 0), Vector3(0, 0, CELL - GAP * 2.0), Vector3.UP, color, 0.25)
+
+
+## Um losango de metal em cada encontro de quatro lajes, uma fileira sim e outra não.
+func _add_inlays(parent: Node3D) -> void:
+	var tool := MeshKit.begin()
+	for cell in _cells:
+		if _pits.has(cell) or (cell.x + cell.y) % 2 != 0 or not [Vector2i(-1, 0), Vector2i(0, -1), Vector2i(-1, -1)].all(func(way: Vector2i) -> bool: return _cells.has(cell + way) and not _pits.has(cell + way)):
+			continue
+		var at := Vector3(cell.x, 0, cell.y) * CELL + Vector3.UP * 0.012
+		var reach := 0.3 if cell.x % 2 == 0 else 0.17
+		MeshKit.quad(tool, at + Vector3(0, 0, -reach), at + Vector3(reach, 0, 0), at + Vector3(0, 0, reach), at + Vector3(-reach, 0, 0))
+	var node := MeshKit.instance(parent, tool, inlay)
+	node.name = "Losangos"
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+static func _marble() -> StandardMaterial3D:
+	var look := StandardMaterial3D.new()
+	look.albedo_texture = preload("res://assets/textures/superficies/polido.jpg")
+	look.normal_enabled = true
+	look.normal_texture = preload("res://assets/textures/superficies/polido_relevo.jpg")
+	look.normal_scale = 0.8
+	look.vertex_color_use_as_albedo = true
+	look.roughness = 0.45
+	look.metallic_specular = 0.6
+	return look
+
+
+## A face de pedra do piso vizinho, vista de dentro do fosso.
+func _add_brink(chunks: Dictionary[Vector2i, SurfaceTool], cell: Vector2i) -> void:
+	for out: Vector2i in [Vector2i(0, -1), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(1, 0)]:
+		if _pits.has(cell + out) or not _cells.has(cell + out):
+			continue
+		var corner := Vector3(cell.x + maxi(out.x, 0), 0, cell.y + maxi(out.y, 0)) * CELL
+		var along := Vector3(absi(out.y), 0, absi(out.x)) * CELL
+		_quad(_chunk(chunks, Vector2(cell) * CELL), corner + Vector3.UP * DEPTH, along, Vector3.DOWN * DEPTH, Vector3(-out.x, 0, -out.y), _cells[cell + out] * 0.5, 0.25)
 
 
 static func _stone(shared: StandardMaterial3D) -> StandardMaterial3D:

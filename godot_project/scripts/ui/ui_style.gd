@@ -1,13 +1,13 @@
 class_name UiStyle
 extends RefCounted
-## Aparência comum dos menus: mesmas cores do painel de conversa.
+## Aparência comum dos menus: noite violeta, metal arroxeado com brilho de pôr do sol e cristais azul-esverdeados (paleta Aetheria).
 
-const GOLD := Color("#f5bf4d")
-const TEXT := Color("#f3ead8")
-const DIM := Color("#b3a998")
+const GOLD := Color("#ffbe74")
+const TEXT := Color("#f0e9fb")
+const DIM := Color("#a99cc4")
 const GOOD := Color("#7dff9b")
-const BAD := Color("#ff9e80")
-const BORDER := Color(0.66, 0.46, 0.22)
+const BAD := Color("#ff8a94")
+const BORDER := SteamFrame.BRASS
 
 ## A letra Steamwreck é estreita e baixa: os tamanhos do código são os de uma letra comum e crescem aqui.
 const FONT_SCALE := 1.5
@@ -25,19 +25,19 @@ static func theme() -> Theme:
 	if _theme == null:
 		_theme = Theme.new()
 		_theme.default_font_size = font_size(16)
-		_theme.set_stylebox("normal", "Button", _plate(Color("#3b281a"), SteamFrame.BRASS_DARK))
-		_theme.set_stylebox("hover", "Button", _plate(Color("#5c3c20"), SteamFrame.BRASS_LIGHT))
-		_theme.set_stylebox("pressed", "Button", _plate(Color("#23170f"), SteamFrame.BRASS))
-		_theme.set_stylebox("hover_pressed", "Button", _plate(Color("#2e1e13"), SteamFrame.BRASS_LIGHT))
-		_theme.set_stylebox("disabled", "Button", _plate(Color("#211d1b"), Color("#3a3330")))
-		_theme.set_stylebox("focus", "Button", box(Color.TRANSPARENT, Color(SteamFrame.BRASS_LIGHT, 0.7)))
+		_theme.set_stylebox("normal", "Button", _plate(Color("#2a1b4a"), SteamFrame.BRASS_DARK))
+		_theme.set_stylebox("hover", "Button", _plate(Color("#164f63"), SteamFrame.CRYSTAL))
+		_theme.set_stylebox("pressed", "Button", _plate(Color("#150e2a"), SteamFrame.BRASS))
+		_theme.set_stylebox("hover_pressed", "Button", _plate(Color("#24173f"), SteamFrame.BRASS_LIGHT))
+		_theme.set_stylebox("disabled", "Button", _plate(Color("#1b1628"), Color("#332b45")))
+		_theme.set_stylebox("focus", "Button", box(Color.TRANSPARENT, Color(SteamFrame.CRYSTAL, 0.8)))
 		_theme.set_color("font_color", "Button", TEXT)
 		_theme.set_color("font_pressed_color", "Button", GOLD)
-		_theme.set_stylebox("normal", "LineEdit", box(Color("#120e0d"), SteamFrame.BRASS_DARK, 3, 7.0))
-		_theme.set_stylebox("focus", "LineEdit", box(Color.TRANSPARENT, SteamFrame.BRASS_LIGHT, 3, 7.0))
-		_theme.set_stylebox("panel", "TooltipPanel", box(Color(0.066, 0.055, 0.053, 0.97), SteamFrame.BRASS, 2, 7.0))
+		_theme.set_stylebox("normal", "LineEdit", box(Color("#0e091d"), SteamFrame.BRASS_DARK, 3, 7.0))
+		_theme.set_stylebox("focus", "LineEdit", box(Color.TRANSPARENT, SteamFrame.CRYSTAL, 3, 7.0))
+		_theme.set_stylebox("panel", "TooltipPanel", box(Color(0.052, 0.034, 0.11, 0.97), SteamFrame.BRASS, 2, 7.0))
 		_theme.set_color("font_color", "TooltipLabel", TEXT)
-		_theme.set_stylebox("panel", "PanelContainer", box(Color(0.085, 0.075, 0.075, 0.97), BORDER, 4, 18.0))
+		_theme.set_stylebox("panel", "PanelContainer", box(Color(0.075, 0.05, 0.15, 0.97), BORDER, 4, 18.0))
 	return _theme
 
 

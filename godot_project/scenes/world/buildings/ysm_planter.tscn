@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_planter_mesh.res" id="1_wixk0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lv5ah"]
+size = Vector3(1, 1.2, 1)
+
+[node name="YsmPlanter" type="Node3D" unique_id=2033904285]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=127141561]
+visibility_range_end = 60.0
+mesh = ExtResource("1_wixk0")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1739232021]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2023050622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_lv5ah")

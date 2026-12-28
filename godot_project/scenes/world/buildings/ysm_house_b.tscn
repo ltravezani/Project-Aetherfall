@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_house_b_mesh.res" id="1_xtxjk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m2vxb"]
+size = Vector3(5.6, 8, 5.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vehfl"]
+size = Vector3(1.8, 3, 2.4)
+
+[node name="YsmHouseB" type="Node3D" unique_id=1292836388]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1055404887]
+mesh = ExtResource("1_xtxjk")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=722689297]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2136041829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 0)
+shape = SubResource("BoxShape3D_m2vxb")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1781823940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 1.4, -0.2)
+shape = SubResource("BoxShape3D_vehfl")

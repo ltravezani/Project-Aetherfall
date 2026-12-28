@@ -33,7 +33,17 @@ static func roll(monster: Dictionary, rng := RandomNumberGenerator.new()) -> Arr
 		drops.append(_roll_equipment(monster, table["rarity_weights"], rng))
 	_roll_unique(monster, table, rng, drops)
 	_roll_materials(table, rng, drops)
+	_roll_coin(monster, rng, drops)
 	return drops
+
+
+## Os inimigos de Ysmerel deixam a moeda de lá ("coin"), conforme "coin_drops".
+static func _roll_coin(monster: Dictionary, rng: RandomNumberGenerator, drops: Array[Dictionary]) -> void:
+	if not monster.has("coin"):
+		return
+	var rule: Array = GameDatabase.economy["coin_drops"][monster["tier"]]
+	if rng.randf() < rule[0]:
+		drops.append(coins(monster["coin"], rng.randi_range(int(rule[1]), int(rule[2]))))
 
 
 ## Itens únicos caem à parte, sempre da classe do herói, com preferência pelos que ele ainda não tem.
@@ -46,11 +56,74 @@ static func _roll_unique(monster: Dictionary, table: Dictionary, rng: RandomNumb
 	var chances := {}
 	for i in GameDatabase.equipment.size():
 		var item: Dictionary = GameDatabase.equipment[i]
+		# Os do Sineiro só caem dele, dos combates difíceis e da troca do Otto.
+		if item["id"] in table.get("never", bell_uniques()):
+			continue
 		if item.has("unique") and item["class_id"] == PlayerSession.class_id and item["req_level"] <= int(monster["level"]) + LEVEL_MARGIN:
 			chances[i] = 0.15 if owned.has(item["id"]) else 1.0
 	if not chances.is_empty():
 		var item: Dictionary = GameDatabase.equipment[_pick(chances, rng)]
 		drops.append(equipment_drop(item, item["rarity"], int(monster["level"]), rng))
+
+
+## Itens únicos que são do Sineiro das Três Horas.
+static func bell_uniques() -> Array:
+	return GameDatabase.economy["drop_tables"][BellClock.rules()["monster_id"]]["featured_drops"].filter(func(id: String) -> bool: return GameDatabase.get_item_by_id(id).has("unique"))
+
+
+static func shards(amount: int) -> Dictionary:
+	return coins("mat_hour_shard", amount)
+
+
+static func coins(material_id: String, amount: int) -> Dictionary:
+	var drop := material_drop(material_id)
+	drop["amount"] = amount
+	if amount > 1:
+		drop["name"] = "%d x %s" % [amount, drop["name"]]
+	return drop
+
+
+## Baú de um farol: rende conforme a dificuldade, e um pouco mais na primeira vitória de cada uma.
+static func skirmish_reward(level: int, grade: Dictionary, is_first: bool, rng := RandomNumberGenerator.new()) -> Array[Dictionary]:
+	var drops: Array[Dictionary] = [gold_drop(roundi(level * rng.randi_range(26, 34) * grade["gold"]))]
+	drops.append(shards(int(grade["shards"]) * (2 if is_first else 1)))
+	drops.append(material_drop(["gem_bless", "gem_soul", "gem_chaos"][rng.randi() % 3]))
+	for i in int(grade["equipment"]):
+		drops.append(random_equipment(level, grade["rarity_weights"], rng))
+	_roll_unique({"level": level}, {"unique_chance": grade["unique_chance"], "never": []}, rng, drops)
+	return drops
+
+
+## Uma das trocas do Otto, para a classe do herói. Vazio se não houver o item.
+static func offer_drop(offer: Dictionary, rng := RandomNumberGenerator.new()) -> Dictionary:
+	if offer["kind"] == "material":
+		var drop := material_drop(offer["target"])
+		drop["amount"] = int(offer["count"])
+		return drop
+	var choices := offer_items(offer)
+	if offer["kind"] == "set":
+		# Primeiro as peças que o herói ainda não tem.
+		var missing := choices.filter(func(item: Dictionary) -> bool: return not _has(item["id"]))
+		if not missing.is_empty():
+			choices = missing
+	if choices.is_empty():
+		return {}
+	var item: Dictionary = choices[rng.randi() % choices.size()]
+	return equipment_drop(item, item["rarity"], maxi(PlayerSession.level, int(item["req_level"])), rng)
+
+
+## Equipamentos que uma troca por Fragmentos de Hora pode dar à classe do herói.
+static func offer_items(offer: Dictionary) -> Array:
+	if offer["kind"] == "unique":
+		return bell_uniques().map(func(id: String) -> Dictionary: return GameDatabase.get_item_by_id(id)).filter(func(item: Dictionary) -> bool: return item["class_id"] == PlayerSession.class_id)
+	return GameDatabase.equipment.filter(func(item: Dictionary) -> bool:
+		if item["req_level"] != offer["level"] or item.has("unique") or not item["class_id"] in ["any", PlayerSession.class_id]:
+			return false
+		return item.has("set_id") if offer["kind"] == "set" else item["slot"] == offer["kind"])
+
+
+static func _has(item_id: String) -> bool:
+	return (Inventory.items + Inventory.stash + Inventory.equipped.values()).any(func(item: Dictionary) -> bool: return item["item_id"] == item_id)
 
 
 ## Chefes usam uma tabela com o próprio id: ouro, joias garantidas e vários equipamentos.
@@ -67,8 +140,9 @@ static func _roll_boss(boss: Dictionary, rng: RandomNumberGenerator) -> Array[Di
 	drops.append(equipment_drop(special, special["rarity"], int(boss["level"]), rng))
 	for i in int(table["equipment_rolls"]) - 1:
 		drops.append(_roll_equipment(boss, table["rarity_weights"], rng))
-	_roll_unique(boss, table, rng, drops)
+	_roll_unique(boss, table.merged({"never": []}) if boss["id"] == BellClock.rules().get("monster_id", "") else table, rng, drops)
 	_roll_materials(table, rng, drops)
+	_roll_coin(boss, rng, drops)
 	return drops
 
 
@@ -102,7 +176,7 @@ static func event_reward(level: int, is_first: bool, is_giant: bool, rng := Rand
 	return drops
 
 
-## Baú do fim de um eco da Cripta. Cada prêmio extra é mais um equipamento; quem não caiu nenhuma vez ganha um.
+## Baú do fim de um eco. Cada prêmio extra é mais um equipamento; quem não caiu nenhuma vez ganha um.
 static func echo_reward(level: int, is_first: bool, prizes: int, rng := RandomNumberGenerator.new()) -> Array[Dictionary]:
 	var drops := event_reward(level, is_first, true, rng)
 	drops.append(material_drop("mat_star_crystal"))

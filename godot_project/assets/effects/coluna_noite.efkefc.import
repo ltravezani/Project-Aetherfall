@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://chtweetgkxlli"
+path="res://.godot/imported/coluna_noite.efkefc-faaabc0e1d5d32ef242d218e882e60d1.res"
+
+[deps]
+
+source_file="res://assets/effects/coluna_noite.efkefc"
+dest_files=["res://.godot/imported/coluna_noite.efkefc-faaabc0e1d5d32ef242d218e882e60d1.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

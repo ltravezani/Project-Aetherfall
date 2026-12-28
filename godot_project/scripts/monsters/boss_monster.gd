@@ -9,12 +9,17 @@ signal engaged
 signal disengaged
 signal phase_changed(phase: int)
 
+static var _beams: Dictionary[Color, ShaderMaterial] = {}
+
 var phase := 0
 var is_engaged := false
 var arena_radius := 33.0
 ## Cor dos golpes e se o dano deles é de fogo.
 var tone := Color(1.0, 0.45, 0.12, 0.95)
 var is_fire := true
+## Cor dos efeitos do Effekseer (EffectFx) e qual deles sai nas explosões do chão.
+var element := "fogo"
+var blast_effect := "coluna"
 
 var _special_left := 3.0
 var _busy_left := 0.0
@@ -27,6 +32,8 @@ func _ready() -> void:
 	super()
 	_name_label.visibility_range_end = 45.0
 	_bar.visibility_range_end = 0.1
+	# Cada chefe escolhe a cor depois deste ponto.
+	(func() -> void: EffectFx.prepare(["golpe", "pilar", blast_effect], element)).call_deferred()
 
 
 ## Um chefe não fica atordoado.
@@ -80,6 +87,11 @@ func _physics_process(delta: float) -> void:
 	_move(wanted, delta)
 
 
+## Meio da arena, na altura do chão.
+func _center() -> Vector3:
+	return Vector3(_home.x, global_position.y, _home.z)
+
+
 # --- O que cada chefe define -----------------------------------------------------------------
 
 
@@ -106,7 +118,8 @@ func _swing(to_player: Vector3) -> void:
 	_visual.strike()
 	Vfx.slash(self, global_position + Vector3.UP * 1.3, rotation.y, _reach() + HIT_MARGIN, TAU, tone, 0.35)
 	if to_player.length() <= _reach() + HIT_MARGIN:
-		_hurt(1.0, false)
+		if _hurt(1.0, false):
+			EffectFx.play(self, _player.global_position + Vector3.UP, "golpe", element, 2.0, 1.3)
 	_enter(State.RECOVER)
 	_busy_left = _behavior["recover"]
 
@@ -115,15 +128,47 @@ func _swing(to_player: Vector3) -> void:
 func _blast(point: Vector3, radius: float, delay: float, power: float) -> void:
 	point.y = global_position.y
 	Vfx.telegraph(self, point, radius, delay)
+	# A tromba d'água sobe junto com o aviso e estoura na hora do golpe.
+	var early := EffectFx.lead(blast_effect)
+	var shown := [false]
+	var show_effect := func() -> void: shown[0] = EffectFx.play(self, point, blast_effect, element, radius)
+	if early > 0.0:
+		_after(maxf(delay - early, 0.0), show_effect)
 	_after(delay, func() -> void:
 		Vfx.shockwave(self, point, radius, tone, 0.4)
-		if is_fire:
-			SkillFx.flip(self, point + Vector3.UP * radius * 0.45, "explosion", Color.WHITE, radius * 2.0)
-		else:
-			SkillFx.flip(self, point + Vector3.UP * 0.6, "hit_big", tone, radius * 2.2, false, 0.8)
+		if early <= 0.0:
+			show_effect.call()
+		if not shown[0] and not EffectFx.play(self, point + Vector3.UP * 0.3, "golpe", element, radius, 1.2):
+			_plain_blast(point, radius)
 		Sfx.play("impact", self, -12.0)
 		if _flat(_player.global_position - point) < radius:
 			_hurt(power))
+
+
+## Explosão de quando o efeito do Effekseer não pode sair.
+func _plain_blast(point: Vector3, radius: float) -> void:
+	if is_fire:
+		SkillFx.flip(self, point + Vector3.UP * radius * 0.45, "explosion", Color.WHITE, radius * 2.0)
+	else:
+		SkillFx.flip(self, point + Vector3.UP * 0.6, "hit_big", tone, radius * 2.2, false, 0.8)
+
+
+## Feixe no chão que sai da origem para a frente (-Z).
+static func beam(width: float, length: float, low: Color, high: Color) -> MeshInstance3D:
+	if not _beams.has(low):
+		var material := ShaderMaterial.new()
+		material.shader = preload("res://assets/shaders/fire_beam.gdshader")
+		material.set_shader_parameter("low", low)
+		material.set_shader_parameter("high", high)
+		_beams[low] = material
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(width, length)
+	plane.center_offset = Vector3(0, 0, -length / 2.0)
+	var node := MeshInstance3D.new()
+	node.mesh = plane
+	node.material_override = _beams[low]
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return node
 
 
 ## Verdadeiro se o jogador foi mesmo atingido (o dash evita).
@@ -200,6 +245,7 @@ func _start_phase(next: int) -> void:
 	Sfx.play("roar", self, 0.0)
 	Vfx.shockwave(self, global_position, 9.0, tone, 0.8)
 	SkillFx.flip(self, global_position, "ring_fire" if is_fire else "ring_spark", Color(tone, 0.7), 11.0, true)
+	EffectFx.play(self, global_position, "pilar", element, 5.0, 1.6)
 	_player.camera_rig.shake(0.45)
 	phase_changed.emit(phase)
 
@@ -211,6 +257,7 @@ func _on_died(source: Node3D) -> void:
 			helper.health.take_damage(9999999.0)
 	Sfx.play("roar", self, 0.0)
 	Vfx.shockwave(self, global_position, 14.0, tone, 1.2)
+	EffectFx.play(self, global_position + Vector3.UP * 1.4, "golpe", element, 6.5, 0.7)
 	if is_fire:
 		SkillFx.flip(self, global_position + Vector3.UP * 1.8, "explosion", Color.WHITE, 9.0, false, 0.7)
 	else:

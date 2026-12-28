@@ -32,7 +32,7 @@ func _test_class(entry: Dictionary) -> void:
 	var player := _world.player
 	var combat := player.combat
 	_check(Inventory.equipped["weapon"]["item_id"] == entry["starting_weapon"], "começa com %s" % Inventory.equipped["weapon"]["name"])
-	_check(combat.skills.size() == 3 and combat.skills.all(func(skill: Dictionary) -> bool: return skill["class_id"] == id), "três skills próprias")
+	_check(combat.skills.size() == 4 and combat.skills.all(func(skill: Dictionary) -> bool: return skill["class_id"] == id), "quatro skills próprias")
 	_check(_world.hud.action_bar.resource_text.text.ends_with("\n" + entry["resource"].get_slice(" ", 0)), "globo mostra %s" % entry["resource"].get_slice(" ", 0))
 	for item: Dictionary in GameDatabase.equipment:
 		if item["class_id"] == id and item["slot"] == "weapon":
@@ -56,7 +56,7 @@ func _test_class(entry: Dictionary) -> void:
 	_check(combat.attack(), "ataque básico")
 	await _frames(70)
 	_check(target.health.current < before and combat.fury > 10.0, "acerta e recupera recurso")
-	for index in 3:
+	for index in 4:
 		combat.fury = 100.0
 		before = target.health.current
 		var hurt := player.health.current
@@ -79,7 +79,7 @@ func _test_class(entry: Dictionary) -> void:
 				_check(get_tree().get_nodes_in_group("player_turrets").is_empty(), "  e some quando a pressão acaba")
 			_:
 				_check(target.health.current < before, "  fere o alvo")
-		if combat.skills[index]["kind"] in ["cc_aoe", "gap_closer"]:
+		if combat.skills[index]["kind"] in ["cc_aoe", "gap_closer", "line_quake"]:
 			_check(target.state == Monster.State.STUNNED, "  prende o alvo")
 	combat.aim_override = null
 	SaveGame.active = true

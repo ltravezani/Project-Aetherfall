@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_stall_mesh.res" id="1_xia04"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6umm0"]
+size = Vector3(2.8, 1.4, 1.5)
+
+[node name="YsmStall" type="Node3D" unique_id=1532457023]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1788531873]
+visibility_range_end = 80.0
+mesh = ExtResource("1_xia04")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1128917100]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2129821328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("BoxShape3D_6umm0")

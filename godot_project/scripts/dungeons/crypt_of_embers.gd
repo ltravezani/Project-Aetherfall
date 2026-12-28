@@ -9,29 +9,17 @@ const QUEST_ID := "q_main_03_ember_seal"
 const DOOR_Z := -74.0
 const WAVE_SIZE := 5
 const CHEST_LEVEL := 8
-## Ecos: onde fica o orbe que os conta e o ritmo dos círculos de brasa do efeito "Teto em Brasa".
-const ECHO_SPOT := Vector3(-9, 0, 101)
-const ECHO_FLAME := Color("#a878ff")
-const EMBER_INTERVAL := 6.5
-const EMBER_RADIUS := 2.6
-const EMBER_DELAY := 1.2
 
-const STONE := Color(0.76, 0.72, 0.74)
-const WARM := Color(0.8, 0.66, 0.6)
-const COLD := Color(0.68, 0.7, 0.8)
+const STONE := Color(0.72, 0.69, 0.8)
+const WARM := Color(0.82, 0.64, 0.68)
+const COLD := Color(0.62, 0.62, 0.86)
 
 var boss: IgnisBoss
 var altar: CryptObject
 var wave: Array[Monster] = []
-var echo_panel := EchoPanel.new()
-## O orbe da entrada e, depois da visita, o da arena.
-var echo_orbs: Array[CryptObject] = []
-var echo_kills := 0
-var echo_falls := 0
 
 var _door: StaticBody3D
 var _door_hint_left := 0.0
-var _until_embers := 0.0
 ## Falso enquanto a Cripta é montada: o selo de quem já venceu some sem aviso.
 var _is_built := false
 
@@ -44,7 +32,7 @@ func _init() -> void:
 
 func _build_world() -> void:
 	if Echoes.is_running():
-		flame_color = ECHO_FLAME
+		flame_color = echo_flame
 		own_light = 0.2
 	# Sempre a mesma Cripta, a cada visita.
 	_rng.seed = 7
@@ -70,7 +58,8 @@ func _build_world() -> void:
 	_add_door()
 	_add_machines()
 	_add_floor_details()
-	_add_echoes()
+	# Luz de lembrança: tudo o que era brasa fica violeta.
+	_add_echoes({"light": Color(0.5, 0.44, 0.98), "energy": 0.8, "fog": Color(0.2, 0.1, 0.46), "density": 0.011})
 
 
 ## Corredores, a arena de Ignis, as armadilhas e a frente dos baús ficam livres.
@@ -81,13 +70,13 @@ func is_passage(point: Vector2) -> bool:
 			or point.distance_to(Vector2(-55, -72)) < 6.0
 
 
-func _add_spawner(zone: Dictionary) -> void:
-	super(zone)
-	var spawner := spawners[zone["monster_id"]]
+func _add_spawner(zone: Dictionary) -> MonsterSpawner:
+	var spawner := super(zone)
 	spawner.accepts = _is_spawn_point
 	if Echoes.is_running():
 		spawner.level = PlayerSession.echo["level"]
 		spawner.more_elites = Echoes.value("elite_chance")
+	return spawner
 
 
 ## Longe das paredes e fora dos corredores, para ninguém nascer atrás de um muro.
@@ -96,8 +85,7 @@ func _is_spawn_point(point: Vector3) -> bool:
 
 
 func _process(delta: float) -> void:
-	if Echoes.is_running():
-		_run_echo(delta)
+	super(delta)
 	_door_hint_left -= delta
 	if is_door_closed() and _door_hint_left <= 0.0 and player.global_position.distance_to(_door.global_position) < 5.0:
 		_door_hint_left = 5.0
@@ -379,6 +367,7 @@ func _add_door() -> void:
 	veil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_door = _add_box(Vector3(0, 0, DOOR_Z), Vector3(16, 9, 0.8))
 	_door.name = "Selo"
+	_door.collision_layer |= DungeonBuilder.WALL_LAYER
 	_door.add_child(veil)
 	QuestLog.changed.connect(_update_door)
 	_update_door()
@@ -414,7 +403,7 @@ func _open_door() -> void:
 
 func _door_hint() -> String:
 	if Echoes.is_running():
-		return "Selo intacto. Faltam %d derrotas" % maxi(0, int(Echoes.rules()["kills"]) - echo_kills)
+		return "Selo intacto. Faltam %d derrotas" % maxi(0, int(echo_rules()["kills"]) - echo_kills)
 	match QuestLog.state(_quest()):
 		QuestLog.State.LOCKED:
 			return "Selo intacto. Termine antes as missões do Bastião"
@@ -455,121 +444,8 @@ func _on_boss_died(_monster: Monster) -> void:
 	if not HeroProgress.potion_used:
 		HeroProgress.count("ignis_no_potion")
 	if Echoes.is_running():
-		_finish_echo()
+		_finish_echo("boss_ignis_cinder_king", Vector3(0, 0, -101), Vector3(-8, 0, -97))
 	# Atalho de volta, para não atravessar a Cripta inteira.
 	if not has_node("Atalho"):
 		_add_portal({"to_map": "valen_bastion", "label": "Voltar ao Bastião", "pos": [0, 0, -92]})
 		get_child(-1).name = "Atalho"
-
-
-# --- Ecos ------------------------------------------------------------------------------------
-
-
-func _add_echoes() -> void:
-	add_child(echo_panel)
-	echo_panel.setup(player.combat)
-	_add_orb("echo_orb", ECHO_SPOT)
-	if not Echoes.is_running():
-		return
-	player.combat.player_died.connect(func() -> void: echo_falls += 1)
-	# Luz de lembrança: tudo o que era brasa fica violeta.
-	var air: Environment = $WorldEnvironment.environment.duplicate()
-	air.ambient_light_color = Color(0.5, 0.44, 0.98)
-	air.ambient_light_energy = 0.8
-	air.fog_light_color = Color(0.2, 0.1, 0.46)
-	air.fog_density = 0.011
-	$WorldEnvironment.environment = air
-	_until_embers = EMBER_INTERVAL * 2.0
-	_announce_echo.call_deferred()
-
-
-## Orbe de memória preso em aros de latão. Escuro enquanto o herói não pode usá-lo.
-func _add_orb(id: String, at: Vector3) -> void:
-	var orb := CryptObject.create(id, "ouvir os ecos", at, Vector3(1.3, 2.2, 1.3))
-	add_child(orb)
-	echo_orbs.append(orb)
-	var is_lit := Echoes.problem(player.combat.level) == ""
-	var foot := MeshKit.begin()
-	MeshKit.lathe(foot, [Vector2(0.7, 0.0), Vector2(0.7, 0.16), Vector2(0.42, 0.28), Vector2(0.2, 0.55), Vector2(0.17, 0.95), Vector2(0.4, 1.12), Vector2(0.34, 1.16), Vector2(0.0, 1.1)], 14)
-	MeshKit.instance(orb, foot, Steampunk.metal_material(Steampunk.IRON))
-	var rings := MeshKit.begin()
-	MeshKit.hoop(rings, Vector3(0, 1.72, 0), 0.56, 0.035)
-	MeshKit.hoop(rings, Vector3(0, 1.72, 0), 0.6, 0.03, 0.0, TAU, Basis(Vector3.UP, PI / 2.0))
-	MeshKit.hoop(rings, Vector3(0, 1.72, 0), 0.52, 0.025, 0.0, TAU, Basis(Vector3.RIGHT, 1.2))
-	MeshKit.instance(orb, rings, Steampunk.metal_material(Steampunk.BRASS))
-	MonsterVisual.blob(orb, Vector3(0, 1.72, 0), Vector3.ONE * 0.82, MonsterVisual.ethereal(Color("#5a2ad0"), Color("#d8c0ff"), 1.7) if is_lit else MeshKit.matte(Color("#2c2836")))
-	if is_lit:
-		_add_light(at + Vector3(0, 2.0, 0.9), 7.0, 2.0, ECHO_FLAME)
-	var label := Label3D.new()
-	label.text = "Ecos da Cripta"
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	label.font_size = UiStyle.font_size(44)
-	label.outline_size = 14
-	label.pixel_size = 0.007
-	label.modulate = Color("#cbb0ff") if is_lit else Color("#8f879c")
-	label.position.y = 2.9
-	label.visibility_range_end = 26.0
-	orb.add_child(label)
-	orb.used.connect(echo_panel.open)
-
-
-func _announce_echo() -> void:
-	hud.show_banner("Ecos da Cripta\n%s" % Echoes.names())
-	for side: String in ["good", "bad"]:
-		hud.show_notice("%s: %s" % [PlayerSession.echo[side]["name"], PlayerSession.echo[side]["text"]], UiStyle.GOOD if side == "good" else UiStyle.BAD)
-	_track_echo()
-
-
-func _track_echo() -> void:
-	if not Echoes.is_running() or echo_orbs.size() > 1:
-		return
-	var needed := int(Echoes.rules()["kills"])
-	hud.track_event("Ecos: %d de %d" % [echo_kills, needed] if is_door_closed() else "O selo caiu: enfrente Ignis", float(echo_kills) / needed)
-	hud.note_boss(Echoes.names())
-
-
-func _on_monster_died(monster: Monster) -> void:
-	super(monster)
-	if not Echoes.is_running() or not is_door_closed():
-		return
-	echo_kills += 1
-	if echo_kills >= int(Echoes.rules()["kills"]):
-		_open_door()
-	_track_echo()
-
-
-## Com "Teto em Brasa", círculos de brasa aparecem onde o herói está. O acampamento da entrada é seguro.
-func _run_echo(delta: float) -> void:
-	if Echoes.value("embers") <= 0.0 or echo_orbs.size() > 1 or player.global_position.z > 74.0 or not player.input_enabled:
-		return
-	_until_embers -= delta
-	if _until_embers > 0.0:
-		return
-	_until_embers = EMBER_INTERVAL
-	for i in 2:
-		var at := player.global_position + (Vector3.ZERO if i == 0 else Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * randf_range(3.0, 5.0))
-		at.y = 0.0
-		Vfx.telegraph(self, at, EMBER_RADIUS, EMBER_DELAY)
-		get_tree().create_timer(EMBER_DELAY, false).timeout.connect(_burst_ember.bind(at))
-
-
-func _burst_ember(at: Vector3) -> void:
-	Vfx.shockwave(self, at, EMBER_RADIUS, Color(1.0, 0.45, 0.12, 0.95), 0.4)
-	Sfx.play("impact", player, -14.0)
-	if player.can_be_hit() and player.global_position.distance_to(at) < EMBER_RADIUS:
-		var level: int = PlayerSession.echo.get("level", int(Echoes.rules()["min_level"]))
-		player.health.take_damage(player.health.maximum * Echoes.value("embers") + level, false, null, true)
-
-
-## Ignis caiu: baú de prêmio e um orbe ali mesmo, para emendar outra visita.
-func _finish_echo() -> void:
-	var is_first: bool = HeroProgress.counters.get("echo", 0) == 0
-	HeroProgress.count("echo")
-	spawners["boss_ignis_cinder_king"].max_alive = 0
-	hud.show_banner("Eco vencido\nAbra o baú da arena")
-	var level: int = PlayerSession.echo["level"]
-	var prizes := int(Echoes.value("prize")) + (1 if echo_falls == 0 else 0)
-	var chest := add_chest("echo_chest", Vector3(0, 0, -101), 0.0, func() -> Array[Dictionary]: return LootTable.echo_reward(level, is_first, prizes), false, true)
-	_add_hoard(chest.position, 0.0)
-	Steampunk.add_halo(chest, Vector3(0, 0.9, 0), ECHO_FLAME, 3.4)
-	_add_orb("echo_orb_arena", Vector3(-8, 0, -97))

@@ -25,7 +25,10 @@ func _ready() -> void:
 		_check(map.player.is_on_floor(), "  herói pisa no chão")
 		var meshes := map.player.character.skeleton.find_children("*", "MeshInstance3D", true, false)
 		_check(not meshes.is_empty() and meshes.all(func(mesh: MeshInstance3D) -> bool: return mesh.material_overlay != null), "  contorno do herói atrás de obstáculos")
-		_check(map.portals.values().all(func(portal: MapPortal) -> bool: return portal._gears.size() == 3), "  portais com engrenagens")
+		_check(map.portals.values().all(func(portal: MapPortal) -> bool:
+			# O caminho dos elfos tem forma própria; os outros portais são máquinas.
+			var is_elven := "ysmerel_realm" in [id, portal.to_map]
+			return (portal._elven != null) == is_elven and portal._gears.size() == (0 if is_elven else 3)), "  portais com engrenagens, e os dos elfos com o arco vivo")
 		if map.terrain != null:
 			_check_terrain(map)
 	print("RESULTADO: %s" % ("PASS" if _failures == 0 else "%d FALHA(S)" % _failures))

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/smb_banner_mesh.res" id="1_i7wgi"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vcglx"]
+size = Vector3(0.6, 3, 0.6)
+
+[node name="SmbBanner" type="Node3D" unique_id=16034842]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1525345495]
+visibility_range_end = 75.0
+mesh = ExtResource("1_i7wgi")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=501502014]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=427050164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_vcglx")

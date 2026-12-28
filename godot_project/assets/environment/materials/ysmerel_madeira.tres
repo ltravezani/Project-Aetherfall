@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/madeira.jpg" id="1_rgurx"]
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/madeira_relevo.jpg" id="2_gvh8t"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.9200001, 0.65333337, 0.48000002, 1)
+albedo_texture = ExtResource("1_rgurx")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_gvh8t")
+uv1_scale = Vector3(0.64000005, 0.64000005, 0.64000005)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

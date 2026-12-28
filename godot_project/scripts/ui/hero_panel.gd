@@ -9,7 +9,7 @@ const STATS := [
 	["crit_damage", "Dano crítico", true], ["skill_damage", "Dano das skills", true], ["fury_gain", "Ganho de recurso", true], ["speed", "Velocidade", true],
 ]
 const PAGE_SIZE := Vector2(860, 410)
-const ROMAN: PackedStringArray = ["-", "I", "II", "III"]
+const ROMAN: PackedStringArray = ["-", "I", "II", "III", "IV"]
 
 var page := "attributes"
 
@@ -18,6 +18,8 @@ var _tabs: Dictionary[String, Button] = {}
 var _box: VBoxContainer
 ## Pontos escolhidos e ainda não aplicados.
 var _pending: Dictionary[String, int] = {}
+## Onde a lista do bestiário parou, para não voltar ao topo a cada ponto gasto.
+var _beast_scroll := 0
 
 
 func setup(combat: PlayerCombat) -> void:
@@ -203,6 +205,12 @@ func _show_masteries() -> void:
 	beasts.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var list := UiStyle.column(beasts, 3)
 	UiStyle.label(list, "Bestiário: mais dano contra a espécie", UiStyle.GOLD, 16)
+	# Com a lista maior que a página, as espécies rolam.
+	var scroll := UiStyle.scroll(list, Vector2(0, 330))
+	scroll.get_v_scroll_bar().value_changed.connect(func(value: float) -> void: _beast_scroll = roundi(value))
+	scroll.set_deferred.call_deferred("scroll_vertical", _beast_scroll)
+	list = UiStyle.column(scroll, 3)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	for monster: Dictionary in GameDatabase.monsters:
 		var id: String = monster["id"]
 		var grade := HeroProgress.bestiary_level(id)
@@ -239,7 +247,7 @@ func _mastery_button(parent: Node, id: String, free: int) -> void:
 
 
 func _show_titles() -> void:
-	UiStyle.label(_box, "Só um título vale por vez. O escolhido aparece no retrato e sobre o herói.", UiStyle.DIM, 14)
+	UiStyle.label(_box, "Cabe um título a cada %d níveis: você usa %d de %d. O primeiro aparece no retrato e sobre o herói." % [HeroProgress.levels_per_title(), HeroProgress.worn_titles.size(), HeroProgress.title_slots(_combat.level)], UiStyle.DIM, 14)
 	var scroll := UiStyle.scroll(_box, Vector2(PAGE_SIZE.x, 370))
 	var grid := UiStyle.grid(scroll, 2)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -247,7 +255,7 @@ func _show_titles() -> void:
 	titles.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (a["id"] in HeroProgress.titles) and not (b["id"] in HeroProgress.titles))
 	for title: Dictionary in titles:
 		var owned: bool = title["id"] in HeroProgress.titles
-		var active: bool = title["id"] == HeroProgress.active_title
+		var active: bool = title["id"] in HeroProgress.worn_titles
 		var card := _card(grid)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var row := UiStyle.row(card, 8)
@@ -258,8 +266,9 @@ func _show_titles() -> void:
 		UiStyle.label(words, title["bonus"], UiStyle.GOOD if owned else UiStyle.DIM, 13)
 		if owned:
 			var button := UiStyle.button(row, "Em uso" if active else "Usar", func() -> void:
-				HeroProgress.use_title("" if active else title["id"])
+				HeroProgress.toggle_title(title["id"], _combat.level)
 				show_page.call_deferred("titles"))
+			button.disabled = not active and HeroProgress.worn_titles.size() >= HeroProgress.title_slots(_combat.level)
 			button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			button.toggle_mode = true
 			button.set_pressed_no_signal(active)
@@ -274,15 +283,16 @@ func _show_titles() -> void:
 func _show_oath() -> void:
 	var needed := int(GameDatabase.progression["oaths"]["level"])
 	var ready := _combat.level >= needed
-	UiStyle.label(_box, "No nível %d, seu herói faz um juramento: um caminho entre dois. Dá para trocar depois, por ouro." % needed, UiStyle.TEXT, 15, true)
+	var both := int(GameDatabase.progression["oaths"]["both_level"])
+	UiStyle.label(_box, "No nível %d, seu herói faz um juramento: um caminho entre dois. Dá para trocar depois, por ouro. A partir do nível %d, o outro também passa a valer." % [needed, both], UiStyle.TEXT, 15, true)
 	var row := UiStyle.row(_box, 14)
 	for choice: Dictionary in HeroProgress.oath_choices():
-		var mine: bool = choice["id"] == HeroProgress.oath
+		var mine: bool = choice["id"] == HeroProgress.oath or HeroProgress.oath != "" and _combat.level >= both
 		var card := _card(row)
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var words := UiStyle.column(card, 8)
-		words.custom_minimum_size.y = 150.0
-		UiStyle.label(words, choice["name"], UiStyle.GOLD if mine or ready and HeroProgress.oath == "" else UiStyle.DIM, 22).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		words.custom_minimum_size.y = 96.0
+		UiStyle.label(words, choice["name"], UiStyle.GOLD if mine or ready and HeroProgress.oath == "" else UiStyle.DIM, 19).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var note := UiStyle.label(words, choice["note"], UiStyle.GOOD if mine else UiStyle.TEXT, 15, true)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -294,11 +304,49 @@ func _show_oath() -> void:
 	var bottom := UiStyle.row(_box, 10)
 	_spacer(bottom)
 	_add_reset(bottom, "oath", HeroProgress.oath == "")
-	var hunt := UiStyle.column(_card(_box), 3)
-	UiStyle.label(hunt, "Contrato de caça", UiStyle.GOLD, 16)
-	var contract := HeroProgress.contract
-	UiStyle.label(hunt, "Nenhum. Peça um ao Capitão Kael, na praça do Bastião." if contract.is_empty() else "%s (%d/%d). Recompensa: %d de ouro." % [
-		HeroProgress.contract_text(contract), contract["done"], contract["count"], contract["gold"]], UiStyle.TEXT, 14, true)
+	_show_worn_titles()
+
+
+## Um espaço de título a cada dez níveis. Clicar em um conquistado põe no primeiro espaço livre; clicar no espaço tira.
+func _show_worn_titles() -> void:
+	var worn := HeroProgress.worn_titles
+	var open_slots := HeroProgress.title_slots(_combat.level)
+	UiStyle.label(_box, "Títulos em uso: %d de %d. Os efeitos se somam, e o primeiro aparece sobre o herói." % [worn.size(), open_slots], UiStyle.GOLD, 16)
+	var places := UiStyle.grid(_box, 5)
+	# Até o nível 50, uma fileira de cinco. A segunda aparece quando está perto de valer.
+	for i in HeroProgress.most_titles() if _combat.level >= 50 else HeroProgress.most_titles() / 2:
+		var title := HeroProgress.get_title(worn[i]) if i < worn.size() else {}
+		var text := "Nível %d" % ((i + 1) * HeroProgress.levels_per_title()) if i >= open_slots and title.is_empty() else "Livre" if title.is_empty() else "%s\n%s" % [title["name"], title["bonus"]]
+		var place := _title_button(places, text, func() -> void:
+			HeroProgress.toggle_title(title["id"], _combat.level)
+			show_page.call_deferred("oath"))
+		place.custom_minimum_size = Vector2(162, 50)
+		place.disabled = title.is_empty()
+		place.tooltip_text = "Tirar este título" if not title.is_empty() else ""
+	var scroll := UiStyle.scroll(_box, Vector2(PAGE_SIZE.x, 104 if _combat.level < 50 else 54))
+	var spare := HeroProgress.titles.filter(func(id: String) -> bool: return not id in worn)
+	if spare.is_empty():
+		UiStyle.label(scroll, "Nenhum outro título conquistado. A página Títulos mostra como ganhar cada um.", UiStyle.DIM, 14)
+		return
+	var grid := UiStyle.grid(scroll, 4)
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for id: String in spare:
+		var title := HeroProgress.get_title(id)
+		var button := _title_button(grid, "%s\n%s" % [title["name"], title["bonus"]], func() -> void:
+			HeroProgress.toggle_title(id, _combat.level)
+			show_page.call_deferred("oath"))
+		button.custom_minimum_size = Vector2(200, 46)
+		button.disabled = worn.size() >= open_slots
+		button.tooltip_text = "Todos os espaços estão ocupados" if button.disabled else "Usar este título"
+
+
+func _title_button(parent: Node, text: String, action: Callable) -> Button:
+	var button := UiStyle.button(parent, text, action)
+	button.add_theme_font_size_override("font_size", UiStyle.font_size(12))
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.focus_mode = Control.FOCUS_NONE
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return button
 
 
 # --- Apoio -----------------------------------------------------------------------------------
@@ -316,7 +364,7 @@ func _add_reset(parent: Node, group: String, is_empty: bool) -> void:
 
 func _card(parent: Node) -> PanelContainer:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", UiStyle.box(Color(0.14, 0.11, 0.095), SteamFrame.BRASS_DARK, 3, 9.0))
+	card.add_theme_stylebox_override("panel", UiStyle.box(Color(0.115, 0.08, 0.215), SteamFrame.BRASS_DARK, 3, 9.0))
 	parent.add_child(card)
 	return card
 
@@ -327,7 +375,7 @@ func _bar(parent: Node, value: int, total: int) -> void:
 	bar.value = mini(value, total)
 	bar.show_percentage = false
 	bar.custom_minimum_size.y = 18.0
-	bar.add_theme_stylebox_override("background", UiStyle.box(Color("#120e0d"), SteamFrame.BRASS_DARK, 3, 0.0))
+	bar.add_theme_stylebox_override("background", UiStyle.box(Color("#0e091d"), SteamFrame.BRASS_DARK, 3, 0.0))
 	bar.add_theme_stylebox_override("fill", UiStyle.box(Color("#c98f3c"), SteamFrame.BRASS_LIGHT, 3, 0.0))
 	parent.add_child(bar)
 	var text := UiStyle.label(bar, "%d/%d" % [value, total], UiStyle.TEXT, 11)

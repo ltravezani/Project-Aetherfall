@@ -115,7 +115,7 @@ static func dust_ring(at: Node3D, point: Vector3, radius: float, amount := 14) -
 static func mark(at: Node3D, point: Vector3, kind: String, radius: float, color: Color, seconds := 3.0, open := 0.12) -> MeshInstance3D:
 	_marks = _marks.filter(func(old: Variant) -> bool: return is_instance_valid(old))
 	while _marks.size() >= MAX_MARKS:
-		_marks.pop_front().queue_free()
+		_retire(_marks.pop_front(), "erosion", 0.4, 1.0)
 	var node := MeshInstance3D.new()
 	# Um pouco acima das outras, para duas marcas no mesmo lugar não brigarem.
 	node.mesh = Vfx.draped_plane(point, radius * 2.0, 0.05 + _marks.size() * 0.006)
@@ -134,7 +134,7 @@ static func mark(at: Node3D, point: Vector3, kind: String, radius: float, color:
 	return node
 
 
-## Clarão, faíscas e, nos golpes fortes, uma pausa curtíssima.
+## Clarão e faíscas. A pausa dos golpes fortes é hold().
 static func impact(at: Node3D, point: Vector3, color: Color, strength := 0.5, kind := "spark") -> void:
 	flash(at, point, color, 0.7 + strength * 1.1)
 	burst(at, point, kind, color.lerp(Color.WHITE, 0.25), roundi(5 + strength * 9.0), 0.6 + strength * 0.5, Vector3.UP, 95.0)
@@ -144,7 +144,9 @@ static func impact(at: Node3D, point: Vector3, color: Color, strength := 0.5, ki
 static func flip(at: Node3D, point: Vector3, kind: String, color: Color, size: float, on_ground := false, pace := 1.0) -> void:
 	_flips = _flips.filter(func(old: Variant) -> bool: return is_instance_valid(old))
 	while _flips.size() >= (MAX_FLIPS_LIGHT if _is_light() else MAX_FLIPS):
-		_flips.pop_front().queue_free()
+		var old: MeshInstance3D = _flips.pop_front()
+		var tint: Color = old.get_instance_shader_parameter("tint")
+		_retire(old, "tint", tint, Color(tint, 0.0))
 	var node := MeshInstance3D.new()
 	node.mesh = Vfx.draped_plane(point, size, 0.14) if on_ground else _mesh("quad")
 	node.material_override = _flip_material(kind)
@@ -159,6 +161,13 @@ static func flip(at: Node3D, point: Vector3, kind: String, color: Color, size: f
 	_flips.append(node)
 	var tween := node.create_tween()
 	tween.tween_method(func(part: float) -> void: node.set_instance_shader_parameter("part", part), 0.0, 1.0, FLIPS[kind][4] / pace)
+	tween.tween_callback(node.queue_free)
+
+
+## Apaga depressa quem deu lugar a um efeito novo, em vez de sumir de uma vez.
+static func _retire(node: MeshInstance3D, parameter: String, from: Variant, to: Variant) -> void:
+	var tween := node.create_tween()
+	tween.tween_method(func(value: Variant) -> void: node.set_instance_shader_parameter(parameter, value), from, to, 0.15)
 	tween.tween_callback(node.queue_free)
 
 

@@ -81,7 +81,7 @@ func _check_weather(map: GameMap) -> void:
 	GraphicsQuality.set_option("weather", true)
 	var environment := (map.get_node("WorldEnvironment") as WorldEnvironment).environment
 	weather.set_strong(true)
-	await get_tree().create_timer(14.5 if weather.kind != "ash" else 2.0).timeout
+	await get_tree().create_timer({"ash": 2.0, "dusk": 4.0}.get(weather.kind, 14.5)).timeout
 	_check(weather.strength > 0.9, "clima forte (%.2f)" % weather.strength)
 	_check(weather._emitters.keys().any(func(emitter: GPUParticles3D) -> bool: return emitter.emitting), "partículas no ar")
 	if weather.kind == "rain":

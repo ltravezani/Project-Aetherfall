@@ -39,7 +39,9 @@ pixel_size = 0.0042
 billboard = 1
 text = "!"
 font_size = 132
-outline_size = 28
+outline_size = 36
+render_priority = 3
+outline_render_priority = 2
 
 [node name="NameLabel" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 0)

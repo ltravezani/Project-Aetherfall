@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bw8erl2mjjtmw"
+path="res://.godot/imported/coluna_fogo.efkefc-a14ecd856ce1a73ec1f86a7468c5b1c4.res"
+
+[deps]
+
+source_file="res://assets/effects/coluna_fogo.efkefc"
+dest_files=["res://.godot/imported/coluna_fogo.efkefc-a14ecd856ce1a73ec1f86a7468c5b1c4.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

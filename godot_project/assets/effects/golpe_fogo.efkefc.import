@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://3ibxro8c718s"
+path="res://.godot/imported/golpe_fogo.efkefc-df89944cdb812134659ff857f4486ebf.res"
+
+[deps]
+
+source_file="res://assets/effects/golpe_fogo.efkefc"
+dest_files=["res://.godot/imported/golpe_fogo.efkefc-df89944cdb812134659ff857f4486ebf.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://4oru24hymd5r"
+path="res://.godot/imported/pilar_noite.efkefc-64000566b99255e209c6c4164d85c1fb.res"
+
+[deps]
+
+source_file="res://assets/effects/pilar_noite.efkefc"
+dest_files=["res://.godot/imported/pilar_noite.efkefc-64000566b99255e209c6c4164d85c1fb.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

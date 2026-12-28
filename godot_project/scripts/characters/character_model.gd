@@ -47,6 +47,12 @@ func _ready() -> void:
 	_setup_animations()
 	if glow > 0.0:
 		set_flash(0.0)
+	# Espera o herói pôr a silhueta dele e os outros receberem as armas.
+	_dress.call_deferred()
+
+
+func _dress() -> void:
+	Outline.dress(self)
 
 
 func play(animation: StringName, speed := 1.0) -> void:

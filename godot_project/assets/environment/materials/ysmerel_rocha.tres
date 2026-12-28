@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/rocha.jpg" id="1_5oqcl"]
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/rocha_relevo.jpg" id="2_2fs3x"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.94000006, 0.9866667, 0.9066667, 1)
+albedo_texture = ExtResource("1_5oqcl")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_2fs3x")
+uv1_scale = Vector3(0.24000001, 0.24000001, 0.24000001)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

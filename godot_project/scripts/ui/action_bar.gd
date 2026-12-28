@@ -18,7 +18,7 @@ const MENUS := [
 ## Botões redondos à esquerda do globo; os outros ficam à direita.
 const LEFT_MENUS := 4
 
-## Clique, 1 a 6 e Espaço, da esquerda para a direita.
+## Teclas 1 a 7 e Espaço, da esquerda para a direita.
 var slots: Array[HotbarSlot] = []
 var health_text: Label
 var resource_text: Label
@@ -61,6 +61,9 @@ func setup(player: Player) -> void:
 		button.pressed.connect(func() -> void: menu_requested.emit(MENUS[i][0]))
 		add_child(button)
 		_buttons[MENUS[i][0]] = button
+	var badge := PassiveBadge.create(player.combat)
+	badge.position = Vector2(60.0, 33.0) - badge.size / 2.0
+	add_child(badge)
 	HeroProgress.changed.connect(refresh_points)
 	player.combat.leveled_up.connect(func(_level: int) -> void: refresh_points())
 	refresh_points()
@@ -80,11 +83,10 @@ func rebuild() -> void:
 		remove_child(old)
 		old.queue_free()
 	slots.clear()
-	var ids: Array[String] = ["attack"]
-	ids.append_array(PlayerSession.hotbar)
+	var ids: Array[String] = PlayerSession.hotbar.duplicate()
 	ids.append("dash")
 	for i in ids.size():
-		var key := "Clique" if i == 0 else "Espaço" if i == ids.size() - 1 else str(i)
+		var key := "Espaço" if i == ids.size() - 1 else str(i + 1)
 		var slot := HotbarSlot.for_action(ids[i], key)
 		slot.mouse_filter = Control.MOUSE_FILTER_PASS
 		var step := HotbarSlot.SIZE + 6.0
@@ -106,8 +108,6 @@ func _process(delta: float) -> void:
 		match slot.action:
 			"":
 				pass
-			"attack":
-				slot.update_state(0.0, 1.0, true)
 			"dash":
 				slot.update_state(_player.dash_cooldown_left, _player.dash_cooldown, true)
 			"potion":
@@ -132,16 +132,16 @@ func _draw() -> void:
 		SteamFrame.gear(self, at, 25.0, 11, SteamFrame.BRASS_DARK)
 		SteamFrame.gear(self, at, 22.0, 11, SteamFrame.BRASS)
 		draw_circle(at, 11.0, SteamFrame.IRON, true, -1.0, true)
-	draw_rect(PLATE, Color("#1b1615"))
-	draw_rect(Rect2(PLATE.position, Vector2(PLATE.size.x, 14)), Color(0.45, 0.3, 0.16, 0.25))
+	draw_rect(PLATE, Color("#161030"))
+	draw_rect(Rect2(PLATE.position, Vector2(PLATE.size.x, 14)), Color(0.6, 0.25, 0.5, 0.25))
 	draw_rect(PLATE.grow(-2.0), SteamFrame.IRON, false, 4.0)
 	SteamFrame.bevel(self, PLATE, 2.0)
 	# Experiência ao longo da base.
 	var track := Rect2(PLATE.position.x + 10.0, PLATE.end.y - 8.0, PLATE.size.x - 20.0, 5.0)
-	draw_rect(track, Color(0.03, 0.025, 0.03))
-	draw_rect(Rect2(track.position, Vector2(track.size.x * clampf(_experience, 0.0, 1.0), track.size.y)), Color("#e8a23a"))
+	draw_rect(track, Color(0.03, 0.02, 0.06))
+	draw_rect(Rect2(track.position, Vector2(track.size.x * clampf(_experience, 0.0, 1.0), track.size.y)), Color("#ff7f41"))
 	for i in range(1, 10):
-		draw_line(track.position + Vector2(track.size.x * i / 10.0, 0), track.position + Vector2(track.size.x * i / 10.0, 5), Color("#1b1615"), 1.5)
+		draw_line(track.position + Vector2(track.size.x * i / 10.0, 0), track.position + Vector2(track.size.x * i / 10.0, 5), Color("#161030"), 1.5)
 	for x: float in [PLATE.position.x + 7.0, PLATE.end.x - 7.0]:
 		SteamFrame.rivet(self, Vector2(x, PLATE.position.y + 7.0), 2.5)
 

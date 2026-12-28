@@ -16,10 +16,18 @@
 | Brackeys VFX Bundle (explosões, impactos, anéis e redemoinhos de `assets/textures/vfx/quadros_*.png`) | Brackeys, com sequências de Thomas Iché e CodeManu | CC0 1.0 | https://brackeysgames.itch.io/brackeys-vfx-bundle |
 | Brackeys 3D Game Assets (esqueleto mago e os objetos de `assets/environment/salvage/`) | KayKit, de Kay Lousberg, no pacote reunido por Brackeys | CC0 1.0 | https://kaylousberg.itch.io/kaykit-skeletons e https://kaylousberg.itch.io/kaykit-dungeon-remastered |
 | Game-icons.net (silhuetas de skills e atributos, `assets/icons/silhuetas/`) | Lorc, Delapouite, Skoll, Carl Olsen e Zeromancer | CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); as de Zeromancer são CC0 | https://game-icons.net |
+| Pintura da tela de título (`assets/ui/titulo_aetheria.png`) | LTravezani, com uma ferramenta de IA | gerada por IA para este projeto | arquivo `imagemfundo.png` |
+| Modular Sci-Fi MegaKit (Standard) (`assets/environment/future/`) | Quaternius | CC0 1.0 | https://quaternius.itch.io/modular-sci-fi-megakit |
+| Sci-Fi Essentials Kit (Standard): os três autômatos de `assets/monsters/robos/` | Quaternius | CC0 1.0 | https://quaternius.itch.io/sci-fi-essentials-kit |
+| Material Maker 1.8 (programa usado para criar as texturas do chão e das superfícies, em `assets/terrain/` e `assets/textures/superficies/`; os materiais estão em `material_maker/`) | Rodolphe Suescun e colaboradores | MIT (o programa não vai no jogo) | https://github.com/RodZill4/material-maker |
+| Effekseer para Godot 1.80.7 (`addons/effekseer`) | Effekseer Project | MIT (`addons/effekseer/LICENSE`) | https://github.com/effekseer/EffekseerForGodot4 |
+| Efeitos dos golpes dos chefes (`assets/effects/`), pintados com as cores do jogo a partir dos exemplos do Effekseer 1.80 | Tktk e NextSoft, para o Effekseer | CC0 1.0 | https://github.com/effekseer/Effekseer |
 | Terrain3D 1.1.0 (`addons/terrain_3d`) | Cory Petkovsek e Roope Palmroos | ver `addons/terrain_3d/LICENSE.txt` | https://github.com/TokisanGames/Terrain3D |
 
 Os modelos do Quaternius foram reduzidos com `scripts/preparar_quaternius.py`, e a textura do traje passou de 4096 para 2048 px.
 Nos três pacotes de cenário entraram só os modelos usados, com texturas de até 1024 px.
+
+Os efeitos de `assets/effects/` são preparados por `scripts/preparar_effekseer.py`, sem os sons dos exemplos.
 
 Os efeitos sonoros de `assets/audio/` e a trilha (`music_*.wav`) foram gerados por `scripts/gerar_sons.py` e `scripts/gerar_musica.py`, feitos para este projeto, sem gravações de terceiros.
 Os animais, os cavalos mecânicos e as ferramentas dos moradores são modelados por código neste projeto.
@@ -38,3 +46,8 @@ As cores dos objetos e as animações do esqueleto mago são preparadas por `scr
 
 ## Torre Perdida e montarias
 A Torre Perdida, os pêndulos, os contrapesos, os braseiros, a Sentinela de Corda, a coroa, a foice e o mostrador de Hiberna, as três montarias e as peças dos itens novos foram modelados por código neste projeto. Hiberna usa o corpo do Quaternius (CC0), já listado acima. As duas músicas da Torre e os sons de tique e de sino também são gerados pelos scripts do projeto.
+
+## Ruínas do Amanhã
+As peças do Modular Sci-Fi MegaKit são preparadas por `scripts/preparar_kit_futuro.py`, sem os letreiros do kit e com os materiais do jogo; os autômatos, por `scripts/preparar_robos.py`; as texturas do chão e das superfícies, por `scripts/preparar_materiais.py`.
+As casas e as muralhas de Vésper, os três biomas, o gongo, os faróis, o Sineiro, os Ponteiros, Meridiano, as montarias, as armaduras, as armas e as asas do Capítulo 3 foram modelados por código neste projeto. As cinco músicas e os quatro sons ambiente do mapa também são gerados por `scripts/gerar_musica.py` e `scripts/gerar_sons.py`.
+O reino de Ysmerel, a cidade de Altacopa, o arco de raízes, o castelo de Ithravel, Othrael, o Castelão, Naevra, os Semluz, os elfos (sobre o corpo do Quaternius), o Cervo Branco e os itens do Capítulo 4 foram modelados por código neste projeto, com as texturas do Material Maker já listadas acima. As músicas e os sons do reino também são gerados por `scripts/gerar_musica.py` e `scripts/gerar_sons.py`.

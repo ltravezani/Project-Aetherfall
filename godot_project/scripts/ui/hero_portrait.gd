@@ -34,13 +34,13 @@ func setup(player: Player) -> void:
 	view.show_behind_parent = true
 	var back := TextureRect.new()
 	back.texture = HotbarSlot.glow_texture()
-	back.modulate = Color("#6b4526")
+	back.modulate = Color("#5a3a8c")
 	back.show_behind_parent = true
 	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	back.position = view.position
 	back.size = view.size
 	var shade := ColorRect.new()
-	shade.color = Color("#120e0d")
+	shade.color = Color("#0e091d")
 	shade.show_behind_parent = true
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shade.position = view.position
@@ -88,7 +88,7 @@ func _draw() -> void:
 	var badge := Vector2(face.end.x - 2.0 if on_left else face.position.x + 2.0, face.end.y - 6.0)
 	SteamFrame.gear(self, badge, 18.0, 11, SteamFrame.BRASS_DARK)
 	SteamFrame.gear(self, badge, 16.0, 11, SteamFrame.BRASS)
-	draw_circle(badge, 11.5, Color("#1a1413"), true, -1.0, true)
+	draw_circle(badge, 11.5, Color("#150e2a"), true, -1.0, true)
 	_text(str(_level), badge + Vector2(-16, 5), 32.0, HORIZONTAL_ALIGNMENT_CENTER, 14, UiStyle.GOLD)
 	# O texto fica encostado no rosto, do lado de dentro da tela.
 	var from := face.end.x + 22.0 if on_left else 0.0
@@ -108,7 +108,7 @@ func _draw() -> void:
 	var x := from + 13.0 if on_left else width - 13.0
 	for effect: String in _active:
 		draw_circle(Vector2(x, 66 + line), 14.0, SteamFrame.BRASS_DARK, true, -1.0, true)
-		draw_circle(Vector2(x, 66 + line), 12.0, Color("#1a1413"), true, -1.0, true)
+		draw_circle(Vector2(x, 66 + line), 12.0, Color("#150e2a"), true, -1.0, true)
 		ItemIcon.draw_icon(self, effect, Vector2(x, 66 + line), 0.36)
 		var left := _active[effect]
 		_text("%d:%02d" % [left / 60, left % 60] if left >= 60 else str(left), Vector2(x - 20, 92 + line), 40.0, HORIZONTAL_ALIGNMENT_CENTER, 12, UiStyle.TEXT)

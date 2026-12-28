@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_bed_mesh.res" id="1_16ggu"]
+
+[node name="YsmBed" type="Node3D" unique_id=804865191]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1228137414]
+visibility_range_end = 65.0
+mesh = ExtResource("1_16ggu")

@@ -4,7 +4,7 @@
     "generated_by": "village_life_agent",
     "strategy_domain": "villagers_animals_and_routines",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.556462+00:00",
+    "generated_at": "2026-12-28T15:37:39.033788+00:00",
     "schema_version": "1.0.0"
   },
   "data": {
@@ -1185,6 +1185,1568 @@
           ],
           "count": 3,
           "reach": 5
+        }
+      ]
+    },
+    "tomorrow_ruins": {
+      "villagers": [
+        {
+          "name": "Joana",
+          "job": "refugiada",
+          "look": "f1",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                26,
+                232
+              ],
+              "act": "pick",
+              "seconds": 9
+            },
+            {
+              "at": [
+                12,
+                222
+              ],
+              "act": "talk",
+              "seconds": 8
+            },
+            {
+              "at": [
+                22,
+                214
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                34,
+                220
+              ],
+              "act": "talk",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "Saí de casa com uma vela e um gato. A vela acabou.",
+            "Quanto tempo faz? Aqui a gente não pergunta isso.",
+            "Se passar pelo Jardim, não encoste nas flores. Elas encostam de volta."
+          ]
+        },
+        {
+          "name": "Dito",
+          "job": "aprendiz da forja",
+          "look": "m2",
+          "tool": "hammer",
+          "stops": [
+            {
+              "at": [
+                33,
+                181
+              ],
+              "act": "hammer",
+              "seconds": 14
+            },
+            {
+              "at": [
+                39,
+                190
+              ],
+              "act": "work",
+              "seconds": 9
+            },
+            {
+              "at": [
+                28,
+                190
+              ],
+              "act": "pick",
+              "seconds": 7
+            }
+          ],
+          "lines": [
+            "Portão, panela, espada. A Brasa derrete tudo e pede desculpa antes.",
+            "Isto aqui era trilho de trem. O que é trem?",
+            "O martelo dela tem duas brasas no cabo. O meu tem fita."
+          ]
+        },
+        {
+          "name": "Cabo Ravel",
+          "job": "resistência",
+          "look": "g1",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                -5,
+                150
+              ],
+              "act": "idle",
+              "seconds": 8
+            },
+            {
+              "at": [
+                5,
+                147
+              ],
+              "act": "idle",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -12,
+                158
+              ],
+              "act": "warm",
+              "seconds": 10
+            }
+          ],
+          "lines": [
+            "Portão Norte. Caiu duas vezes, levantamos duas.",
+            "Se ouvir tique-taque e não for relógio, corra.",
+            "O Sineiro é pontual. É a única coisa boa dele."
+          ]
+        },
+        {
+          "name": "Soldado Neri",
+          "job": "resistência",
+          "look": "g4",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                -56,
+                205
+              ],
+              "act": "idle",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -50,
+                214
+              ],
+              "act": "warm",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -54,
+                196
+              ],
+              "act": "idle",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "Daqui dá para ver o clarão da Fundição. De noite parece festa.",
+            "O Baltazar volta quando quer. Um dia não volta.",
+            "Ferro negro não sangra. Eu já me acostumei."
+          ]
+        },
+        {
+          "name": "Soldada Alba",
+          "job": "resistência",
+          "look": "g2",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                56,
+                205
+              ],
+              "act": "idle",
+              "seconds": 8
+            },
+            {
+              "at": [
+                50,
+                197
+              ],
+              "act": "warm",
+              "seconds": 9
+            },
+            {
+              "at": [
+                53,
+                214
+              ],
+              "act": "idle",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "O Jardim brilha bonito, não é? É assim que ele pega a gente.",
+            "Treino com a esquerda agora. A direita ficou lá.",
+            "Quem veio de antes come primeiro. Ordem da Vera."
+          ]
+        },
+        {
+          "name": "Tia Zuleide",
+          "job": "cozinheira",
+          "look": "f5",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -17,
+                214
+              ],
+              "act": "work",
+              "seconds": 13
+            },
+            {
+              "at": [
+                -22,
+                206
+              ],
+              "act": "pick",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -13,
+                221
+              ],
+              "act": "talk",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "Sopa de raiz. De raiz de verdade, das que a Olívia deixou.",
+            "Uma vela, uma panela. Passou da vela, queimou.",
+            "Coma. Ninguém salva Valen de barriga vazia."
+          ]
+        },
+        {
+          "name": "Seu Olavo",
+          "job": "acendedor de velas",
+          "look": "m3",
+          "tool": "lantern",
+          "stops": [
+            {
+              "at": [
+                6,
+                196
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                12,
+                206
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                -4,
+                217
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                -13,
+                204
+              ],
+              "act": "idle",
+              "seconds": 6
+            }
+          ],
+          "lines": [
+            "Quarenta velas na praça. Cada uma é um turno.",
+            "O meu avô acendia lampião a gás. Trinta e dois, dizia ele.",
+            "Se todas apagarem juntas, segure a mão de alguém."
+          ]
+        },
+        {
+          "name": "Tico",
+          "job": "criança",
+          "look": "k2",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -14,
+                194
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                -6,
+                189
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                6,
+                189
+              ],
+              "act": "run",
+              "seconds": 2
+            },
+            {
+              "at": [
+                14,
+                198
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                3,
+                219
+              ],
+              "act": "run",
+              "seconds": 3
+            }
+          ],
+          "lines": [
+            "A Nina disse que sabe contar até cem. Eu sei até onze!",
+            "Eu vi um batedor voando! Joguei uma pedra. Errei.",
+            "Quando eu crescer vou ser atirador do farol."
+          ]
+        },
+        {
+          "name": "Lia",
+          "job": "criança",
+          "look": "k1",
+          "tool": "",
+          "follows": "Tico",
+          "stops": [],
+          "lines": [
+            "O Tico corre porque tem medo. Eu corro porque é legal.",
+            "A Sete me deu um parafuso. É o meu melhor parafuso."
+          ]
+        },
+        {
+          "name": "Bruna",
+          "job": "atiradora do farol",
+          "look": "r1",
+          "tool": "bow",
+          "stops": [
+            {
+              "at": [
+                16,
+                160
+              ],
+              "act": "shoot",
+              "seconds": 13
+            },
+            {
+              "at": [
+                13,
+                152
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                20,
+                164
+              ],
+              "act": "warm",
+              "seconds": 9
+            }
+          ],
+          "lines": [
+            "Miro no olho de vidro. Se piscar, errei.",
+            "A Íris acende, a gente segura. Simples de dizer.",
+            "Na Hora Morta só um de nós vai. Tiramos na sorte."
+          ]
+        }
+      ],
+      "critters": [
+        {
+          "kind": "cat",
+          "at": [
+            24,
+            230
+          ],
+          "count": 2,
+          "reach": 5
+        },
+        {
+          "kind": "dog",
+          "at": [
+            -4,
+            210
+          ],
+          "count": 1,
+          "reach": 4,
+          "follows": "Tico"
+        },
+        {
+          "kind": "crow",
+          "at": [
+            0,
+            200
+          ],
+          "count": 6,
+          "reach": 4
+        },
+        {
+          "kind": "crow",
+          "at": [
+            -190,
+            98
+          ],
+          "count": 5,
+          "reach": 4
+        },
+        {
+          "kind": "rat",
+          "at": [
+            -36,
+            192
+          ],
+          "count": 4,
+          "reach": 6
+        },
+        {
+          "kind": "chicken",
+          "at": [
+            22,
+            222
+          ],
+          "count": 3,
+          "reach": 4
+        },
+        {
+          "kind": "rat",
+          "at": [
+            0,
+            360
+          ],
+          "count": 3,
+          "reach": 6
+        }
+      ]
+    },
+    "ysmerel_realm": {
+      "villagers": [
+        {
+          "name": "Aurin",
+          "job": "varredor de pétalas",
+          "look": "e2",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -9,
+                -112
+              ],
+              "act": "work",
+              "seconds": 9
+            },
+            {
+              "at": [
+                4,
+                -124
+              ],
+              "act": "idle",
+              "seconds": 5
+            },
+            {
+              "at": [
+                -12,
+                -140
+              ],
+              "act": "work",
+              "seconds": 9
+            },
+            {
+              "at": [
+                8,
+                -146
+              ],
+              "act": "talk",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "De manhã eu espalho, à noite eu recolho. Só que a noite não vem. Estou acumulando.",
+            "Bonito, não é? Amanhã faço em espiral.",
+            "Pode pisar. É para isso que serve."
+          ]
+        },
+        {
+          "name": "Selene",
+          "job": "florista",
+          "look": "e1",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -25,
+                -152
+              ],
+              "act": "pick",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -31,
+                -158
+              ],
+              "act": "kneel",
+              "seconds": 11
+            },
+            {
+              "at": [
+                -18,
+                -146
+              ],
+              "act": "talk",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -10,
+                -152
+              ],
+              "act": "idle",
+              "seconds": 5
+            }
+          ],
+          "lines": [
+            "Esta abre só quando alguém mente. Ande, diga que gostou da minha saia.",
+            "Lírio compra rosa todo dia e não diz para quem.",
+            "Flor de baixo do rio não tem cheiro. Trouxe uma e estou tentando ensinar."
+          ]
+        },
+        {
+          "name": "Corin",
+          "job": "padeiro",
+          "look": "e4",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                27,
+                -146
+              ],
+              "act": "work",
+              "seconds": 12
+            },
+            {
+              "at": [
+                22,
+                -154
+              ],
+              "act": "pick",
+              "seconds": 7
+            },
+            {
+              "at": [
+                12,
+                -150
+              ],
+              "act": "talk",
+              "seconds": 8
+            },
+            {
+              "at": [
+                30,
+                -140
+              ],
+              "act": "idle",
+              "seconds": 5
+            }
+          ],
+          "lines": [
+            "Pão de nozes, pão de mel, pão de saudade. O de saudade é só sal demais.",
+            "Faço doze a mais e deixo na ponte. De manhã não tem nenhum. Ninguém comenta.",
+            "Você tem cara de quem come em pé. Sente-se!"
+          ]
+        },
+        {
+          "name": "Mestra Elowen",
+          "job": "regente do coro",
+          "look": "e5",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -14,
+                -180
+              ],
+              "act": "talk",
+              "seconds": 11
+            },
+            {
+              "at": [
+                -6,
+                -186
+              ],
+              "act": "idle",
+              "seconds": 6
+            },
+            {
+              "at": [
+                -20,
+                -186
+              ],
+              "act": "talk",
+              "seconds": 10
+            }
+          ],
+          "lines": [
+            "Falta uma voz grave. A que tínhamos ficou do outro lado.",
+            "Mais baixo no segundo verso. Mais baixo! Isso é um grito educado.",
+            "A harpa toca sozinha com vento de leste. Finge que é ensaio."
+          ]
+        },
+        {
+          "name": "Fenn",
+          "job": "cantor do coro",
+          "look": "e6",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -17,
+                -184
+              ],
+              "act": "talk",
+              "seconds": 12
+            },
+            {
+              "at": [
+                -23,
+                -178
+              ],
+              "act": "idle",
+              "seconds": 5
+            },
+            {
+              "at": [
+                -11,
+                -174
+              ],
+              "act": "sit",
+              "seconds": 20
+            }
+          ],
+          "lines": [
+            "Lá, lá... não, espere. Lá. Agora foi.",
+            "A Mestra diz que canto como um ganso. Um ganso afinado!",
+            "Quer entrar para o coro? Sabe respirar? Já é meio caminho."
+          ]
+        },
+        {
+          "name": "Nima",
+          "job": "dançarina",
+          "look": "e3",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                20,
+                -164
+              ],
+              "act": "dance",
+              "seconds": 26
+            },
+            {
+              "at": [
+                24,
+                -156
+              ],
+              "act": "dance",
+              "seconds": 26
+            },
+            {
+              "at": [
+                15,
+                -160
+              ],
+              "act": "talk",
+              "seconds": 7
+            }
+          ],
+          "lines": [
+            "Dois para lá, um para cá, e se errar é passo novo.",
+            "Quem veio de fora dança com o joelho duro. É a armadura, eu sei.",
+            "Aqui a festa não acaba porque ninguém sabe que horas são."
+          ]
+        },
+        {
+          "name": "Joran",
+          "job": "dançarino",
+          "look": "e8",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                25,
+                -163
+              ],
+              "act": "dance",
+              "seconds": 24
+            },
+            {
+              "at": [
+                19,
+                -157
+              ],
+              "act": "dance",
+              "seconds": 24
+            },
+            {
+              "at": [
+                28,
+                -168
+              ],
+              "act": "idle",
+              "seconds": 6
+            }
+          ],
+          "lines": [
+            "A Nima conduz. A Nima sempre conduz.",
+            "Já gastei quatro pares de sapato neste círculo. O quinto está no pé.",
+            "Entre na roda! O pior que pode acontecer é ser divertido."
+          ]
+        },
+        {
+          "name": "Guarda Iselle",
+          "job": "guarda da ponte",
+          "look": "eg1",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                -7,
+                -62
+              ],
+              "act": "idle",
+              "seconds": 10
+            },
+            {
+              "at": [
+                -6,
+                -30
+              ],
+              "act": "idle",
+              "seconds": 10
+            },
+            {
+              "at": [
+                -8,
+                -84
+              ],
+              "act": "idle",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "Da ponte para baixo é noite. Se for descer, leve casaco.",
+            "Às vezes alguém fica parado na outra ponta, olhando. Eu aceno. Um dia acenaram de volta.",
+            "As lanternas da ponte são trocadas de hora em hora. De hora em hora! Que luxo."
+          ]
+        },
+        {
+          "name": "Guarda Merric",
+          "job": "guarda do portão",
+          "look": "eg2",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                7,
+                -86
+              ],
+              "act": "idle",
+              "seconds": 10
+            },
+            {
+              "at": [
+                9,
+                -96
+              ],
+              "act": "talk",
+              "seconds": 8
+            },
+            {
+              "at": [
+                7,
+                -64
+              ],
+              "act": "idle",
+              "seconds": 9
+            }
+          ],
+          "lines": [
+            "Portão aberto. É o costume. A guarda está aqui para dar bom-dia.",
+            "O meu irmão ficou lá embaixo. Usa o mesmo elmo que eu.",
+            "Se vir um rapaz com a orelha esquerda cortada, não bata com muita força."
+          ]
+        },
+        {
+          "name": "Vovó Ilse",
+          "job": "contadora de histórias",
+          "look": "e7",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -6,
+                -152
+              ],
+              "act": "sit",
+              "seconds": 40
+            },
+            {
+              "at": [
+                4,
+                -184
+              ],
+              "act": "sit",
+              "seconds": 34
+            },
+            {
+              "at": [
+                -4,
+                -190
+              ],
+              "act": "talk",
+              "seconds": 9
+            }
+          ],
+          "lines": [
+            "Quando eu era menina, anoitecia todo dia. Ninguém acredita.",
+            "Tenho trezentos e doze anos e ainda perco os óculos.",
+            "A Naevra trançava o meu cabelo. Mãos leves, aquela menina."
+          ]
+        },
+        {
+          "name": "Tilo",
+          "job": "criança",
+          "look": "ek1",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -8,
+                -148
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                8,
+                -146
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                13,
+                -170
+              ],
+              "act": "run",
+              "seconds": 1
+            },
+            {
+              "at": [
+                4,
+                -186
+              ],
+              "act": "run",
+              "seconds": 0
+            },
+            {
+              "at": [
+                -13,
+                -172
+              ],
+              "act": "run",
+              "seconds": 3
+            }
+          ],
+          "lines": [
+            "Eu sou você e a Bia é o relógio malvado! Morre, relógio!",
+            "No teatro eu ganho sempre. Na vida real também!",
+            "O Pim disse que viu você primeiro. Mentira, fui eu."
+          ]
+        },
+        {
+          "name": "Bia",
+          "job": "criança",
+          "look": "ek2",
+          "tool": "",
+          "follows": "Tilo",
+          "stops": [],
+          "lines": [
+            "Tique, taque, tique, taque! Eu sou o relógio. Por que eu sempre sou o relógio?",
+            "Amanhã eu sou a heroína. Já está combinado."
+          ]
+        },
+        {
+          "name": "Haldan",
+          "job": "vidreiro",
+          "look": "e4",
+          "tool": "hammer",
+          "stops": [
+            {
+              "at": [
+                144,
+                -170
+              ],
+              "act": "hammer",
+              "seconds": 13
+            },
+            {
+              "at": [
+                150,
+                -162
+              ],
+              "act": "work",
+              "seconds": 9
+            },
+            {
+              "at": [
+                140,
+                -152
+              ],
+              "act": "talk",
+              "seconds": 7
+            }
+          ],
+          "lines": [
+            "Lanterna boa pesa menos acesa do que apagada.",
+            "A Tamsin? Boa menina. Barulhenta. O relógio dela é bonito, mas não conte.",
+            "Sopro o vidro e penso em alguém. Fica mais redondo."
+          ]
+        },
+        {
+          "name": "Yara",
+          "job": "entalhadora",
+          "look": "e3",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                163,
+                -164
+              ],
+              "act": "work",
+              "seconds": 12
+            },
+            {
+              "at": [
+                156,
+                -156
+              ],
+              "act": "pick",
+              "seconds": 7
+            },
+            {
+              "at": [
+                168,
+                -156
+              ],
+              "act": "kneel",
+              "seconds": 9
+            }
+          ],
+          "lines": [
+            "A madeira já é uma cadeira. Eu só tiro o que não é cadeira.",
+            "Cheire. Cedro. Agora cheire a minha mão. Também cedro.",
+            "A mesa da praça fui eu. A mancha de vinho foi o Lírio."
+          ]
+        },
+        {
+          "name": "Aprendiz Rin",
+          "job": "aprendiz de tiro",
+          "look": "e6",
+          "tool": "bow",
+          "stops": [
+            {
+              "at": [
+                160,
+                -128
+              ],
+              "act": "shoot",
+              "seconds": 14
+            },
+            {
+              "at": [
+                166,
+                -126
+              ],
+              "act": "shoot",
+              "seconds": 12
+            },
+            {
+              "at": [
+                156,
+                -134
+              ],
+              "act": "idle",
+              "seconds": 6
+            }
+          ],
+          "lines": [
+            "A Mestra diz: solte a corda como quem solta um passarinho. O meu passarinho bate na cerca.",
+            "Acertei uma maçã! Eu estava mirando no alvo.",
+            "Seis alvos em um minuto. Ela fez em vinte segundos, de costas."
+          ]
+        },
+        {
+          "name": "Orla",
+          "job": "jardineira",
+          "look": "e1",
+          "tool": "",
+          "stops": [
+            {
+              "at": [
+                -160,
+                -146
+              ],
+              "act": "kneel",
+              "seconds": 12
+            },
+            {
+              "at": [
+                -170,
+                -142
+              ],
+              "act": "kneel",
+              "seconds": 11
+            },
+            {
+              "at": [
+                -156,
+                -160
+              ],
+              "act": "pick",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -146,
+                -166
+              ],
+              "act": "idle",
+              "seconds": 6
+            }
+          ],
+          "lines": [
+            "Aquele canteiro é seu. Cada coisa que você faz lá embaixo, brota uma aqui.",
+            "Orvalho se colhe com a língua. Ou com copo, se tiver visita.",
+            "Não arranque as ervas feias. Elas estão tentando."
+          ]
+        },
+        {
+          "name": "Pascal",
+          "job": "tratador",
+          "look": "e8",
+          "tool": "cart",
+          "stops": [
+            {
+              "at": [
+                -138,
+                -276
+              ],
+              "act": "pick",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -146,
+                -294
+              ],
+              "act": "work",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -160,
+                -288
+              ],
+              "act": "pick",
+              "seconds": 8
+            },
+            {
+              "at": [
+                -152,
+                -270
+              ],
+              "act": "idle",
+              "seconds": 5
+            }
+          ],
+          "lines": [
+            "Um cervo come quarenta maçãs por dia. Eu contei. Depois contei de novo, porque ele roubou uma.",
+            "Se um deles encostar a testa em você, não se mexa. É elogio.",
+            "O Thandor finge que não chora no curral."
+          ]
+        },
+        {
+          "name": "Lua",
+          "job": "barqueira",
+          "look": "e5",
+          "tool": "lantern",
+          "stops": [
+            {
+              "at": [
+                140,
+                -264
+              ],
+              "act": "idle",
+              "seconds": 7
+            },
+            {
+              "at": [
+                134,
+                -274
+              ],
+              "act": "idle",
+              "seconds": 7
+            },
+            {
+              "at": [
+                150,
+                -258
+              ],
+              "act": "talk",
+              "seconds": 9
+            },
+            {
+              "at": [
+                160,
+                -262
+              ],
+              "act": "idle",
+              "seconds": 6
+            }
+          ],
+          "lines": [
+            "Escreve-se um nome na lanterna e deixa-se ir. Não precisa ser de alguém que já partiu.",
+            "O lago leva as luzes até a queda, e a queda leva até a noite. Alguém lá embaixo vê.",
+            "Hoje soltaram trinta. Ontem, vinte e oito."
+          ]
+        },
+        {
+          "name": "Sentinela Bryn",
+          "job": "guarda do posto",
+          "look": "eg3",
+          "tool": "bow",
+          "stops": [
+            {
+              "at": [
+                -14,
+                162
+              ],
+              "act": "shoot",
+              "seconds": 12
+            },
+            {
+              "at": [
+                -6,
+                168
+              ],
+              "act": "idle",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -18,
+                154
+              ],
+              "act": "warm",
+              "seconds": 10
+            }
+          ],
+          "lines": [
+            "Conto as fogueiras deles toda noite. Bom, é sempre noite. Conto sempre.",
+            "Ontem deixaram um cesto de cogumelos na cerca. Sem bilhete.",
+            "A Capitã ronca. Não fui eu que disse."
+          ]
+        },
+        {
+          "name": "Sentinela Tarek",
+          "job": "guarda do posto",
+          "look": "eg2",
+          "tool": "sword",
+          "stops": [
+            {
+              "at": [
+                13,
+                164
+              ],
+              "act": "idle",
+              "seconds": 9
+            },
+            {
+              "at": [
+                18,
+                152
+              ],
+              "act": "warm",
+              "seconds": 10
+            },
+            {
+              "at": [
+                6,
+                170
+              ],
+              "act": "idle",
+              "seconds": 9
+            }
+          ],
+          "lines": [
+            "Do lado de lá o nome é outro. Aqui, a gente chama de escuro mesmo.",
+            "Quando a luz do peito treme, a gente canta. Não importa o quê.",
+            "Se ouvir uma mulher cantando no acampamento, tape os ouvidos e siga em frente."
+          ]
+        },
+        {
+          "name": "Isaura",
+          "job": "resgatada de Ithravel",
+          "look": "e7",
+          "tool": "",
+          "needs_quest": "q_side_17_open_cages",
+          "stops": [
+            {
+              "at": [
+                -16,
+                -196
+              ],
+              "act": "sit",
+              "seconds": 40
+            },
+            {
+              "at": [
+                -10,
+                -190
+              ],
+              "act": "talk",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -22,
+                -194
+              ],
+              "act": "idle",
+              "seconds": 7
+            }
+          ],
+          "lines": [
+            "Ainda acordo procurando a grade. Aí sinto o cheiro do pão do Corin.",
+            "Obrigada. Digo isso toda vez que passar, vá se acostumando."
+          ]
+        },
+        {
+          "name": "Davin",
+          "job": "resgatado de Ithravel",
+          "look": "e2",
+          "tool": "",
+          "needs_quest": "q_side_17_open_cages",
+          "stops": [
+            {
+              "at": [
+                33,
+                -152
+              ],
+              "act": "work",
+              "seconds": 11
+            },
+            {
+              "at": [
+                26,
+                -148
+              ],
+              "act": "pick",
+              "seconds": 8
+            },
+            {
+              "at": [
+                20,
+                -150
+              ],
+              "act": "talk",
+              "seconds": 8
+            }
+          ],
+          "lines": [
+            "O Corin me deu um avental. Queimei doze pães e ele disse que é assim mesmo.",
+            "Lá dentro o tempo não cheirava a nada."
+          ]
+        },
+        {
+          "name": "Lume",
+          "job": "criança resgatada",
+          "look": "ek3",
+          "tool": "",
+          "follows": "Bia",
+          "stops": [],
+          "needs_quest": "q_side_17_open_cages",
+          "lines": [
+            "A raposa volta para casa no fim! A Maelis mandou dizer!",
+            "Eu tenho uma luz pequena, olha. Apagou, mas acendeu de novo."
+          ]
+        },
+        {
+          "name": "Ioren",
+          "job": "Semluz recém-chegado",
+          "look": "d1",
+          "tool": "",
+          "needs_quest": "q_main_27_dawnless_queen",
+          "stops": [
+            {
+              "at": [
+                -4,
+                -104
+              ],
+              "act": "idle",
+              "seconds": 9
+            },
+            {
+              "at": [
+                6,
+                -116
+              ],
+              "act": "talk",
+              "seconds": 9
+            },
+            {
+              "at": [
+                -8,
+                -128
+              ],
+              "act": "sit",
+              "seconds": 24
+            }
+          ],
+          "lines": [
+            "Está claro demais. Não reclame por mim, eu gosto.",
+            "A Ilvane ainda nada mal. Eu ensinei errado.",
+            "Acenaram para mim da ponte, um dia. Demorei para acreditar que era para mim."
+          ]
+        },
+        {
+          "name": "Vesna",
+          "job": "antiga Entoadora",
+          "look": "d2",
+          "tool": "",
+          "needs_quest": "q_main_27_dawnless_queen",
+          "stops": [
+            {
+              "at": [
+                -19,
+                -190
+              ],
+              "act": "talk",
+              "seconds": 12
+            },
+            {
+              "at": [
+                -12,
+                -182
+              ],
+              "act": "talk",
+              "seconds": 10
+            },
+            {
+              "at": [
+                -24,
+                -184
+              ],
+              "act": "sit",
+              "seconds": 20
+            }
+          ],
+          "lines": [
+            "A Mestra Elowen guardou o meu lugar no coro. Cem anos, e a cadeira ainda range.",
+            "Canto baixo para ninguém se assustar. Eles pedem mais alto."
+          ]
+        }
+      ],
+      "critters": [
+        {
+          "kind": "stag",
+          "at": [
+            -150,
+            -288
+          ],
+          "count": 4,
+          "reach": 13
+        },
+        {
+          "kind": "fawn",
+          "at": [
+            -158,
+            -280
+          ],
+          "count": 3,
+          "reach": 9
+        },
+        {
+          "kind": "deer",
+          "at": [
+            -70,
+            -300
+          ],
+          "count": 4,
+          "reach": 14
+        },
+        {
+          "kind": "deer",
+          "at": [
+            80,
+            -110
+          ],
+          "count": 3,
+          "reach": 12
+        },
+        {
+          "kind": "rabbit",
+          "at": [
+            -110,
+            -120
+          ],
+          "count": 5,
+          "reach": 10
+        },
+        {
+          "kind": "rabbit",
+          "at": [
+            104,
+            -196
+          ],
+          "count": 4,
+          "reach": 10
+        },
+        {
+          "kind": "cat",
+          "at": [
+            -30,
+            -170
+          ],
+          "count": 2,
+          "reach": 6
+        },
+        {
+          "kind": "dog",
+          "at": [
+            4,
+            -150
+          ],
+          "count": 1,
+          "reach": 4,
+          "follows": "Tilo"
+        },
+        {
+          "kind": "dove",
+          "at": [
+            4,
+            -168
+          ],
+          "count": 8,
+          "reach": 6
+        },
+        {
+          "kind": "dove",
+          "at": [
+            -150,
+            -158
+          ],
+          "count": 5,
+          "reach": 5
+        },
+        {
+          "kind": "dove",
+          "at": [
+            152,
+            -154
+          ],
+          "count": 5,
+          "reach": 5
+        },
+        {
+          "kind": "swan",
+          "at": [
+            152,
+            -292
+          ],
+          "count": 4,
+          "reach": 11
+        },
+        {
+          "kind": "crow",
+          "at": [
+            -6,
+            286
+          ],
+          "count": 5,
+          "reach": 5
+        },
+        {
+          "kind": "crow",
+          "at": [
+            -262,
+            104
+          ],
+          "count": 4,
+          "reach": 4
+        },
+        {
+          "kind": "rat",
+          "at": [
+            -196,
+            206
+          ],
+          "count": 4,
+          "reach": 8
+        }
+      ]
+    },
+    "ithravel_castle": {
+      "villagers": [],
+      "critters": [
+        {
+          "kind": "rat",
+          "at": [
+            0,
+            120
+          ],
+          "count": 3,
+          "reach": 4
+        },
+        {
+          "kind": "crow",
+          "at": [
+            0,
+            52
+          ],
+          "count": 5,
+          "reach": 6
+        },
+        {
+          "kind": "dove",
+          "at": [
+            4,
+            126
+          ],
+          "count": 2,
+          "reach": 3
         }
       ]
     }

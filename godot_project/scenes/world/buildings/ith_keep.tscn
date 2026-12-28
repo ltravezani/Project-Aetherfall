@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ith_keep_mesh.res" id="1_8t7bj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5yh6c"]
+size = Vector3(9.2, 15, 9.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k8vdh"]
+size = Vector3(6.4, 11, 6.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8ti63"]
+size = Vector3(6.8, 8.4, 6.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7mp8w"]
+size = Vector3(4.8, 7.4, 4.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f0fxv"]
+size = Vector3(4.8, 12.4, 4.8)
+
+[node name="IthKeep" type="Node3D" unique_id=1727263924]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=513704841]
+mesh = ExtResource("1_8t7bj")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1418211772]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2079323096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+shape = SubResource("BoxShape3D_5yh6c")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1615624315]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.6, 5.5, 1.4)
+shape = SubResource("BoxShape3D_k8vdh")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=55278027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 4.2, 0.8)
+shape = SubResource("BoxShape3D_8ti63")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collision" unique_id=1859372790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 3.7, -0.6)
+shape = SubResource("BoxShape3D_7mp8w")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collision" unique_id=1434350681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 6.2, -1)
+shape = SubResource("BoxShape3D_f0fxv")

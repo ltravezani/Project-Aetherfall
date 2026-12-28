@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/robot_visual.gd" id="1"]
+
+[node name="SlagBeetleVisual" type="Node3D"]
+transform = Transform3D(1.0, 0, 0, 0, 1.0, 0, 0, 0, 1.0, 0, 0, 0)
+script = ExtResource("1")
+model = "besouro"
+glow_color = Color(1, 0.42, 0.12, 1)
+tint = Color(0.78, 0.62, 0.58, 1)

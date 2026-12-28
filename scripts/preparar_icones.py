@@ -16,6 +16,9 @@ ICONS = {
     "aoe_ranged": "lorc/star-swirl", "aoe_ground": "lorc/burning-meteor", "mobility": "lorc/teleport",
     "cone_ranged": "lorc/striking-arrows", "cc_aoe": "lorc/curling-vines", "buff_heal": "lorc/music-spell",
     "mid_range": "lorc/gunshot", "summon": "lorc/tesla-turret", "aoe_dash": "lorc/thunder-blade",
+    "line_quake": "lorc/earth-crack", "chain": "lorc/lightning-branches", "arrow_rain": "lorc/arrow-cluster", "pressure_bomb": "lorc/rolling-bomb",
+    # Passivas das classes.
+    "wounded": "lorc/burning-passion", "echo_charge": "lorc/star-cycle", "marks": "lorc/archery-target", "pressure": "delapouite/steam-blast",
     "sword": "lorc/broadsword", "orb": "lorc/crystal-wand", "arrow": "lorc/high-shot", "dash": "lorc/sprint", "flask": "lorc/standing-potion",
     # Números da ficha do herói e dos itens.
     "attack": "lorc/crossed-swords", "defense": "lorc/bordered-shield", "health": "skoll/hearts", "crit_chance": "skoll/bullseye",

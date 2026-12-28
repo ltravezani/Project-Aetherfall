@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_tower_mesh.res" id="1_vii46"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wpjg1"]
+size = Vector3(3.6, 9, 3.6)
+
+[node name="YsmTower" type="Node3D" unique_id=973170696]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=706468571]
+mesh = ExtResource("1_vii46")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1322909548]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1083457785]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+shape = SubResource("BoxShape3D_wpjg1")

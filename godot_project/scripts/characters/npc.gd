@@ -4,10 +4,16 @@ extends StaticBody3D
 
 signal talk_requested(npc: Npc)
 
-const QUEST_ICON := "!"
-const READY_ICON := "?"
 const TALK_ICON := "•••"
-const QUEST_COLOR := Color("#FACC15")
+## Metade da distância entre os dois sinais, em pontos da letra.
+const SIGN_GAP := 46.0
+## Altura do sinal: mesmo no ponto mais baixo do pulo, fica acima do nome.
+const SIGN_HEIGHT := 2.92
+const TALK_HEIGHT := 2.5
+const SIGN_FONT := 210
+const TALK_FONT := 110
+## O "!" da fonte é fino: alargado, aparece de longe.
+const SIGN_WIDTH := 1.7
 
 var npc_id := ""
 var display_name := ""
@@ -18,6 +24,11 @@ var _idle: StringName = "Idle"
 @onready var character: CharacterModel = $Character
 @onready var _icon: Label3D = $Icon
 @onready var _name_label: Label3D = $NameLabel
+## Segundo sinal, de quem tem missão da história e também contrato ou missão secundária.
+@onready var _second_icon: Label3D = $Icon.duplicate()
+## Clarão da cor da missão, atrás do sinal.
+var _shine: MeshInstance3D
+var _has_sign := false
 
 
 ## Chame antes de adicionar o NPC à cena.
@@ -30,16 +41,30 @@ func setup(data: Dictionary) -> void:
 
 func _ready() -> void:
 	_name_label.text = display_name
+	add_child(_second_icon)
 	QuestLog.changed.connect(_update_icon)
+	HeroProgress.changed.connect(_update_icon)
 	_update_icon()
 	_home_yaw = rotation.y
+	NpcLooks.finish(npc_id, character)
 	character.play(_idle)
 	# Fases diferentes para os NPCs não se mexerem em sincronia.
 	character.animation_player.seek(randf() * character.animation_player.current_animation_length)
 
 
 func _process(_delta: float) -> void:
-	_icon.position.y = 2.35 + sin(Time.get_ticks_msec() * 0.003) * 0.06
+	var time := Time.get_ticks_msec() * 0.001
+	if not _has_sign:
+		_icon.position.y = TALK_HEIGHT + sin(time * 3.0) * 0.04
+		return
+	# Pulinho: encosta embaixo e sobe de novo, crescendo um pouco no alto.
+	var hop := absf(sin(time * 3.2))
+	_icon.position.y = SIGN_HEIGHT + hop * 0.24
+	_icon.scale = Vector3(SIGN_WIDTH, 1.0, 1.0) * (1.0 + hop * 0.12)
+	_second_icon.position.y = _icon.position.y
+	_second_icon.scale = _icon.scale
+	if _shine != null:
+		_shine.position.y = _icon.position.y
 
 
 func interact(player: Node3D) -> void:
@@ -67,16 +92,23 @@ func _turn_to(yaw: float) -> void:
 	create_tween().tween_property(self, "rotation:y", target, 0.25)
 
 
-## "!" para missão nova, "?" para missão pronta para entregar; dourado também quando a missão pede uma conversa.
+## Vermelho para a história, amarelo para o resto; sem nada a tratar, reticências brancas.
 func _update_icon() -> void:
-	var quest := QuestLog.quest_for_npc(npc_id)
-	var quest_state := QuestLog.State.LOCKED if quest.is_empty() else QuestLog.state(quest)
-	match quest_state:
-		QuestLog.State.READY:
-			_icon.text = READY_ICON
-		QuestLog.State.AVAILABLE:
-			_icon.text = QUEST_ICON
-		_:
-			_icon.text = TALK_ICON
-	var highlighted := _icon.text != TALK_ICON or QuestLog.wants_talk(npc_id)
-	_icon.modulate = QUEST_COLOR if highlighted else Color.WHITE
+	var signs := QuestLog.signs_for_npc(npc_id)
+	_icon.text = TALK_ICON if signs.is_empty() else signs[0][0]
+	_icon.modulate = Color.WHITE if signs.is_empty() else signs[0][1]
+	_icon.offset.x = -SIGN_GAP if signs.size() > 1 else 0.0
+	_second_icon.visible = signs.size() > 1
+	_second_icon.offset.x = SIGN_GAP
+	_has_sign = not signs.is_empty()
+	_icon.font_size = SIGN_FONT if _has_sign else TALK_FONT
+	_icon.scale = Vector3.ONE
+	_second_icon.font_size = SIGN_FONT
+	if _shine != null:
+		_shine.queue_free()
+		_shine = null
+	if _has_sign:
+		_shine = Steampunk.add_halo(self, _icon.position, _icon.modulate, 2.0)
+	if signs.size() > 1:
+		_second_icon.text = signs[1][0]
+		_second_icon.modulate = signs[1][1]

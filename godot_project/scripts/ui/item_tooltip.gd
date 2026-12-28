@@ -20,7 +20,7 @@ static func fill(parent: Node, item: Dictionary, player_level: int) -> void:
 	UiStyle.label(names, ItemStats.full_name(item), ItemStats.color(item), 18)
 	UiStyle.label(names, "%s   %s   Nível %d" % [ItemStats.SLOT_NAMES[slot], ItemStats.rarity_label(item), base["req_level"]], UiStyle.DIM, 14)
 	if slot == "pet":
-		UiStyle.label(parent, base["bonus"].get_slice(" e pode", 0), UiStyle.TEXT, 15, true).custom_minimum_size.x = 300.0
+		UiStyle.label(parent, base["bonus"], UiStyle.TEXT, 15, true).custom_minimum_size.x = 300.0
 		return
 	var mine := ItemStats.totals(item)
 	# Compara com a peça que sairia do lugar.

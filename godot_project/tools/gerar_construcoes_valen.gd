@@ -15,6 +15,9 @@ const PIECES := "res://assets/environment/%s.gltf"
 const FLOOR_HEIGHT := 3.0
 const WORLD_LAYER := 1
 
+## Distância em que a construção some da tela; 0 deixa sempre à vista.
+var reach := 0.0
+
 var _tools: Dictionary[Material, SurfaceTool] = {}
 ## Formas de colisão da construção atual: [forma, posição].
 var _shapes: Array[Array] = []
@@ -106,9 +109,6 @@ func _initialize() -> void:
 		_piece("props/banner_%d" % color, Vector3(0.05, 2.5, 0.0))
 		_save("banner_post_red" if color == 1 else "banner_post_blue")
 
-	_piece("village/corner_exterior_wood", Vector3(0.0, -0.5, 0.0))
-	_board(Vector3(0.0, 2.0, 0.09), Vector2(1.7, 0.42))
-	_save("signpost")
 	quit()
 
 
@@ -301,6 +301,7 @@ func _save(building: String) -> void:
 	var model := MeshInstance3D.new()
 	model.name = "Model"
 	model.mesh = mesh
+	model.visibility_range_end = reach
 	root_node.add_child(model)
 	model.owner = root_node
 	if not _shapes.is_empty():

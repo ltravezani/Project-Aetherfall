@@ -4,11 +4,11 @@
     "generated_by": "progression_agent",
     "strategy_domain": "attributes_skill_ranks_masteries_titles",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.556020+00:00",
+    "generated_at": "2026-12-28T15:37:39.033254+00:00",
     "schema_version": "1.0.0"
   },
   "data": {
-    "max_level": 50,
+    "max_level": 110,
     "attributes": {
       "points_per_level": 3,
       "cap_per_level": 2,
@@ -62,7 +62,10 @@
       ]
     },
     "skills": {
-      "max_rank": 10,
+      "max_rank": 14,
+      "final_rank": 10,
+      "high_rank_level": 60,
+      "levels_per_high_rank": 10,
       "levels_per_point": 2,
       "damage_per_rank": 0.03,
       "milestone_rank": 5,
@@ -82,6 +85,9 @@
           },
           "growth": "+0,3 s e +1% de escudo por nível"
         },
+        "sk_valen_rift": {
+          "milestone": "A fenda estoura em brasa e fere outra vez"
+        },
         "sk_evil_spirits_homage": {
           "milestone": "Cada inimigo atingido devolve 3 de Mana, até 12 por onda"
         },
@@ -94,6 +100,9 @@
             "cooldown": -0.15
           },
           "growth": "-0,15 s de recarga por nível"
+        },
+        "sk_star_chain": {
+          "milestone": "Salta entre oito e quase não perde força"
         },
         "sk_triple_shot": {
           "milestone": "Cinco flechas em vez de três"
@@ -108,6 +117,9 @@
           },
           "growth": "+0,8% de cura por nível"
         },
+        "sk_arrow_rain": {
+          "milestone": "Uma leva dourada no fim atordoa por 1 s"
+        },
         "sk_chrono_burst": {
           "milestone": "Um segundo disparo sai logo depois do primeiro"
         },
@@ -116,6 +128,9 @@
         },
         "sk_overdrive_arc": {
           "milestone": "Quem é atingido fica atordoado por 1 s"
+        },
+        "sk_pressure_bomb": {
+          "milestone": "O estouro solta quatro bombas menores"
         }
       }
     },
@@ -160,6 +175,21 @@
           "stat": "damage",
           "value": 0.02,
           "text": "+2% de dano"
+        },
+        "tomorrow_ruins": {
+          "stat": "damage",
+          "value": 0.03,
+          "text": "+3% de dano"
+        },
+        "ysmerel_realm": {
+          "stat": "health_ratio",
+          "value": 0.03,
+          "text": "+3% de vida"
+        },
+        "ithravel_castle": {
+          "stat": "crit_chance",
+          "value": 0.02,
+          "text": "+2% de chance crítica"
         }
       }
     },
@@ -275,6 +305,303 @@
         "bonus": "+4% de defesa"
       },
       {
+        "id": "ttl_lake",
+        "name": "Voz do Lago",
+        "kind": "kill",
+        "target": "thawed_soldier",
+        "count": 100,
+        "stat": "health_ratio",
+        "value": 0.03,
+        "condition": "Derrotar 100: Soldado do Degelo",
+        "bonus": "+3% de vida"
+      },
+      {
+        "id": "ttl_lanterns",
+        "name": "Acendedor de Lanternas",
+        "kind": "kill",
+        "target": "drowned_archer",
+        "count": 100,
+        "stat": "crit_chance",
+        "value": 0.015,
+        "condition": "Derrotar 100: Arqueira Submersa",
+        "bonus": "+1,5% de chance crítica"
+      },
+      {
+        "id": "ttl_gate",
+        "name": "Portão que Não Caiu",
+        "kind": "kill",
+        "target": "siege_breaker",
+        "count": 40,
+        "stat": "defense_ratio",
+        "value": 0.04,
+        "condition": "Derrotar 40: Quebra-Muralhas",
+        "bonus": "+4% de defesa"
+      },
+      {
+        "id": "ttl_guard",
+        "name": "Dispensa de Honra",
+        "kind": "kill",
+        "target": "royal_guard",
+        "count": 100,
+        "stat": "damage",
+        "value": 0.02,
+        "condition": "Derrotar 100: Guarda do Príncipe",
+        "bonus": "+2% de dano"
+      },
+      {
+        "id": "ttl_spring",
+        "name": "Quem Trouxe a Primavera",
+        "kind": "kill",
+        "target": "boss_alaric_thaw_prince",
+        "count": 1,
+        "stat": "damage",
+        "value": 0.04,
+        "condition": "Derrotar Alarico, o Príncipe do Degelo",
+        "bonus": "+4% de dano"
+      },
+      {
+        "id": "ttl_thirteen",
+        "name": "Treze Badaladas",
+        "kind": "kill",
+        "target": "black_sentinel",
+        "count": 100,
+        "stat": "defense_ratio",
+        "value": 0.04,
+        "condition": "Derrotar 100: Sentinela de Ferro Negro",
+        "bonus": "+4% de defesa"
+      },
+      {
+        "id": "ttl_scout",
+        "name": "Abaixo os Olhos",
+        "kind": "kill",
+        "target": "scout_drone",
+        "count": 100,
+        "stat": "crit_chance",
+        "value": 0.02,
+        "condition": "Derrotar 100: Batedor do Amanhã",
+        "bonus": "+2% de chance crítica"
+      },
+      {
+        "id": "ttl_beetle",
+        "name": "Abridor de Latas",
+        "kind": "kill",
+        "target": "iron_beetle",
+        "count": 100,
+        "stat": "health_ratio",
+        "value": 0.04,
+        "condition": "Derrotar 100: Escaravelho de Ferro Negro",
+        "bonus": "+4% de vida"
+      },
+      {
+        "id": "ttl_slag",
+        "name": "Fogo Contra Fogo",
+        "kind": "kill",
+        "target": "slag_smith",
+        "count": 60,
+        "stat": "health_ratio",
+        "value": 0.05,
+        "condition": "Derrotar 60: Forjador sem Rosto",
+        "bonus": "+5% de vida"
+      },
+      {
+        "id": "ttl_glass",
+        "name": "Pisa em Vidro",
+        "kind": "kill",
+        "target": "glass_stalker",
+        "count": 150,
+        "stat": "crit_chance",
+        "value": 0.025,
+        "condition": "Derrotar 150: Espreitadora de Vidro",
+        "bonus": "+2,5% de chance crítica"
+      },
+      {
+        "id": "ttl_shade",
+        "name": "Solta-Horas",
+        "kind": "kill",
+        "target": "hour_shade",
+        "count": 150,
+        "stat": "fury_gain",
+        "value": 0.06,
+        "condition": "Derrotar 150: Sombra da Hora Parada",
+        "bonus": "+6% de ganho de recurso"
+      },
+      {
+        "id": "ttl_meridian",
+        "name": "Quem Deu Corda ao Amanhã",
+        "kind": "kill",
+        "target": "boss_meridian",
+        "count": 1,
+        "stat": "damage",
+        "value": 0.06,
+        "condition": "Derrotar Meridiano, o Relógio sem Dono",
+        "bonus": "+6% de dano"
+      },
+      {
+        "id": "ttl_ringer",
+        "name": "Ouvido de Bronze",
+        "kind": "kill",
+        "target": "boss_bell_ringer",
+        "count": 5,
+        "stat": "health_ratio",
+        "value": 0.06,
+        "condition": "Derrotar 5: O Sineiro das Três Horas",
+        "bonus": "+6% de vida"
+      },
+      {
+        "id": "ttl_beacon",
+        "name": "Guardião dos Faróis",
+        "kind": "counter",
+        "target": "skirmish",
+        "count": 12,
+        "stat": "defense_ratio",
+        "value": 0.05,
+        "condition": "Vencer 12 combates dos faróis",
+        "bonus": "+5% de defesa"
+      },
+      {
+        "id": "ttl_dead_hour",
+        "name": "Sem Hora para Dormir",
+        "kind": "counter",
+        "target": "skirmish_dead_hour",
+        "count": 5,
+        "stat": "damage",
+        "value": 0.05,
+        "condition": "Vencer 5 faróis na Hora Morta ou acima",
+        "bonus": "+5% de dano"
+      },
+      {
+        "id": "ttl_sunless",
+        "name": "Quem Desceu com a Lanterna",
+        "kind": "kill",
+        "target": "dusk_blade",
+        "count": 150,
+        "stat": "defense_ratio",
+        "value": 0.05,
+        "condition": "Derrotar 150: Lâmina Semluz",
+        "bonus": "+5% de defesa"
+      },
+      {
+        "id": "ttl_choir",
+        "name": "Silêncio nas Tendas",
+        "kind": "kill",
+        "target": "dusk_weaver",
+        "count": 40,
+        "stat": "fury_gain",
+        "value": 0.07,
+        "condition": "Derrotar 40: Entoadora Semluz",
+        "bonus": "+7% de ganho de recurso"
+      },
+      {
+        "id": "ttl_pitch",
+        "name": "Dono do Osso",
+        "kind": "kill",
+        "target": "gloom_hound",
+        "count": 150,
+        "stat": "speed",
+        "value": 0.03,
+        "condition": "Derrotar 150: Cão de Breu",
+        "bonus": "+3% de velocidade"
+      },
+      {
+        "id": "ttl_heartwood",
+        "name": "Conta-Anéis",
+        "kind": "kill",
+        "target": "rot_treant",
+        "count": 60,
+        "stat": "health_ratio",
+        "value": 0.05,
+        "condition": "Derrotar 60: Carvalho Oco",
+        "bonus": "+5% de vida"
+      },
+      {
+        "id": "ttl_wisp",
+        "name": "Pastor de Luzes",
+        "kind": "kill",
+        "target": "moon_wisp",
+        "count": 150,
+        "stat": "crit_chance",
+        "value": 0.025,
+        "condition": "Derrotar 150: Luz Fujona",
+        "bonus": "+2,5% de chance crítica"
+      },
+      {
+        "id": "ttl_mirror",
+        "name": "Sete Anos de Sorte",
+        "kind": "kill",
+        "target": "mirror_maiden",
+        "count": 120,
+        "stat": "crit_chance",
+        "value": 0.03,
+        "condition": "Derrotar 120: Dama do Espelho",
+        "bonus": "+3% de chance crítica"
+      },
+      {
+        "id": "ttl_statue",
+        "name": "Não Pisque",
+        "kind": "kill",
+        "target": "living_statue",
+        "count": 60,
+        "stat": "defense_ratio",
+        "value": 0.06,
+        "condition": "Derrotar 60: Estátua Desperta",
+        "bonus": "+6% de defesa"
+      },
+      {
+        "id": "ttl_stag",
+        "name": "Sino nos Galhos",
+        "kind": "kill",
+        "target": "boss_othrael",
+        "count": 3,
+        "stat": "damage",
+        "value": 0.05,
+        "condition": "Derrotar 3: Othrael, o Cervo Oco",
+        "bonus": "+5% de dano"
+      },
+      {
+        "id": "ttl_dawn",
+        "name": "Quem Trouxe a Manhã",
+        "kind": "kill",
+        "target": "boss_naevra",
+        "count": 1,
+        "stat": "damage",
+        "value": 0.07,
+        "condition": "Derrotar Naevra, a Rainha sem Aurora",
+        "bonus": "+7% de dano"
+      },
+      {
+        "id": "ttl_escort",
+        "name": "Boa Companhia",
+        "kind": "counter",
+        "target": "escort",
+        "count": 2,
+        "stat": "speed",
+        "value": 0.03,
+        "condition": "Concluir 2 escoltas",
+        "bonus": "+3% de velocidade"
+      },
+      {
+        "id": "ttl_citizen",
+        "name": "Cidadão de Altacopa",
+        "kind": "counter",
+        "target": "pastime",
+        "count": 25,
+        "stat": "potion",
+        "value": 0.06,
+        "condition": "Aproveitar 25 passatempos do reino élfico",
+        "bonus": "+6% de cura das poções"
+      },
+      {
+        "id": "ttl_archer",
+        "name": "Mosca",
+        "kind": "counter",
+        "target": "range_win",
+        "count": 5,
+        "stat": "crit_chance",
+        "value": 0.02,
+        "condition": "Vencer 5 rodadas no Campo de Tiro",
+        "bonus": "+2% de chance crítica"
+      },
+      {
         "id": "ttl_cold_blood",
         "name": "Sangue Frio",
         "kind": "counter",
@@ -359,7 +686,7 @@
         "count": 5,
         "stat": "gold",
         "value": 0.05,
-        "condition": "Cumprir 5 contratos de caça do Capitão Kael",
+        "condition": "Cumprir 5 contratos de caça",
         "bonus": "+5% de ouro"
       },
       {
@@ -381,12 +708,24 @@
         "count": 5,
         "stat": "damage",
         "value": 0.02,
-        "condition": "Vencer 5 ecos da Cripta",
+        "condition": "Vencer 5 ecos das masmorras",
         "bonus": "+2% de dano"
+      },
+      {
+        "id": "ttl_echo_tower",
+        "name": "Memória do Relógio",
+        "kind": "counter",
+        "target": "echo_lost_tower",
+        "count": 5,
+        "stat": "speed",
+        "value": 0.02,
+        "condition": "Vencer 5 ecos da Torre",
+        "bonus": "+2% de velocidade"
       }
     ],
     "oaths": {
       "level": 20,
+      "both_level": 60,
       "classes": {
         "blade_vanguard": [
           {
@@ -464,7 +803,13 @@
         4,
         7
       ],
-      "gold_per_level": 35
+      "gold_per_level": 35,
+      "xp_kills": 5,
+      "xp_from_level": 50
+    },
+    "title_slots": {
+      "levels_per_slot": 10,
+      "most": 10
     },
     "reset": {
       "free_until": 10,

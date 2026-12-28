@@ -36,12 +36,14 @@ static func telegraph(at: Node3D, point: Vector3, radius: float, duration: float
 	return ring
 
 
-## Rastro da espada à frente de "yaw". Com arc = TAU, faz o giro completo.
-static func slash(at: Node3D, point: Vector3, yaw: float, radius: float, arc: float, color: Color, duration := 0.28, edge := Color.TRANSPARENT) -> void:
+## Rastro da espada à frente de "yaw"; "mirrored" varre para o outro lado. Com arc = TAU, faz o giro completo.
+static func slash(at: Node3D, point: Vector3, yaw: float, radius: float, arc: float, color: Color, duration := 0.28, edge := Color.TRANSPARENT, mirrored := false) -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2.ONE * radius * 2.0
 	var quad := _quad(at, SLASH_SHADER, plane, point)
 	quad.rotation.y = yaw
+	if mirrored:
+		quad.scale.x = -1.0
 	quad.set_instance_shader_parameter("slash_color", color)
 	quad.set_instance_shader_parameter("edge_color", edge)
 	quad.set_instance_shader_parameter("arc", arc)

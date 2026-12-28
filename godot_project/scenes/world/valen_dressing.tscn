@@ -166,63 +166,23 @@ transform = Transform3D(-0.79395777, 0, 0.09813792, 0, 0.8, 0, -0.09813792, 0, -
 
 [node name="Signpost" type="Node3D" parent="Praca" unique_id=1678465915 instance=ExtResource("10_lkvwc")]
 transform = Transform3D(0.9393727, 0, 0.3428978, 0, 1, 0, -0.3428978, 0, 0.9393727, 3.2, -0.0014599361, -15.5)
-
-[node name="Text" type="Label3D" parent="Praca" unique_id=1430406381]
-transform = Transform3D(0.9393727, 0, 0.3428978, 0, 1, 0, -0.3428978, 0, 0.9393727, 3.2480056, 1.99854, -15.368487)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Portão Norte  ↑"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost2" type="Node3D" parent="Praca" unique_id=2053748426 instance=ExtResource("10_lkvwc")]
 transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 14.5, 0.034277387, -6)
-
-[node name="Text2" type="Label3D" parent="Praca" unique_id=700665885]
-transform = Transform3D(0.87758255, 0, -0.47942555, 0, 1, 0, 0.47942555, 0, 0.87758255, 14.43288, 2.0342774, -5.8771386)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Forja do Dragão  →"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost3" type="Node3D" parent="Praca" unique_id=1375431192 instance=ExtResource("10_lkvwc")]
 transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -12.6, -0.0655813, 10.6)
-
-[node name="Text3" type="Label3D" parent="Praca" unique_id=1591134164]
-transform = Transform3D(0.7648422, 0, 0.64421767, 0, 1, 0, -0.64421767, 0, 0.7648422, -12.5098095, 1.9344187, 10.707078)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Mercado  ←"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost4" type="Node3D" parent="Praca" unique_id=679018671 instance=ExtResource("10_lkvwc")]
 transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, -14.5, 0.02394346, -3.4)
-
-[node name="Text4" type="Label3D" parent="Praca" unique_id=998663696]
-transform = Transform3D(0.62161, 0, 0.7833269, 0, 1, 0, -0.7833269, 0, 0.62161, -14.390334, 2.0239434, -3.3129747)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Jardim da Fonte  ←"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost5" type="Node3D" parent="Praca" unique_id=1166199645 instance=ExtResource("10_lkvwc")]
 transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 15.5, 0.07114357, 9.8)
-
-[node name="Text5" type="Label3D" parent="Praca" unique_id=709974724]
-transform = Transform3D(0.8253356, 0, -0.5646425, 0, 1, 0, 0.5646425, 0, 0.8253356, 15.42095, 2.0711436, 9.915547)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Estábulo  →"
-font_size = 55
-outline_size = 8
 
 [node name="barrel_holder" type="Node3D" parent="Praca" unique_id=1699861422 instance=ExtResource("11_ys5x7")]
 transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -4.6, 0.13163501, 26.4)

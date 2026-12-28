@@ -10,7 +10,6 @@ const WALK_ANIMATION_SPEED := 0.975
 const JOG_ANIMATION_SPEED := 4.2
 const TURN_SPEED := 7.0
 const FOLLOW_DISTANCE := 1.7
-const BUBBLE_SECONDS := 4.5
 const LOOKS := {
 	"f1": ["female_peasant", ["female_head", "hair_buns"], Color("#c98d72"), Color("#7a3f22")],
 	"f2": ["female_peasant", ["female_head", "hair_buzzed"], Color("#8d95a8"), Color("#2b2422")],
@@ -30,13 +29,31 @@ const LOOKS := {
 	"g4": ["female_ranger", ["female_head_hood"], Color("#8ea6d8"), Color("#d8c08a")],
 	"r1": ["female_ranger", ["female_head", "hair_long"], Color("#7fc49a"), Color("#c9a15a")],
 	"r2": ["male_ranger", ["male_head_hood"], Color("#8fb87a"), Color("#4a2f1c")],
+	# Elfos de Ysmerel: também a pele, os enfeites de ElfGear e a cor da capa.
+	"e1": ["female_peasant", ["female_head", "hair_long"], Color("#f4c0cc"), Color("#c88a50"), Color("#fff0e4"), ["ears", "heart", "flowers"]],
+	"e2": ["male_peasant", ["male_head", "hair_simpleparted"], Color("#9cc88a"), Color("#5a3a24"), Color("#f0ccac"), ["ears", "heart", "leaves"]],
+	"e3": ["female_peasant", ["female_head", "hair_buns"], Color("#8cd8c8"), Color("#2e2430"), Color("#d0a080"), ["ears", "heart", "petals"]],
+	"e4": ["male_peasant", ["male_head", "hair_beard"], Color("#e8c48c"), Color("#b87038"), Color("#fff0e4"), ["ears", "heart"]],
+	"e5": ["female_peasant", ["female_head", "hair_long"], Color("#c0b4f0"), Color("#d8dce4"), Color("#fbeee8"), ["ears", "heart", "circlet", "cape"], Color("#e4dcff")],
+	"e6": ["male_ranger", ["male_head", "hair_simpleparted"], Color("#a4d0e4"), Color("#e0bc78"), Color("#fff0e4"), ["ears", "heart"]],
+	"e7": ["female_peasant", ["female_head", "hair_buns"], Color("#d8d0b0"), Color("#e8e8ec"), Color("#ecd0b8"), ["ears", "heart", "cape"], Color("#9ac0a0")],
+	"e8": ["male_ranger", ["male_head", "hair_buzzed"], Color("#e8a888"), Color("#3a2a24"), Color("#b88464"), ["ears", "heart", "leaves"]],
+	"eg1": ["female_ranger", ["female_head", "hair_buns"], Color("#a8dcc8"), Color("#d8b070"), Color("#fff0e4"), ["ears", "heart", "circlet", "leaves", "cape"], Color("#3a8a70")],
+	"eg2": ["male_ranger", ["male_head", "hair_simpleparted"], Color("#a8dcc8"), Color("#8a5030"), Color("#f0ccac"), ["ears", "heart", "circlet", "leaves", "cape"], Color("#3a8a70")],
+	"eg3": ["female_ranger", ["female_head_hood"], Color("#a8dcc8"), Color("#4a3428"), Color("#d8ac8c"), ["heart", "leaves", "cape"], Color("#3a8a70")],
+	"ek1": ["male_peasant", ["male_head", "hair_simpleparted"], Color("#8cd8e8"), Color("#e0b060"), Color("#fff0e4"), ["ears", "heart"]],
+	"ek2": ["female_peasant", ["female_head", "hair_buns"], Color("#f8c868"), Color("#a04c2c"), Color("#f4d8c0"), ["ears", "heart", "flowers"]],
+	"ek3": ["female_peasant", ["female_head", "hair_long"], Color("#c8b0f0"), Color("#5a4660"), Color("#dccfe4"), ["ears", "heart"]],
+	# Semluz que voltaram para casa: a pele ainda lembra a noite, mas o peito já tem luz.
+	"d1": ["male_ranger", ["male_head", "hair_beard"], Color("#7a6a98"), Color("#5a3040"), Color("#c0b0cc"), ["ears_dusk", "heart", "cape"], Color("#4c4068")],
+	"d2": ["female_peasant", ["female_head", "hair_long"], Color("#8c78a8"), Color("#4c2c44"), Color("#c8b8d0"), ["ears_dusk", "heart", "petals"]],
 }
 const CHILD_SCALE := 0.66
 const CHILD_HEAD := 1.28
 ## Ato -> animações tocadas enquanto dura; vazio é parado.
 const ACTS := {
 	"idle": ["Idle"], "talk": ["Idle_Talking"], "work": ["Interact", "Idle"], "pick": ["PickUp_Table", "Idle", "Idle_Talking"], "kneel": ["Fixing_Kneeling"],
-	"hammer": ["Sword_Attack"], "train": ["Sword_Attack", "Sword_Idle"], "shoot": ["Pistol_Shoot", "Idle"], "sit": ["Sitting_Idle"], "warm": ["Idle"], "run": ["Idle"],
+	"hammer": ["Sword_Attack"], "train": ["Sword_Attack", "Sword_Idle"], "shoot": ["Pistol_Shoot", "Idle"], "sit": ["Sitting_Idle"], "warm": ["Idle"], "run": ["Idle"], "dance": ["Dance"],
 }
 
 var person := {}
@@ -57,8 +74,7 @@ var _speed := WALK_SPEED
 var _yaw := 0.0
 var _greeting := 0.0
 var _line := 0
-var _bubble: Label3D
-var _bubble_left := 0.0
+var _bubble: SpeechBubble
 var _seat := false
 
 @onready var character: CharacterModel = $Character
@@ -69,7 +85,7 @@ func setup(life: VillageLife, data: Dictionary) -> void:
 	_life = life
 	person = data
 	name = data["name"]
-	is_child = (data["look"] as String).begins_with("k")
+	is_child = (data["look"] as String).trim_prefix("e").begins_with("k")
 	var look: Array = LOOKS[data["look"]]
 	var model: CharacterModel = $Character
 	model.outfit = load(NpcLooks.DIR + look[0] + ".gltf")
@@ -79,6 +95,10 @@ func setup(life: VillageLife, data: Dictionary) -> void:
 	model.parts = parts
 	model.outfit_tint = look[2]
 	model.hair_color = look[3]
+	if look.size() > 4:
+		# Tecido claro e uma cor só, longe do pano grosso de Valen.
+		model.outfit_frost = 0.85
+		model.parts_tint = look[4]
 	_line = randi() % (data["lines"] as Array).size()
 
 
@@ -89,19 +109,11 @@ func _ready() -> void:
 		var head := character.skeleton.find_bone("Head")
 		character.skeleton.set_bone_pose_scale(head, Vector3.ONE * CHILD_HEAD)
 		character.skeleton.skeleton_updated.connect(func() -> void: character.skeleton.set_bone_pose_scale(head, Vector3.ONE * CHILD_HEAD))
-	_bubble = Label3D.new()
-	_bubble.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_bubble.font_size = UiStyle.font_size(34)
-	_bubble.outline_size = 16
-	_bubble.pixel_size = 0.0068
-	_bubble.width = 560.0
-	_bubble.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bubble.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_bubble.modulate = Color("#f3e6c8")
-	_bubble.position.y = 1.55 if is_child else 2.15
-	_bubble.visible = false
-	add_child(_bubble)
+	_bubble = SpeechBubble.add_to(self, 1.55 if is_child else 2.15)
 	VillagerTools.equip(self, person["tool"])
+	var look: Array = LOOKS[person["look"]]
+	if look.size() > 5:
+		ElfGear.dress(character, look[5], look[6] if look.size() > 6 else Color.WHITE)
 	if leader == null:
 		var first: Dictionary = person["stops"][0]
 		position = _life.on_ground(Vector2(first["at"][0], first["at"][1]))
@@ -111,11 +123,6 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _bubble_left > 0.0:
-		_bubble_left -= delta
-		_bubble.modulate.a = clampf(_bubble_left * 2.0, 0.0, 1.0)
-		_bubble.outline_modulate.a = _bubble.modulate.a
-		_bubble.visible = _bubble_left > 0.0
 	rotation.y = lerp_angle(rotation.y, _yaw, 1.0 - exp(-TURN_SPEED * delta))
 	if _greeting > 0.0:
 		_greeting -= delta
@@ -204,7 +211,7 @@ func _next_animation() -> void:
 	character.animation_player.stop()
 	character.play(animation, slow)
 	_act_left = character.animation_player.get_animation(animation).length / slow
-	if animation in ["Idle", "Sword_Idle", "Idle_Talking", "Sitting_Idle", "Fixing_Kneeling"]:
+	if animation in ["Idle", "Sword_Idle", "Idle_Talking", "Sitting_Idle", "Fixing_Kneeling", "Dance"]:
 		_act_left = randf_range(1.6, 3.2) if _acts.size() > 1 else 60.0
 	if is_near and _life.is_close(self, 16.0):
 		if person["tool"] == "hammer" and animation == "Sword_Attack":
@@ -256,13 +263,12 @@ func interact(player: Node3D) -> void:
 func say() -> String:
 	var lines: Array = person["lines"]
 	_line = (_line + 1) % lines.size()
-	_bubble.text = lines[_line]
-	_bubble_left = BUBBLE_SECONDS
+	_bubble.say(lines[_line])
 	return lines[_line]
 
 
 func is_talking() -> bool:
-	return _bubble_left > 0.0
+	return _bubble.is_talking()
 
 
 func look_to(point: Vector3) -> void:

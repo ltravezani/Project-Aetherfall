@@ -1,6 +1,6 @@
 class_name ClassSkills
 extends RefCounted
-## Skills da Arcanista, da Guardiã e do Artífice. Cada função tem o nome do "kind" em combat_and_monsters.json.
+## Skills da Arcanista, da Guardiã e do Artífice, e a Fenda da Vanguarda. Cada função tem o nome do "kind" em combat_and_monsters.json.
 
 const AIM_REACH := 12.0
 const GOLD := Color(1.0, 0.78, 0.32, 0.95)
@@ -16,6 +16,23 @@ const HYMN_TIME := 8.0
 const TURRET_TIME := 10.0
 const ARC_DISTANCE := 7.5
 const ARC_WIDTH := 1.8
+const RIFT_STEPS := 5
+const RIFT_STEP := 2.0
+const RIFT_WIDTH := 1.7
+const RIFT_STUN := 0.8
+const RIFT_BURN_POWER := 0.35
+const CHAIN_TARGETS := 5
+const CHAIN_REACH := 7.0
+const CHAIN_LOSS := 0.85
+const RAIN_RADIUS := 3.6
+const RAIN_WAVES := 6
+const RAIN_TIME := 2.5
+const RAIN_LAST_POWER := 0.35
+const BOMB_FLIGHT := 0.4
+const BOMB_FUSE := 0.55
+const BOMB_PULL := 5.0
+const BOMB_RADIUS := 3.4
+const BOMB_CLUSTER_POWER := 0.12
 
 # Itens únicos.
 ## Coroa do Eco Estelar: quando a terceira onda chega ao centro, e a parte do dano.
@@ -41,6 +58,18 @@ const REWIND_TIME := 4.0
 const REWIND_REACH := 1.6
 ## Lâmina do Prisma Partido.
 const SPLIT_POWER := 0.4
+## Elmo do Último Portão.
+const RIFT_RETURN_TIME := 1.0
+const RIFT_RETURN_POWER := 0.6
+## Luvas dos Minutos Roubados.
+const STOLEN_TIME := 0.5
+## Botas do Céu Paciente: levas a mais, até onde a chuva enxerga e quanto anda por leva.
+const FOLLOW_WAVES := 2
+const FOLLOW_REACH := 9.0
+const FOLLOW_STEP := 2.4
+## Caldeira Inquieta.
+const BOUNCE_REACH := 9.0
+const BOUNCE_POWER := 0.6
 
 var _combat: PlayerCombat
 ## Até quando, no relógio do combate, o Passo Etéreo pode voltar.
@@ -52,10 +81,81 @@ var _return_mark: Node3D
 static var _fade: GradientTexture2D
 static var _rock: ArrayMesh
 static var _ticks: ArrayMesh
+static var _bomb: ArrayMesh
 
 
 func _init(combat: PlayerCombat) -> void:
 	_combat = combat
+
+
+# --- Vanguarda da Lâmina ----------------------------------------------------------------------
+
+
+## A espada desce e o chão se abre em linha reta, até uma parede ou a beira do piso.
+func line_quake(skill: Dictionary) -> void:
+	var player := _combat.player
+	_combat.busy_left = 0.6
+	var yaw := _combat.aim_yaw(RIFT_STEPS * RIFT_STEP, PlayerCombat.RANGED_HALF_ANGLE)
+	player.play_action("Sword_Attack", 0.6, 0.2, yaw)
+	Sfx.play("swing", player, -6.0)
+	var way := Vector3(-sin(yaw), 0.0, -cos(yaw))
+	var struck: Array[Monster] = []
+	_combat.after(0.26, func() -> void:
+		player.camera_rig.shake(0.25)
+		SkillFx.hold(player, 0.05)
+		var from := player.global_position
+		var hot: Color = SkillFx.PALETTE["fire"][0]
+		var places: Array[Vector3] = []
+		var space := player.get_world_3d().direct_space_state
+		for i in RIFT_STEPS:
+			var place := _on_ground(from + way * RIFT_STEP * (i + 0.7))
+			var sight := PhysicsRayQueryParameters3D.create(from + Vector3.UP, place + Vector3.UP, 1 | DungeonBuilder.WALL_LAYER)
+			if not player.get_parent().call("has_floor", Vector2(place.x, place.z)) or not space.intersect_ray(sight).is_empty():
+				break
+			places.append(place)
+		if places.is_empty():
+			places.append(from)
+		for i in places.size():
+			_combat.after(i * 0.06, _open_rift.bind(places[i], skill, struck, i == places.size() - 1))
+		if _combat.has_unique("rift_return"):
+			# Volta da ponta até o herói e fere de novo quem ainda estiver no caminho.
+			var back := skill.duplicate()
+			back["power_ratio"] = skill["power_ratio"] * RIFT_RETURN_POWER
+			var again: Array[Monster] = []
+			for i in places.size():
+				_combat.after(RIFT_RETURN_TIME + i * 0.06, _open_rift.bind(places[places.size() - 1 - i], back, again, i == places.size() - 1))
+		if skill["has_milestone"]:
+			_combat.after(0.85, func() -> void:
+				Sfx.play("impact", player, -7.0, 0.2)
+				var burnt: Array[Monster] = []
+				for place in places:
+					SkillFx.burst(player, place + Vector3.UP * 0.1, "ember", hot, 12, 1.8, Vector3.UP, 25.0, 0.8)
+					SkillFx.flip(player, place + Vector3.UP * 0.9, "blast", Color.WHITE, 2.8)
+					for monster in _combat.monsters_within(place, RIFT_WIDTH):
+						if not monster in burnt:
+							burnt.append(monster)
+				_combat.strike(burnt, skill["power_ratio"] * RIFT_BURN_POWER)))
+
+
+func _open_rift(place: Vector3, skill: Dictionary, struck: Array[Monster], is_last: bool) -> void:
+	var player := _combat.player
+	var hot: Color = SkillFx.PALETTE["gold" if skill["has_milestone"] else "fire"][0]
+	SkillFx.mark(player, place, "crack", RIFT_WIDTH * 1.1, hot, 2.4, 0.06)
+	SkillFx.burst(player, place + Vector3.UP * 0.1, "shard", SkillFx.PALETTE["earth"][0], 8, 1.1, Vector3.UP, 35.0, 0.5)
+	SkillFx.dust_ring(player, place, 0.7, 7)
+	SkillFx.flash(player, place + Vector3.UP * 0.4, hot, 1.8)
+	if skill["rank"] >= 3:
+		SkillFx.burst(player, place + Vector3.UP * 0.1, "ember", hot, 8, 1.2, Vector3.UP, 30.0, 0.5)
+	if is_last:
+		SkillFx.light(player, place, hot)
+		SkillFx.flip(player, place + Vector3.UP * 0.8, "smoke", Color(0.72, 0.6, 0.5, 0.6), 4.0)
+	Sfx.play("break", player, -9.0, 0.2)
+	_combat.break_props_at(place, RIFT_WIDTH)
+	var fresh := _combat.monsters_within(place, RIFT_WIDTH).filter(func(monster: Monster) -> bool: return not monster in struck)
+	struck.append_array(fresh)
+	_combat.strike(fresh, skill["power_ratio"])
+	for monster: Monster in fresh:
+		monster.stun(RIFT_STUN)
 
 
 # --- Arcanista Etéreo ------------------------------------------------------------------------
@@ -381,6 +481,73 @@ static func _column_fade() -> GradientTexture2D:
 	return _fade
 
 
+## Raio que passa de um inimigo ao mais próximo que ainda não foi atingido.
+func chain(skill: Dictionary) -> void:
+	var player := _combat.player
+	_combat.busy_left = 0.5
+	_combat.grip.high = false
+	var aim := _ground_aim()
+	player.play_action("Spell_Simple_Shoot", 0.5, 0.75, _yaw_to(aim))
+	Sfx.play("crystal", player, -5.0, 0.15)
+	var first := _nearest_fresh(aim, 3.0, [])
+	_combat.after(0.16, func() -> void:
+		var hand := _combat.weapon_tip().global_position
+		var start := first if is_instance_valid(first) and first.is_alive() else _nearest_fresh(aim, 3.0, [])
+		if start == null:
+			SkillFx.lightning(player, hand, aim + Vector3.UP * 0.3, SkillFx.PALETTE["arcane"][0], 0.3, 0.2)
+			SkillFx.burst(player, aim + Vector3.UP * 0.2, "star", SkillFx.PALETTE["arcane"][1], 8, 0.8)
+			return
+		_jump(skill, hand, start, [], 1.0))
+
+
+## O alvo pode ter sumido enquanto o raio vinha; por isso ele chega sem tipo.
+func _jump(skill: Dictionary, from: Vector3, aimed: Variant, struck: Array[Monster], share: float) -> void:
+	if not is_instance_valid(aimed) or not aimed.is_alive():
+		return
+	var target: Monster = aimed
+	var player := _combat.player
+	var golden: bool = skill["has_milestone"]
+	var tone: Array = SkillFx.PALETTE["gold" if golden else "arcane"]
+	var chest := target.global_position + Vector3.UP * minf(1.2, target.body_radius + 0.6)
+	SkillFx.lightning(player, from, chest, tone[0], 0.34, 0.24)
+	if skill["rank"] >= 3:
+		SkillFx.lightning(player, from, chest, tone[1], 0.22, 0.1)
+	if _combat.edge_color().a > 0.0:
+		SkillFx.lightning(player, from, chest, _combat.edge_color(), 0.26, 0.08)
+	SkillFx.flash(player, chest, tone[1], 1.9, "raio", 0.22)
+	SkillFx.burst(player, chest, "star", tone[1], 7, 0.9, Vector3.UP, 120.0)
+	SkillFx.light(player, chest, tone[0], 1.8, 0.25)
+	Sfx.play("crystal", target, -11.0, 0.3)
+	_combat.break_props_at(target.global_position, 1.2)
+	_combat.strike([target], skill["power_ratio"] * share)
+	if not struck.is_empty() and _combat.has_unique("chain_refund"):
+		_steal_time(chest)
+	struck.append(target)
+	if struck.size() >= (8 if golden else CHAIN_TARGETS):
+		return
+	var here := target.global_position
+	var next := _nearest_fresh(here, CHAIN_REACH, struck)
+	if next != null:
+		_combat.after(0.09, _jump.bind(skill, chest, next, struck, share * (0.95 if golden else CHAIN_LOSS)))
+
+
+## Luvas dos Minutos Roubados: o salto adianta a recarga das outras skills.
+func _steal_time(from: Vector3) -> void:
+	var player := _combat.player
+	for i in _combat.cooldowns.size():
+		if _combat.skills[i]["kind"] != "chain":
+			_combat.cooldowns[i] = maxf(0.0, _combat.cooldowns[i] - STOLEN_TIME)
+	FxRibbon.between(player, from, player.global_position + Vector3.UP * 1.2, SkillFx.PALETTE["gold"][0], 0.12, 0.35)
+
+
+func _nearest_fresh(point: Vector3, reach: float, struck: Array[Monster]) -> Monster:
+	var best: Monster = null
+	for monster in _combat.monsters_within(point, reach):
+		if not monster in struck and (best == null or _combat.flat_distance(point, monster.global_position) < _combat.flat_distance(point, best.global_position)):
+			best = monster
+	return best
+
+
 # --- Guardiã Silvestre -----------------------------------------------------------------------
 
 
@@ -560,6 +727,83 @@ func _foot_ring(color: Color) -> void:
 	tween.tween_callback(ring.queue_free)
 
 
+## Um tiro para o alto e seis levas de flechas sobre a área.
+func arrow_rain(skill: Dictionary) -> void:
+	var player := _combat.player
+	var target := _ground_aim()
+	_combat.busy_left = 0.5
+	player.play_action("Pistol_Shoot", 0.5, 0.6, _yaw_to(target))
+	Sfx.play("swing", player, -7.0)
+	var tone: Color = _combat.effect_color()
+	SkillFx.flash(player, player.global_position + Vector3.UP * 1.9, tone, 1.6, "estrela", 0.25)
+	SkillFx.burst(player, player.global_position + Vector3.UP * 1.8, "leaf", tone, 8, 1.8, Vector3.UP, 18.0)
+	if _combat.has_unique("rain_follow"):
+		_patient_rain(target, skill, tone)
+		return
+	Vfx.telegraph(player, target, RAIN_RADIUS, RAIN_TIME + 0.4).set_instance_shader_parameter("ring_color", Color(tone, 0.55))
+	for wave in RAIN_WAVES:
+		_combat.after(0.4 + wave * RAIN_TIME / RAIN_WAVES, _arrow_wave.bind(target, skill, skill["power_ratio"] / RAIN_WAVES, false))
+	if skill["has_milestone"]:
+		_combat.after(0.5 + RAIN_TIME, _arrow_wave.bind(target, skill, skill["power_ratio"] * RAIN_LAST_POWER, true))
+
+
+## Botas do Céu Paciente: antes de cada leva, a chuva anda na direção do inimigo mais próximo dela.
+func _patient_rain(target: Vector3, skill: Dictionary, tone: Color) -> void:
+	var waves := RAIN_WAVES + FOLLOW_WAVES
+	var every := RAIN_TIME / RAIN_WAVES
+	var ring := Vfx.telegraph(_combat.player, target, RAIN_RADIUS, waves * every + 0.4)
+	ring.set_instance_shader_parameter("ring_color", Color(tone, 0.55))
+	# Em uma lista, para todas as levas lerem o mesmo lugar.
+	var cloud: Array[Vector3] = [target]
+	for wave in waves:
+		_combat.after(0.4 + wave * every, func() -> void:
+			var prey := _nearest_fresh(cloud[0], FOLLOW_REACH, [])
+			if wave > 0 and prey != null:
+				var way := (prey.global_position - cloud[0]) * Vector3(1, 0, 1)
+				cloud[0] = _on_ground(cloud[0] + way.limit_length(FOLLOW_STEP))
+				if is_instance_valid(ring):
+					ring.create_tween().tween_property(ring, "global_position", cloud[0] + Vector3.UP * 0.05, every * 0.8)
+			_arrow_wave(cloud[0], skill, skill["power_ratio"] / RAIN_WAVES, false))
+	if skill["has_milestone"]:
+		_combat.after(0.5 + waves * every, func() -> void: _arrow_wave(cloud[0], skill, skill["power_ratio"] * RAIN_LAST_POWER, true))
+
+
+func _arrow_wave(target: Vector3, skill: Dictionary, power: float, golden: bool) -> void:
+	const FALL := 0.16
+	var player := _combat.player
+	var tone: Color = SkillFx.PALETTE["gold"][0] if golden else _combat.effect_color()
+	for i in 9 if golden else 7 if skill["rank"] >= 3 else 5:
+		var offset := Vector2.from_angle(randf() * TAU) * sqrt(randf()) * RAIN_RADIUS * 0.92
+		var foot := _on_ground(target + Vector3(offset.x, 0.0, offset.y))
+		var arrow := MeshInstance3D.new()
+		arrow.mesh = PlayerBolt._get_arrow()
+		arrow.material_override = MeshKit.matte(SkillFx.PALETTE["gold"][1] if golden else Color("#d9c39a"))
+		arrow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		player.get_parent().add_child(arrow)
+		var lean := Vector3(randf_range(-0.8, 0.8), 7.5, randf_range(-0.8, 0.8))
+		arrow.look_at_from_position(foot + lean, foot, Vector3.RIGHT)
+		arrow.scale = Vector3.ONE * 1.5
+		FxRibbon.follow(arrow, tone, 0.16, 0.14, FALL + 0.05)
+		var tween := arrow.create_tween()
+		tween.tween_property(arrow, "global_position", foot + lean.normalized() * 0.5, FALL)
+		tween.tween_interval(0.7)
+		tween.tween_property(arrow, "scale", Vector3.ONE * 0.05, 0.25)
+		tween.tween_callback(arrow.queue_free)
+	_combat.after(FALL, func() -> void:
+		SkillFx.burst(player, target + Vector3.UP * 0.15, "leaf", tone, 8, 1.0, Vector3.UP, 60.0, RAIN_RADIUS * 0.6)
+		SkillFx.dust_ring(player, target, RAIN_RADIUS * 0.5, 8)
+		Sfx.play("hit", player, -12.0, 0.3)
+		if golden:
+			SkillFx.flash(player, target + Vector3.UP * 0.5, tone, 3.2)
+			Vfx.shockwave(player, target, RAIN_RADIUS, Color(tone, 0.55), 0.35, _combat.edge_color())
+		_combat.break_props_at(target, RAIN_RADIUS)
+		var targets := _combat.monsters_within(target, RAIN_RADIUS)
+		_combat.strike(targets, power)
+		if golden:
+			for monster in targets:
+				monster.stun(1.0))
+
+
 # --- Artífice Rúnico -------------------------------------------------------------------------
 
 
@@ -673,14 +917,15 @@ func aoe_dash(skill: Dictionary) -> void:
 	Sfx.play("dash", player, -4.0)
 	var struck: Array[Monster] = []
 	var tone: Color = SkillFx.PALETTE["gold"][0] if skill["has_milestone"] else _combat.effect_color()
-	var bolt := SkillFx.lightning(player, from + Vector3.UP * 0.9, from + Vector3.UP * 0.9, tone, TIME + 0.28, 0.22)
+	# Em lista porque o raio pode sumir antes da última descarga, e o Godot reclama de quem captura um nó que já se foi.
+	var bolt: Array = [SkillFx.lightning(player, from + Vector3.UP * 0.9, from + Vector3.UP * 0.9, tone, TIME + 0.28, 0.22)]
 	FxRibbon.follow(_combat.weapon_tip(), tone, 0.3, 0.3, TIME + 0.05)
 	var rewound: Array[Node] = []
 	for i in 5:
 		_combat.after(TIME * (i + 0.5) / 5.0, func() -> void:
 			var here := player.global_position
-			if is_instance_valid(bolt):
-				bolt.to = here + Vector3.UP * 0.9
+			if is_instance_valid(bolt[0]):
+				bolt[0].to = here + Vector3.UP * 0.9
 			SkillFx.burst(player, here + Vector3.UP * 0.5, "spark", tone.lerp(Color.WHITE, 0.4), 7, 0.9, Vector3.UP, 100.0)
 			if i % 2 == 0:
 				SkillFx.mark(player, here, "burn", ARC_WIDTH * 0.75, tone, 1.5, 0.05)
@@ -704,6 +949,103 @@ func aoe_dash(skill: Dictionary) -> void:
 			if skill["has_milestone"]:
 				for monster: Monster in fresh:
 					monster.stun(1.0))
+
+
+## Bomba de latão que suga quem está perto e depois estoura.
+func pressure_bomb(skill: Dictionary) -> void:
+	var player := _combat.player
+	var target := _ground_aim()
+	_combat.busy_left = 0.45
+	player.play_action("Interact", 0.45, 0.6, _yaw_to(target))
+	Sfx.play("swing", player, -8.0)
+	var bomb := _throw_bomb(player.global_position + Vector3.UP * 1.3, target, BOMB_FLIGHT, 1.0)
+	var tone: Color = _combat.effect_color()
+	Vfx.telegraph(player, target, BOMB_RADIUS, BOMB_FLIGHT + BOMB_FUSE).set_instance_shader_parameter("ring_color", Color(tone, 0.6))
+	_combat.after(BOMB_FLIGHT, func() -> void:
+		Sfx.play("anvil", player, -9.0, 0.2)
+		SkillFx.flip(player, target, "vortex", Color(tone, 0.26), BOMB_PULL * 1.8, true)
+		SkillFx.burst(player, target + Vector3.UP * 0.4, "steam", Color(0.88, 0.9, 0.94, 0.4), 8, 1.0)
+		for monster in _combat.monsters_within(target, BOMB_PULL):
+			var way := (monster.global_position - target) * Vector3(1, 0, 1)
+			FxRibbon.between(player, monster.global_position + Vector3.UP * 0.7, target + Vector3.UP * 0.4, tone, 0.24, 0.3)
+			if way.length() > 1.2:
+				monster.pull_to(target + way.normalized() * (monster.body_radius + 0.6), 0.28))
+	_combat.after(BOMB_FLIGHT + BOMB_FUSE, func() -> void:
+		if is_instance_valid(bomb):
+			bomb.queue_free()
+		_blow_up(target, BOMB_RADIUS, skill["power_ratio"], 1.0)
+		if _combat.has_unique("bomb_bounce"):
+			_bounce_bomb(target, skill)
+		if not skill["has_milestone"]:
+			return
+		for i in 4:
+			var landing := _on_ground(target + Vector3.FORWARD.rotated(Vector3.UP, TAU * (i + 0.5) / 4.0) * 2.6)
+			var small := _throw_bomb(target + Vector3.UP * 0.5, landing, 0.35, 0.5)
+			_combat.after(0.5, func() -> void:
+				if is_instance_valid(small):
+					small.queue_free()
+				_blow_up(landing, 2.0, skill["power_ratio"] * BOMB_CLUSTER_POWER, 0.5)))
+
+
+## Caldeira Inquieta: a bomba quica até outro inimigo, de preferência um que o primeiro estouro não pegou.
+func _bounce_bomb(from: Vector3, skill: Dictionary) -> void:
+	var prey := _nearest_fresh(from, BOUNCE_REACH, _combat.monsters_within(from, BOMB_RADIUS))
+	if prey == null:
+		prey = _nearest_fresh(from, BOUNCE_REACH, [])
+	if prey == null:
+		return
+	var landing := _on_ground(prey.global_position)
+	var bomb := _throw_bomb(from + Vector3.UP * 0.5, landing, BOMB_FLIGHT, 0.85)
+	Vfx.telegraph(_combat.player, landing, BOMB_RADIUS, BOMB_FLIGHT + 0.1).set_instance_shader_parameter("ring_color", Color(_combat.effect_color(), 0.6))
+	_combat.after(BOMB_FLIGHT + 0.05, func() -> void:
+		if is_instance_valid(bomb):
+			bomb.queue_free()
+		_blow_up(landing, BOMB_RADIUS, skill["power_ratio"] * BOUNCE_POWER, 1.0))
+
+
+func _throw_bomb(from: Vector3, to: Vector3, seconds: float, size: float) -> Node3D:
+	if _bomb == null:
+		var shell := MeshKit.begin()
+		MeshKit.lathe(shell, [Vector2(0.0, -0.24), Vector2(0.15, -0.2), Vector2(0.24, -0.06), Vector2(0.24, 0.06), Vector2(0.15, 0.2), Vector2(0.07, 0.24), Vector2(0.07, 0.32), Vector2(0.0, 0.32)], 12, Color.WHITE)
+		_bomb = shell.commit()
+	var bomb := Node3D.new()
+	_combat.player.get_parent().add_child(bomb)
+	var body := MeshInstance3D.new()
+	body.mesh = _bomb
+	body.material_override = Steampunk.metal_material(Steampunk.COPPER)
+	bomb.add_child(body)
+	var gear := MeshInstance3D.new()
+	gear.mesh = Steampunk.gear_mesh(0.3, 10, 0.07)
+	gear.material_override = Steampunk.metal_material(Steampunk.BRASS)
+	gear.rotation.x = PI / 2.0
+	bomb.add_child(gear)
+	Steampunk.add_halo(bomb, Vector3.ZERO, _combat.effect_color(), 1.5 * size)
+	bomb.scale = Vector3.ONE * size
+	FxRibbon.follow(bomb, _combat.effect_color(), 0.24 * size, 0.22, seconds)
+	var move := func(part: float) -> void:
+		bomb.global_position = from.lerp(to + Vector3.UP * 0.25 * size, part) + Vector3.UP * sin(part * PI) * 1.8 * size
+		body.rotation = Vector3(part * 9.0, 0, part * 4.0)
+	move.call(0.0)
+	bomb.create_tween().tween_method(move, 0.0, 1.0, seconds)
+	return bomb
+
+
+func _blow_up(place: Vector3, radius: float, power: float, size: float) -> void:
+	var player := _combat.player
+	var fire: Array = SkillFx.PALETTE["fire"]
+	SkillFx.flip(player, place + Vector3.UP * 1.1 * size, "explosion" if size >= 1.0 else "blast", Color.WHITE, 5.2 * size)
+	SkillFx.flash(player, place + Vector3.UP * 0.5, fire[1], 3.0 * size)
+	SkillFx.burst(player, place + Vector3.UP * 0.4, "gear", Steampunk.BRASS, 5 if size < 1.0 else 11, 1.1, Vector3.UP, 60.0)
+	SkillFx.burst(player, place + Vector3.UP * 0.4, "spark", fire[1], 6 if size < 1.0 else 14, 1.1, Vector3.UP, 80.0)
+	SkillFx.mark(player, place, "burn", radius * 0.75, fire[0], 2.2)
+	if size >= 1.0:
+		Vfx.shockwave(player, place, radius, Color(_combat.effect_color(), 0.6), 0.35, _combat.edge_color())
+		SkillFx.light(player, place, fire[0])
+		SkillFx.hold(player, 0.05)
+		player.camera_rig.shake(0.28)
+	Sfx.play("impact", player, -5.0 if size >= 1.0 else -10.0, 0.2)
+	_combat.break_props_at(place, radius)
+	_combat.strike(_combat.monsters_within(place, radius), power)
 
 
 # --- Apoio -----------------------------------------------------------------------------------

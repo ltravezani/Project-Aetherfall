@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/piso.jpg" id="1_6rvuq"]
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/piso_relevo.jpg" id="2_cvvui"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.909804, 0.89725494, 0.79058826, 1)
+albedo_texture = ExtResource("1_6rvuq")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_cvvui")
+uv1_scale = Vector3(0.315, 0.315, 0.315)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -21,8 +21,8 @@ const BUY_MANY := 5
 const BUY_MANY_TEXT := "Comprar %d poções (%d de ouro)" % [BUY_MANY, POTION_PRICE * BUY_MANY]
 const HEAL_CHOICE := "Curar e salvar checkpoint"
 const BLESSING_CHOICE := "Receber bênção"
-const SERVICES := {"Forjar / Refinar (+0 a +15)": "forge", "Vender itens da mochila": "sell", "Ver montarias e pets": "mounts"}
-## Mural do Capitão Kael: contratos de caça.
+const SERVICES := {"Forjar / Refinar (+0 a +15)": "forge", "Vender itens da mochila": "sell", "Ver montarias e pets": "mounts", "Trocar Fragmentos de Hora": "hours", "Trocar Gotas do Orvalho": "dew", "Abrir baú": "stash", "Consultar bestiário": "bestiary"}
+## Mural de caçadas do Kael, da Sylph e da Valerie.
 const HUNT_CHOICE := "Ver mural de caçadas"
 const HUNT_ACCEPT := "Aceitar contrato"
 ## Opção das falas que dá lugar à missão do momento, ou some se não houver nenhuma.
@@ -158,7 +158,17 @@ func _show_greeting() -> void:
 				_quest_choice = "Sobre a missão: %s" % _quest["title"]
 		choices.insert(maxi(index, 0), _quest_choice)
 	# Com um modelo de IA ligado aos agentes, há mais de uma saudação.
-	_show_page(([_dialogue["greeting"]] + _dialogue.get("greeting_variants", [])).pick_random(), choices)
+	var later := later_greeting(_dialogue)
+	_show_page(later if later != "" else ([_dialogue["greeting"]] + _dialogue.get("greeting_variants", [])).pick_random(), choices)
+
+
+## Saudação que mudou com a história: a da última missão concluída da lista, ou vazio.
+static func later_greeting(dialogue: Dictionary) -> String:
+	var text := ""
+	for entry: Dictionary in dialogue.get("later_greetings", []):
+		if entry["quest"] in QuestLog.completed:
+			text = entry["text"]
+	return text
 
 
 func _show_shop(text: String) -> void:
@@ -172,8 +182,10 @@ func _show_hunt() -> void:
 		return
 	var offer := HeroProgress.offer_contract(PlayerSession.level)
 	var monster := GameDatabase.get_monster_by_id(offer["monster_id"])
-	_show_page("%s (nível %d), em %s.\nPeça típica: %s.\nRecompensa: %d de ouro." % [
-		HeroProgress.contract_text(offer), monster["level"], GameDatabase.get_map_by_id(monster["map_id"])["name"], ItemStats.SLOT_NAMES[monster["typical_slot"]].to_lower(), offer["gold"]], [HUNT_ACCEPT, BACK_TEXT])
+	var xp := HeroProgress.contract_experience(PlayerSession.level)
+	_show_page("%s (nível %d), em %s.\nPeça típica: %s.\nRecompensa: %d de ouro%s." % [
+		HeroProgress.contract_text(offer), monster["level"], GameDatabase.get_map_by_id(monster["map_id"])["name"], ItemStats.SLOT_NAMES[monster["typical_slot"]].to_lower(), offer["gold"],
+		" e %d de experiência" % xp if xp > 0 else ""], [HUNT_ACCEPT, BACK_TEXT])
 
 
 func _show_quest() -> void:
@@ -210,6 +222,6 @@ func _choice_icon(choice: String) -> String:
 		return "potion"
 	if choice in _dialogue.get("closing_choices", []) or choice == BACK_TEXT:
 		return "exit"
-	return {"forge": "forge", "sell": "gold", "mounts": "mount"}.get(SERVICES.get(choice, ""), {
+	return {"forge": "forge", "sell": "gold", "mounts": "mount", "hours": "mat_hour_shard", "dew": "mat_dew_drop"}.get(SERVICES.get(choice, ""), {
 		ACCEPT_TEXT: "quest_ready", HUNT_CHOICE: "attack", HUNT_ACCEPT: "quest_ready", REWARD_TEXT: "gold", BUY_TEXT: "potion", BUY_MANY_TEXT: "potion", HEAL_CHOICE: "heal", BLESSING_CHOICE: "bless",
 	}.get(choice, "talk"))

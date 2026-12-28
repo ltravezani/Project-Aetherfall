@@ -103,8 +103,8 @@ func _wall() -> void:
 	_put("b/banner_post_blue", 4.4, 97.0, 0)
 	_put("b/banner_post_blue", 5.0, 124.0, 0)
 	_put("p/chest_wood", -23.0, 113.0, 90)
-	_signpost(-4.4, 88.4, "Catedral Cristalina  ←", 0.5)
-	_signpost(5.4, 87.6, "Lago Congelado  →", -0.5)
+	_signpost(-10.2, 82.2, "Catedral Cristalina  ←", 0.5)
+	_signpost(5.4, 82.6, "Lago Congelado  →", -0.5)
 
 
 func _cathedral() -> void:

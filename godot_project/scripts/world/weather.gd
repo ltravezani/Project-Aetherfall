@@ -1,19 +1,20 @@
 class_name Weather
 extends Node3D
 ## Clima de cada mapa em volta do herói: chuva com raios em Valen, névoa e vaga-lumes no Bosque,
-## nevasca na Cidadela e na Torre, cinzas e tremores na Cripta. "Efeitos de clima" no menu desliga tudo.
+## nevasca na Cidadela e na Torre, cinzas e tremores na Cripta, e o tempo que engasga nas Ruínas. "Efeitos de clima" no menu desliga tudo.
 
 const KINDS: Dictionary[String, String] = {
 	"valen_bastion": "rain", "sylvara_canopy": "mist", "frostspire_citadel": "snow", "crypt_of_embers": "ash",
-	"lost_tower": "snow",
+	"lost_tower": "snow", "tomorrow_ruins": "still", "ysmerel_realm": "dew", "ithravel_castle": "dusk",
 }
 ## Tipo -> [segundos de calma, segundos de clima forte], no mínimo e no máximo.
 const CYCLES: Dictionary[String, Array] = {
-	"rain": [420.0, 720.0, 90.0, 150.0], "mist": [300.0, 540.0, 90.0, 150.0], "snow": [240.0, 420.0, 45.0, 75.0], "ash": [120.0, 210.0, 5.0, 6.0],
+	"rain": [420.0, 720.0, 90.0, 150.0], "mist": [300.0, 540.0, 90.0, 150.0], "snow": [240.0, 420.0, 45.0, 75.0], "ash": [120.0, 210.0, 5.0, 6.0], "still": [200.0, 380.0, 40.0, 70.0],
+	"dew": [260.0, 460.0, 50.0, 90.0], "dusk": [140.0, 260.0, 8.0, 12.0],
 }
 ## Força do clima nos períodos calmos.
-const CALM: Dictionary[String, float] = {"rain": 0.0, "mist": 0.35, "snow": 0.2, "ash": 0.35}
-const LOOPS: Dictionary[String, String] = {"rain": "ambient_rain", "mist": "ambient_night", "snow": "ambient_wind", "ash": "ambient_wind"}
+const CALM: Dictionary[String, float] = {"rain": 0.0, "mist": 0.35, "snow": 0.2, "ash": 0.35, "still": 0.4, "dew": 0.4, "dusk": 0.4}
+const LOOPS: Dictionary[String, String] = {"rain": "ambient_rain", "mist": "ambient_night", "snow": "ambient_wind", "ash": "ambient_wind", "still": "ambient_ruins", "dew": "ambient_dusk", "dusk": "ambient_dusk"}
 ## Quanto a força muda por segundo.
 const PACE := 0.07
 const BOLT_COLOR := Color("#bcd2ff")
@@ -36,8 +37,14 @@ var _fog_density := 0.0
 var _left := 0.0
 var _next_strike := 6.0
 var _flash := 0.0
+## Segundos em que o tempo fica parado: as cinzas param no ar.
+var _halt := 0.0
 ## Partículas -> força a partir da qual aparecem.
 var _emitters: Dictionary[GPUParticles3D, float] = {}
+## Partículas que só existem de dia (true) ou só de noite (false), nos mapas com os dois.
+var _of_day: Dictionary[GPUParticles3D, bool] = {}
+## Quanto é dia onde o herói está, de 0 a 1.
+var _day := 0.0
 var _mist: ShaderMaterial
 var _frost: ShaderMaterial
 var _overlay: CanvasLayer
@@ -115,23 +122,29 @@ func _process(delta: float) -> void:
 	_left -= delta
 	if _left <= 0.0:
 		set_strong(not is_strong)
-	strength = move_toward(strength, 1.0 if is_strong else CALM[kind], delta * PACE * (9.0 if kind == "ash" else 1.0))
+	strength = move_toward(strength, 1.0 if is_strong else CALM[kind], delta * PACE * {"ash": 9.0, "dusk": 4.0}.get(kind, 1.0))
 	if is_strong:
 		_next_strike -= delta
 		if _next_strike <= 0.0:
 			_next_strike = randf_range(5.0, 14.0)
 			if kind == "rain" and strength > 0.6:
 				strike()
-			elif kind == "ash":
+			elif kind == "ash" or kind == "dusk":
 				quake()
+			elif kind == "still":
+				halt()
 	_flash = move_toward(_flash, 0.0, delta * 3.2)
+	_halt = maxf(_halt - delta, 0.0)
 	_show()
 
 
 ## Leva a força atual para as partículas, a luz, a neblina, o chão e o som.
 func _show() -> void:
+	_day = _map.daylight()
 	for emitter in _emitters:
 		var share := clampf((strength - _emitters[emitter]) / maxf(1.0 - _emitters[emitter], 0.01), 0.0, 1.0)
+		if _of_day.has(emitter):
+			share *= _day if _of_day[emitter] else 1.0 - _day
 		emitter.emitting = share > 0.02 and is_enabled()
 		emitter.amount_ratio = maxf(share, 0.02)
 	var dim := 1.0
@@ -148,11 +161,22 @@ func _show() -> void:
 			_environment.fog_density = _fog_density * (1.0 + gust * 1.6)
 			_frost.set_shader_parameter("amount", gust)
 			_overlay.visible = gust > 0.0
+		"dew":
+			# De noite a neblina baixa engrossa; na manhã ela quase some.
+			_mist.set_shader_parameter("amount", 0.8 * strength * (1.0 - _day))
+			_environment.fog_density = _fog_density * (1.0 + clampf((strength - 0.4) / 0.6, 0.0, 1.0) * 0.4) * lerpf(1.0, 0.35, _day)
+			dim = lerpf(1.0, 1.0 - 0.1 * clampf((strength - 0.4) / 0.6, 0.0, 1.0), _day)
+		"dusk":
+			_mist.set_shader_parameter("amount", 0.7 * strength)
+		"still":
+			_environment.fog_density = _fog_density * (1.0 + clampf((strength - 0.4) / 0.6, 0.0, 1.0) * 0.55)
+			for emitter in _emitters:
+				emitter.speed_scale = 0.0 if _halt > 0.0 else 1.0
 	# O clarão pisca duas vezes antes de sumir.
 	var blink := _flash * (0.35 if _flash > 0.55 and _flash < 0.75 else 1.0)
 	_sun.light_energy = _sun_energy * dim + blink * 2.2
 	_environment.ambient_light_energy = _ambient_energy * dim + blink * 1.3
-	_sound.volume_db = linear_to_db(maxf(strength * (0.42 if kind == "rain" else 0.3), 0.0005))
+	_sound.volume_db = linear_to_db(maxf(strength * {"rain": 0.42, "still": 0.55, "dew": 0.6 * (1.0 - _day), "dusk": 0.6}.get(kind, 0.3), 0.0005))
 
 
 ## Raio perto do herói: clarão, faísca no chão e o trovão logo depois.
@@ -210,6 +234,14 @@ func quake() -> void:
 		tween.tween_interval(0.22)
 
 
+## A Hora Morta: por um instante tudo o que flutua para no ar, e um sino soa longe.
+func halt() -> void:
+	_halt = randf_range(1.2, 2.0)
+	_flash = 0.35
+	Sfx.play_ui("tick", self, -4.0)
+	Sfx.play_ui("bell", self, -17.0)
+
+
 # --- Partículas ------------------------------------------------------------------------------
 
 
@@ -221,21 +253,11 @@ func _build_rain() -> void:
 	splash.gravity = Vector3(0, -7, 0)
 	splash.spread = 50.0
 	_emit(splash, _card(Vector2(0.07, 0.07), Color(0.75, 0.85, 1.0, 0.5), true), 260, 0.32, Vector3(0, 0.08, 0), 0.15)
-	_add_leaves(Color("#a85a2c"), 26)
+	_add_leaves(Color("#c23a62"), 26)
 
 
 func _build_mist() -> void:
-	_mist = ShaderMaterial.new()
-	_mist.shader = preload("res://assets/shaders/ground_mist.gdshader")
-	_mist.set_shader_parameter("noise", _noise_texture())
-	_mist.set_shader_parameter("mist_color", Color("#5f9c9c"))
-	var plane := MeshInstance3D.new()
-	plane.mesh = PlaneMesh.new()
-	(plane.mesh as PlaneMesh).size = Vector2(90, 90)
-	plane.material_override = _mist
-	plane.position.y = 0.75
-	plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(plane)
+	_add_mist(Color("#7f6cb4"))
 	for color: Color in [Color("#9dffb0"), Color("#6fe6ff")]:
 		var drift := _process_of(Vector3(14, 1.2, 12), Vector3.UP, 0.25, 0.15)
 		drift.spread = 180.0
@@ -244,7 +266,7 @@ func _build_mist() -> void:
 		drift.turbulence_noise_scale = 2.0
 		drift.color_ramp = _blinks(color)
 		_emit(drift, _card(Vector2(0.4, 0.4), Color(1.6, 1.6, 1.6, 1), true, true), 48, 6.0, Vector3(0, 1.5, 0), -1.0)
-	_add_leaves(Color("#5f97a8"), 30)
+	_add_leaves(Color("#b052b0"), 30)
 
 
 func _build_snow() -> void:
@@ -278,6 +300,79 @@ func _build_ash() -> void:
 	_emit(haze, _card(Vector2(3.4, 1.7), Color(0.85, 0.45, 0.28, 0.2), true, true), 26, 5.0, Vector3(0, 0.6, 0), -0.4)
 
 
+## Cinza que sobe em vez de cair, e fagulhas de hora perdida.
+func _build_still() -> void:
+	var ash := _process_of(Vector3(16, 3, 14), Vector3(0.12, 1, 0.05), 0.55, 0.3)
+	ash.turbulence_enabled = true
+	ash.turbulence_noise_strength = 0.7
+	_emit(ash, _card(Vector2(0.09, 0.06), Color(0.42, 0.38, 0.5, 0.85), true), 230, 7.0, Vector3(0, 1.5, 0), -0.6)
+	for color: Color in [Color("#b98aff"), Color("#ffb867")]:
+		var spark := _process_of(Vector3(14, 1.6, 12), Vector3.UP, 0.45, 0.25)
+		spark.spread = 35.0
+		spark.turbulence_enabled = true
+		spark.turbulence_noise_strength = 0.8
+		spark.color_ramp = _blinks(color)
+		_emit(spark, _card(Vector2(0.3, 0.3), Color(1.5, 1.5, 1.5, 1), true, true), 34, 5.0, Vector3(0, 1.4, 0), -1.0)
+
+
+## Dois lados no mesmo mapa: pétalas, sementes de luz e garoa dourada de manhã; brasas roxas e pó de vidro de noite.
+func _build_dew() -> void:
+	_add_mist(Color("#5a4c9a"))
+	var before := _emitters.size()
+	for color: Color in [Color("#e58fb0"), Color("#f2d9a0"), Color("#9ac46a")]:
+		_add_leaves(color, 15)
+	for color: Color in [Color("#ffe7a0"), Color("#a6ffd8")]:
+		_add_motes(color, 34, 0.35)
+	var drizzle := _process_of(Vector3(16, 0.5, 14), Vector3(-0.08, -1, 0.04), 13.0, 2.0)
+	drizzle.particle_flag_align_y = true
+	_emit(drizzle, _card(Vector2(0.02, 0.5), Color(1.0, 0.95, 0.72, 0.4)), 460, 0.9, Vector3(1, 11, 0), 0.45)
+	for emitter: GPUParticles3D in _emitters.keys().slice(before):
+		_of_day[emitter] = true
+	before = _emitters.size()
+	_add_dusk()
+	for emitter: GPUParticles3D in _emitters.keys().slice(before):
+		_of_day[emitter] = false
+
+
+func _build_dusk() -> void:
+	_add_mist(Color("#4a3f8c"))
+	_add_dusk()
+
+
+func _add_dusk() -> void:
+	for color: Color in [Color("#a98aff"), Color("#6f9cff")]:
+		_add_motes(color, 34, 0.45)
+	var dust := _process_of(Vector3(15, 3, 13), Vector3(0.3, -1, 0.1), 0.6, 0.3)
+	dust.turbulence_enabled = true
+	dust.turbulence_noise_strength = 0.7
+	_emit(dust, _card(Vector2(0.07, 0.1), Color(0.42, 0.36, 0.66, 0.85), true), 190, 7.0, Vector3(0, 4, 0), -0.6)
+
+
+## Pontos de luz que vagam e piscam.
+func _add_motes(color: Color, count: int, speed: float) -> void:
+	var drift := _process_of(Vector3(14, 1.4, 12), Vector3.UP, speed, 0.2)
+	drift.spread = 120.0
+	drift.turbulence_enabled = true
+	drift.turbulence_noise_strength = 0.9
+	drift.color_ramp = _blinks(color)
+	_emit(drift, _card(Vector2(0.3, 0.3), Color(1.5, 1.5, 1.5, 1), true, true), count, 5.5, Vector3(0, 1.5, 0), -1.0)
+
+
+## Neblina rente ao chão, com a cor do lugar.
+func _add_mist(color: Color) -> void:
+	_mist = ShaderMaterial.new()
+	_mist.shader = preload("res://assets/shaders/ground_mist.gdshader")
+	_mist.set_shader_parameter("noise", _noise_texture())
+	_mist.set_shader_parameter("mist_color", color)
+	var plane := MeshInstance3D.new()
+	plane.mesh = PlaneMesh.new()
+	(plane.mesh as PlaneMesh).size = Vector2(90, 90)
+	plane.material_override = _mist
+	plane.position.y = 0.75
+	plane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(plane)
+
+
 func _add_leaves(color: Color, count: int) -> void:
 	var fall := _process_of(Vector3(15, 2, 13), Vector3(-0.7, -1, 0.1), 1.6, 0.8)
 	fall.turbulence_enabled = true
@@ -285,7 +380,25 @@ func _add_leaves(color: Color, count: int) -> void:
 	fall.angle_max = 360.0
 	fall.angular_velocity_min = -160.0
 	fall.angular_velocity_max = 160.0
-	_emit(fall, _card(Vector2(0.26, 0.15), color, true), count, 6.0, Vector3(3, 6, 0), -1.0)
+	var leaf := _card(Vector2(0.3, 0.17), color, true)
+	(leaf.material as StandardMaterial3D).albedo_texture = _leaf_texture()
+	_emit(fall, leaf, count, 6.0, Vector3(3, 6, 0), -1.0)
+
+
+## Folha com a ponta fina e a nervura mais escura.
+static func _leaf_texture() -> ImageTexture:
+	var shelf := MeshKit.shelf("weather_leaf")
+	if shelf.is_empty():
+		var image := Image.create_empty(32, 18, true, Image.FORMAT_RGBA8)
+		for x in 32:
+			for y in 18:
+				var along := (x + 0.5) / 32.0
+				var across := absf(y + 0.5 - 9.0) / 9.0
+				var shade := 0.72 if across < 0.12 else 1.0 - 0.18 * across
+				image.set_pixel(x, y, Color(shade, shade, shade, clampf((sin(PI * pow(along, 0.8)) - across) * 6.0, 0.0, 1.0)))
+		image.generate_mipmaps()
+		shelf["texture"] = ImageTexture.create_from_image(image)
+	return shelf["texture"]
 
 
 func _process_of(box: Vector3, way: Vector3, speed: float, variation: float) -> ParticleProcessMaterial:

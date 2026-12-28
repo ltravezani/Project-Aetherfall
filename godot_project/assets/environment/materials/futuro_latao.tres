@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/future/latao.jpg" id="1_0yor5"]
+[ext_resource type="Texture2D" path="res://assets/environment/future/latao_relevo.jpg" id="2_vjbx6"]
+
+[resource]
+resource_name = "MI_Futuro_latao"
+cull_mode = 2
+albedo_color = Color(0.7254902, 0.50980395, 0.29803923, 1)
+albedo_texture = ExtResource("1_0yor5")
+metallic = 0.3
+metallic_specular = 0.4
+roughness = 0.55
+normal_enabled = true
+normal_texture = ExtResource("2_vjbx6")

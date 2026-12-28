@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/smb_cache_mesh.res" id="1_hr1i4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8kfqv"]
+size = Vector3(2.4, 1.2, 1.4)
+
+[node name="SmbCache" type="Node3D" unique_id=1866783218]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=492350549]
+visibility_range_end = 60.0
+mesh = ExtResource("1_hr1i4")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1199265167]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=474679658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_8kfqv")

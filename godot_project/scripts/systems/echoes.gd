@@ -1,45 +1,58 @@
 class_name Echoes
 extends RefCounted
-## Ecos da Cripta: visitas repetidas depois da história, cada uma com um efeito bom e um ruim.
+## Ecos: visitas repetidas a uma masmorra depois da história dela, cada uma com um efeito bom e um ruim.
 ## As listas e os números vêm de "echoes" em combat_and_monsters.json; a visita em andamento fica em PlayerSession.echo.
 
-const MAP := "crypt_of_embers"
 ## O que entra na soma de bônus do herói. O resto é lido por quem usa, com value().
 const HERO_STATS: PackedStringArray = ["gold", "damage", "speed"]
 
 
-static func rules() -> Dictionary:
-	return GameDatabase.echoes
+## Masmorras com ecos, na ordem do jogo.
+static func places() -> Dictionary:
+	return GameDatabase.echoes["places"]
 
 
 static func is_running() -> bool:
 	return not PlayerSession.echo.is_empty()
 
 
-## Por que o herói ainda não pode ouvir os ecos, ou vazio.
-static func problem(level: int) -> String:
-	if not rules()["quest"] in QuestLog.completed:
-		return "Os ecos só falam com quem já calou Ignis e entregou a missão ao Erudito Vey"
-	return "Os ecos pedem o nível %d" % rules()["min_level"] if level < int(rules()["min_level"]) else ""
+## Por que o herói ainda não pode ouvir os ecos deste lugar, ou vazio.
+static func problem(level: int, map_id: String) -> String:
+	var place: Dictionary = places()[map_id]
+	if not place["quest"] in QuestLog.completed:
+		return place["locked"]
+	return "Os ecos pedem o nível %d" % place["min_level"] if level < int(place["min_level"]) else ""
 
 
 ## Três visitas para escolher. Ficam as mesmas até uma delas ser feita.
-static func offers() -> Array[Dictionary]:
-	if PlayerSession.echo_offers.is_empty():
-		var good: Array = rules()["good"].duplicate()
-		var bad: Array = rules()["bad"].duplicate()
+static func offers(map_id: String) -> Array[Dictionary]:
+	var known: Dictionary = PlayerSession.echo_offers
+	if not known.has(map_id):
+		var good: Array = GameDatabase.echoes["good"].duplicate()
+		var bad: Array = GameDatabase.echoes["bad"].duplicate()
 		good.shuffle()
 		bad.shuffle()
+		var found: Array[Dictionary] = []
 		for i in 3:
-			PlayerSession.echo_offers.append({"good": good[i], "bad": bad[i]})
-	return PlayerSession.echo_offers
+			found.append({"good": good[i], "bad": bad[i]})
+		known[map_id] = found
+	var shown: Array[Dictionary] = []
+	for offer: Dictionary in known[map_id]:
+		shown.append({"good": _in_place(offer["good"], map_id), "bad": _in_place(offer["bad"], map_id)})
+	return shown
 
 
-static func enter(index: int, level: int) -> void:
-	PlayerSession.echo = offers()[index].duplicate()
-	PlayerSession.echo["level"] = maxi(level, int(rules()["min_level"]))
-	PlayerSession.echo_offers.clear()
-	PlayerSession.travel(MAP, MAP)
+## O mesmo efeito, com o nome que ele tem neste lugar.
+static func _in_place(effect: Dictionary, map_id: String) -> Dictionary:
+	return effect.merged(places()[map_id]["swap"].get(effect["id"], {}), true)
+
+
+static func enter(index: int, level: int, map_id: String) -> void:
+	PlayerSession.echo = offers(map_id)[index].duplicate()
+	PlayerSession.echo["map"] = map_id
+	PlayerSession.echo["level"] = maxi(level, int(places()[map_id]["min_level"]))
+	PlayerSession.echo_offers.erase(map_id)
+	PlayerSession.travel(map_id, map_id)
 
 
 ## Soma de um número dos dois efeitos da visita; zero fora dela.

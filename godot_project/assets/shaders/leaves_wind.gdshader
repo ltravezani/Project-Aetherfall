@@ -4,6 +4,8 @@ render_mode cull_disabled, diffuse_toon, specular_disabled;
 
 uniform sampler2D albedo_texture : source_color, filter_linear_mipmap, repeat_enable;
 uniform vec4 tint : source_color = vec4(1.0);
+// Troca a cor da textura pela do tom, guardando só o claro e o escuro: as copas rosa e douradas.
+uniform float repaint : hint_range(0.0, 1.0) = 0.0;
 uniform float alpha_cut : hint_range(0.0, 1.0) = 0.35;
 // Neve acumulada: pinta mais as folhas viradas para cima e as pontas.
 uniform float snow : hint_range(0.0, 1.0) = 0.0;
@@ -20,7 +22,9 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 color = texture(albedo_texture, UV) * tint;
+	vec4 color = texture(albedo_texture, UV);
+	color.rgb = mix(color.rgb, vec3(dot(color.rgb, vec3(0.3, 0.6, 0.1)) * 1.7), repaint);
+	color *= tint;
 	vec3 leaf = color.rgb * COLOR.rgb;
 	float light = dot(leaf, vec3(0.3, 0.6, 0.1));
 	leaf = mix(leaf, vec3(0.16, 0.26, 0.32) * (0.4 + light * 3.0), snow);

@@ -4,11 +4,20 @@ extends RefCounted
 
 const DIR := "res://assets/audio/%s.wav"
 
+## Sons já lidos, para passos e golpes não voltarem ao disco.
+static var _streams: Dictionary[String, AudioStream] = {}
+
+
+static func _stream(sound: String) -> AudioStream:
+	if not _streams.has(sound):
+		_streams[sound] = load(DIR % sound)
+	return _streams[sound]
+
 
 ## Som de menu: não depende da posição e toca com o jogo pausado.
 static func play_ui(sound: String, at: Node, volume_db := -10.0) -> void:
 	var player := AudioStreamPlayer.new()
-	player.stream = load(DIR % sound)
+	player.stream = _stream(sound)
 	player.bus = GameAudio.EFFECTS_BUS
 	player.volume_db = volume_db
 	player.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -21,7 +30,7 @@ static func play(sound: String, at: Node3D, volume_db := -8.0, pitch_variation :
 	if not at.is_inside_tree():
 		return
 	var player := AudioStreamPlayer3D.new()
-	player.stream = load(DIR % sound)
+	player.stream = _stream(sound)
 	player.bus = GameAudio.EFFECTS_BUS
 	player.volume_db = volume_db
 	player.unit_size = 14.0

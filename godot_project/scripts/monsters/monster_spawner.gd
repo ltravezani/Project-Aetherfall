@@ -11,6 +11,15 @@ const MONSTER_SCENE := preload("res://scenes/monsters/monster_base.tscn")
 const BOSS_SCENES: Dictionary[String, String] = {
 	"boss_ignis_cinder_king": "res://scenes/monsters/boss_ignis.tscn",
 	"boss_hiberna_winter_regent": "res://scenes/monsters/boss_hiberna.tscn",
+	"boss_alaric_thaw_prince": "res://scenes/monsters/boss_alaric.tscn",
+	"boss_hand_hours": "res://scenes/monsters/boss_hand_hours.tscn",
+	"boss_hand_minutes": "res://scenes/monsters/boss_hand_minutes.tscn",
+	"boss_hand_seconds": "res://scenes/monsters/boss_hand_seconds.tscn",
+	"boss_meridian": "res://scenes/monsters/boss_meridian.tscn",
+	"boss_bell_ringer": "res://scenes/monsters/boss_bell_ringer.tscn",
+	"boss_othrael": "res://scenes/monsters/boss_othrael.tscn",
+	"boss_castellan": "res://scenes/monsters/boss_castellan.tscn",
+	"boss_naevra": "res://scenes/monsters/boss_naevra.tscn",
 }
 const RESPAWN_TIME := 14.0
 const BOSS_RESPAWN_TIME := 240.0
@@ -29,6 +38,19 @@ var max_alive := 6
 var accepts := Callable()
 ## Nível dos monstros da zona; zero mantém o da espécie.
 var level := 0
+## Zonas dos capítulos 2 e 3: os monstros acompanham o nível do herói, sem descer abaixo do da espécie.
+var follows_hero := false
+## Zona vazia por um tempo, como a do lago durante a luta com o chefe.
+var is_paused := false:
+	set(value):
+		if value == is_paused:
+			return
+		is_paused = value
+		for monster in alive():
+			monster.queue_free()
+		if not is_paused:
+			for i in max_alive:
+				spawn()
 ## Chance de elite somada à de sempre.
 var more_elites := 0.0
 
@@ -40,6 +62,7 @@ func setup(zone: Dictionary, terrain: Terrain3D) -> void:
 	monster_id = zone["monster_id"]
 	radius = zone["radius"]
 	max_alive = int(zone["max_alive"])
+	follows_hero = zone.has("needs_quest") or zone.get("follows_hero", false)
 	_terrain = terrain
 	name = "Spawner_%s" % monster_id
 
@@ -74,7 +97,8 @@ func alive() -> Array[Monster]:
 
 func spawn() -> Monster:
 	var is_elite: bool = GameDatabase.get_monster_by_id(monster_id)["tier"] == "normal" and randf() < elite_chance + more_elites
-	var monster := create(monster_id, global_position, radius, level, ElitePower.POWERS.keys().pick_random() if is_elite else "")
+	var wanted := maxi(PlayerSession.level, int(GameDatabase.get_monster_by_id(monster_id)["level"])) if follows_hero else level
+	var monster := create(monster_id, global_position, radius, wanted, ElitePower.POWERS.keys().pick_random() if is_elite else "")
 	Echoes.prepare(monster)
 	monster.died.connect(_on_monster_died)
 	monster.position = to_local(_on_ground(global_position) if is_boss() else _free_point())
@@ -128,5 +152,5 @@ func _is_clear(point: Vector3) -> bool:
 func _on_monster_died(monster: Monster) -> void:
 	monster_died.emit(monster)
 	await get_tree().create_timer(BOSS_RESPAWN_TIME if is_boss() else RESPAWN_TIME, false).timeout
-	if is_inside_tree() and alive().size() < max_alive:
+	if is_inside_tree() and not is_paused and alive().size() < max_alive:
 		spawn()

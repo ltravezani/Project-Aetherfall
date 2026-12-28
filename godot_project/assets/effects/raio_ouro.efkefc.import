@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://gksntj2ppt4v"
+path="res://.godot/imported/raio_ouro.efkefc-d24fb53cea07fbc580c9646c97a13205.res"
+
+[deps]
+
+source_file="res://assets/effects/raio_ouro.efkefc"
+dest_files=["res://.godot/imported/raio_ouro.efkefc-d24fb53cea07fbc580c9646c97a13205.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

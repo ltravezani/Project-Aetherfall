@@ -18,6 +18,7 @@ var _options := PauseMenu.new()
 func _ready() -> void:
 	theme = UiStyle.theme()
 	GameAudio.play_music("valen")
+	add_child(TitleMotes.new())
 	_center = CenterContainer.new()
 	_center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(_center)

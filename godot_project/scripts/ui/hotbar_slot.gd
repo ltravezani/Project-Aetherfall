@@ -6,14 +6,14 @@ signal dropped(action: String)
 ## Um espaço da barra de atalhos: silhueta da ação, tecla, recarga e estado sem recurso.
 
 const SIZE := 48.0
-const SKILL_COLORS: Array[Color] = [Color("#ff9a4d"), Color("#ffd257"), Color("#7cc4ff")]
-const BORDER := Color(0.66, 0.46, 0.22)
+const SKILL_COLORS: Array[Color] = [Color("#ff9a4d"), Color("#ffd257"), Color("#7cc4ff"), Color("#c79bff")]
+const BORDER := SteamFrame.BRASS
 const DIMMED := Color(0.45, 0.45, 0.55)
 
 static var _glow: GradientTexture2D
 
 var icon := ""
-## Id de habilidade, "attack", "dash", "potion" ou vazio.
+## Id de habilidade, "dash", "potion" ou vazio.
 var action := ""
 var can_drag := false
 var accepts_drop := false
@@ -44,12 +44,9 @@ static func create(icon_name: String, key: String, tint: Color, tooltip: String)
 
 static func for_action(id: String, key: String) -> HotbarSlot:
 	var slot: HotbarSlot
-	var basic: String = PlayerCombat.STYLES[PlayerSession.class_id]["basic"]
 	match id:
 		"":
-			slot = create("", key, Color("#8a7a68"), "Espaço livre. Abra as Habilidades (K) para preencher.")
-		"attack":
-			slot = create({"melee": "sword", "orb": "orb", "arrow": "arrow"}[basic], key, Color("#f3ead8"), "Ataque básico")
+			slot = create("", key, Color("#8678a8"), "Espaço livre. Abra as Habilidades (K) para preencher.")
 		"dash":
 			slot = create("dash", key, Color("#9be8c8"), "Esquiva")
 		"potion":
@@ -111,7 +108,7 @@ func update_state(cooldown_left: float, cooldown_total: float, available: bool) 
 
 func _draw() -> void:
 	var box := Rect2(Vector2.ZERO, Vector2(SIZE, SIZE))
-	draw_rect(box, Color("#120e0d"))
+	draw_rect(box, Color("#0e091d"))
 	var tint := color if _available else DIMMED
 	if icon != "":
 		draw_texture_rect(glow_texture(), box, false, Color(tint.darkened(0.35), 0.75 if _available else 0.35))
@@ -126,7 +123,7 @@ func _draw() -> void:
 	if _pulse > 0.0:
 		draw_rect(box, Color(1, 1, 1, _pulse), false, 2.0 + _pulse * 2.0)
 	if key_text != "":
-		_text(key_text, Vector2(0.0, SIZE + 4.0), 12, Color(0.96, 0.88, 0.7))
+		_text(key_text, Vector2(0.0, SIZE + 4.0), 12, Color(0.94, 0.88, 1.0))
 	if count_text != "":
 		draw_string_outline(get_theme_default_font(), Vector2(0.0, SIZE - 6.0), count_text, HORIZONTAL_ALIGNMENT_RIGHT, SIZE - 6.0, UiStyle.font_size(16), 6, Color(0.05, 0.06, 0.1))
 		draw_string(get_theme_default_font(), Vector2(0.0, SIZE - 6.0), count_text, HORIZONTAL_ALIGNMENT_RIGHT, SIZE - 6.0, UiStyle.font_size(16))

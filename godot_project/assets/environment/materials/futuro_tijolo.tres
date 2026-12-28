@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/tijolo.jpg" id="1_7rtj4"]
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/tijolo_relevo.jpg" id="2_ok2ms"]
+
+[resource]
+resource_name = "MI_Futuro_tijolo"
+diffuse_mode = 3
+specular_mode = 2
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.7003922, 0.5513726, 0.6854902, 1)
+albedo_texture = ExtResource("1_7rtj4")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_ok2ms")
+uv1_scale = Vector3(0.32000002, 0.32000002, 0.32000002)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -13,9 +13,15 @@ var equipment: Array = []
 var sets: Array = []
 var upgrade_visuals: Array = []
 var skills: Array = []
+## Passiva de cada classe: ver ClassPassive.
+var passives: Array = []
 var monsters: Array = []
-## Visitas repetidas à Cripta: ver Echoes.
+## Visitas repetidas às masmorras: ver Echoes.
 var echoes: Dictionary = {}
+## Combates com dificuldade: ver Skirmishes.
+var skirmish: Dictionary = {}
+## O chefe que volta a cada três horas: ver BellClock.
+var world_boss: Dictionary = {}
 var lore: Dictionary = {}
 var economy: Dictionary = {}
 var art_guide: Dictionary = {}
@@ -44,8 +50,11 @@ func load_all() -> void:
 
 	var combat: Dictionary = _load_data("res://data/combat_and_monsters.json", {})
 	skills = combat.get("skills", [])
+	passives = combat.get("passives", [])
 	monsters = combat.get("monsters", [])
 	echoes = combat.get("echoes", {})
+	skirmish = combat.get("skirmish", {})
+	world_boss = combat.get("world_boss", {})
 
 	lore = _load_data("res://data/lore_and_dialogues.json", {})
 	economy = _load_data("res://data/economy_and_balance.json", {})
@@ -118,6 +127,17 @@ func get_monster_by_id(monster_id: String) -> Dictionary:
 		if mon.get("id") == monster_id:
 			return mon
 	return {}
+
+
+## Verdadeiro se a espécie já aparece em algum mapa, com estas missões concluídas.
+func is_monster_found(monster_id: String, completed: Array[String]) -> bool:
+	for map: Dictionary in maps:
+		if map.has("needs_quest") and not map["needs_quest"] in completed:
+			continue
+		for zone: Dictionary in map["spawn_zones"]:
+			if zone["monster_id"] == monster_id and (not zone.has("needs_quest") or zone["needs_quest"] in completed):
+				return true
+	return false
 
 
 func get_dialogue(npc_id: String) -> Dictionary:

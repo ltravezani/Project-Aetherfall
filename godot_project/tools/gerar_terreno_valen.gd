@@ -10,7 +10,6 @@ extends SceneTree
 const OUTPUT := "res://scenes/world/valen_terrain"
 const TEXTURES := "res://assets/terrain"
 const SIZE := 512
-const TEXTURE_SIZE := 512
 
 enum Tex { GRASS, DIRT, STONE, ROCK }
 
@@ -122,12 +121,22 @@ func _build_maps() -> Array[Image]:
 				# Pedra dentro da cidade, terra batida fora dela.
 				overlay = Tex.STONE if _is_stone(point) else Tex.DIRT
 				blend = paved[i]
-			control[i] = Terrain3DUtil.as_float(Terrain3DUtil.enc_base(Tex.GRASS)
+			control[i] = Terrain3DUtil.as_float(Terrain3DUtil.enc_base(_base(point))
 				| Terrain3DUtil.enc_overlay(overlay) | Terrain3DUtil.enc_blend(int(blend * 255.0)))
 
 	var height_map := Image.create_from_data(size, size, false, Image.FORMAT_RF, heights.to_byte_array())
 	var control_map := Image.create_from_data(size, size, false, Image.FORMAT_RF, control.to_byte_array())
-	return [height_map, control_map, null]
+	return [height_map, control_map, _color_map()]
+
+
+## Textura do chão onde não há calçamento nem rocha.
+func _base(_point: Vector2) -> int:
+	return Tex.GRASS
+
+
+## Tom do chão ponto a ponto, para os mapas com mais de um bioma; nulo, vale só o tom de MapLook.
+func _color_map() -> Image:
+	return null
 
 
 func _is_stone(point: Vector2) -> bool:
@@ -253,6 +262,11 @@ func _triangle(tool: SurfaceTool, points: Array, base_color: Color, tip_color: C
 		tool.add_vertex(points[i])
 
 
+## Quanto a vegetação rasteira cobre em volta de um ponto.
+func _cover(_point: Vector2) -> float:
+	return foliage_cover
+
+
 func _scatter_foliage(terrain: Terrain3D) -> void:
 	var patches := _noise(71, 0.05, 2)
 	var groups: Array[Array] = []
@@ -266,7 +280,7 @@ func _scatter_foliage(terrain: Terrain3D) -> void:
 				continue
 			var paved := _sample(point).y
 			var density := patches.get_noise_2dv(point)
-			if _nearest > MOUNTAIN_START + 8.0 or paved > 0.08 or randf() > foliage_cover + density * 0.6:
+			if _nearest > MOUNTAIN_START + 8.0 or paved > 0.08 or randf() > _cover(point) + density * 0.6:
 				continue
 			var position := Vector3(point.x, 0, point.y)
 			position.y = terrain.data.get_height(position)
@@ -287,133 +301,25 @@ func _scatter_foliage(terrain: Terrain3D) -> void:
 
 # --- Texturas -----------------------------------------------------------------
 
+## As imagens vêm do Material Maker (material_maker/ e scripts/preparar_materiais.py), com a altura no alfa da cor e a
+## aspereza no alfa do relevo, como o Terrain3D espera.
 func _build_textures() -> Terrain3DAssets:
-	seed(7)
 	var assets := Terrain3DAssets.new()
-	assets.set_texture_asset(Tex.GRASS, _texture_asset("grama", _paint_grass(), 0.9, 0.2, 0.6))
-	assets.set_texture_asset(Tex.DIRT, _texture_asset("terra", _paint_dirt(), 0.95, 0.12, 2.0))
-	assets.set_texture_asset(Tex.STONE, _texture_asset("calcamento", _paint_cobbles(), 0.8, 0.26, 2.0))
-	assets.set_texture_asset(Tex.ROCK, _texture_asset("rocha", _paint_rock(), 0.85, 0.06, 4.0))
+	assets.set_texture_asset(Tex.GRASS, _texture_asset("grama", 0.2))
+	assets.set_texture_asset(Tex.DIRT, _texture_asset("terra", 0.12))
+	assets.set_texture_asset(Tex.STONE, _texture_asset("calcamento", 0.26))
+	assets.set_texture_asset(Tex.ROCK, _texture_asset("rocha", 0.06))
 	return assets
 
 
-## A imagem de entrada traz a cor em RGB e a altura em A, como o Terrain3D espera.
-func _texture_asset(texture_name: String, image: Image, roughness: float, uv_scale: float, bump: float) -> Terrain3DTextureAsset:
-	var normal := Image.create_empty(TEXTURE_SIZE, TEXTURE_SIZE, false, Image.FORMAT_RGBA8)
-	for y in TEXTURE_SIZE:
-		for x in TEXTURE_SIZE:
-			var left := image.get_pixel(posmod(x - 1, TEXTURE_SIZE), y).a
-			var right := image.get_pixel((x + 1) % TEXTURE_SIZE, y).a
-			var up := image.get_pixel(x, posmod(y - 1, TEXTURE_SIZE)).a
-			var down := image.get_pixel(x, (y + 1) % TEXTURE_SIZE).a
-			var n := Vector3((left - right) * bump, (down - up) * bump, 1.0).normalized()
-			normal.set_pixel(x, y, Color(n.x * 0.5 + 0.5, n.y * 0.5 + 0.5, n.z * 0.5 + 0.5, roughness))
-
+func _texture_asset(texture_name: String, uv_scale: float) -> Terrain3DTextureAsset:
 	var asset := Terrain3DTextureAsset.new()
 	asset.name = texture_name
-	asset.albedo_texture = _save_texture(image, texture_name + "_cor")
-	asset.normal_texture = _save_texture(normal, texture_name + "_normal")
+	asset.albedo_texture = load("%s/%s_cor.webp" % [TEXTURES, texture_name])
+	asset.normal_texture = load("%s/%s_relevo.webp" % [TEXTURES, texture_name])
 	asset.uv_scale = uv_scale
 	asset.detiling_rotation = 0.0 if texture_name == "calcamento" else 0.2
 	return asset
-
-
-func _save_texture(image: Image, file_name: String) -> Texture2D:
-	image.generate_mipmaps()
-	var path := "%s/%s.res" % [TEXTURES, file_name]
-	ResourceSaver.save(ImageTexture.create_from_image(image), path, ResourceSaver.FLAG_COMPRESS)
-	return load(path)
-
-
-func _paint_grass() -> Image:
-	var image := _paint_noise(Color("#5fae4e"), Color("#7cc862"), 0.012, 0.35)
-	for i in 5200:
-		var color := Color("#4f9c45").lerp(Color("#a5dc78"), randf())
-		var height := randf_range(0.45, 0.9)
-		var point := Vector2(randf(), randf()) * TEXTURE_SIZE
-		var step := Vector2.UP.rotated(randf_range(-0.6, 0.6))
-		for k in randi_range(7, 15):
-			_dab(image, point + step * k, color, height, 0.55)
-	return image
-
-
-func _paint_dirt() -> Image:
-	var image := _paint_noise(Color("#b08a58"), Color("#cfa871"), 0.014, 0.3)
-	for i in 420:
-		var center := Vector2(randf(), randf()) * TEXTURE_SIZE
-		var radius := randf_range(1.5, 5.0)
-		var color := Color("#a07c50").lerp(Color("#e2c795"), randf())
-		for y in range(-ceili(radius), ceili(radius) + 1):
-			for x in range(-ceili(radius), ceili(radius) + 1):
-				var distance := Vector2(x, y).length() / radius
-				if distance <= 1.0:
-					_dab(image, center + Vector2(x, y), color.lightened(0.12 * (1.0 - distance)), 0.4 + 0.5 * (1.0 - distance), 0.85)
-	return image
-
-
-func _paint_rock() -> Image:
-	var image := _paint_noise(Color("#7d8598"), Color("#a9afbd"), 0.02, 0.9)
-	var strata := _noise(5, 0.02, 3).get_seamless_image(TEXTURE_SIZE, TEXTURE_SIZE)
-	for y in TEXTURE_SIZE:
-		for x in TEXTURE_SIZE:
-			var band := absf(strata.get_pixel(x, y).r * 6.0 - roundf(strata.get_pixel(x, y).r * 6.0))
-			if band < 0.07:
-				_dab(image, Vector2(x, y), Color("#5e6780"), 0.05, 0.6)
-	return image
-
-
-func _paint_cobbles() -> Image:
-	const CELLS := 12
-	var cell_size := float(TEXTURE_SIZE) / CELLS
-	var centers: Array[Vector2] = []
-	var tints: Array[float] = []
-	for i in CELLS * CELLS:
-		centers.append(Vector2(randf_range(0.2, 0.8), randf_range(0.2, 0.8)))
-		tints.append(randf())
-	var image := Image.create_empty(TEXTURE_SIZE, TEXTURE_SIZE, false, Image.FORMAT_RGBA8)
-	for y in TEXTURE_SIZE:
-		for x in TEXTURE_SIZE:
-			var point := Vector2(x, y) / cell_size
-			var cell := Vector2i(point)
-			var first := INF
-			var second := INF
-			var tint := 0.0
-			for oy in range(-1, 2):
-				for ox in range(-1, 2):
-					var index := posmod(cell.y + oy, CELLS) * CELLS + posmod(cell.x + ox, CELLS)
-					var distance := point.distance_to(Vector2(cell.x + ox, cell.y + oy) + centers[index])
-					if distance < first:
-						second = first
-						first = distance
-						tint = tints[index]
-					elif distance < second:
-						second = distance
-			var stone := smoothstep(0.04, 0.2, second - first)
-			var color := Color("#c9b48c").lerp(Color("#ecdcb8"), tint).lerp(Color("#b9bccb"), 0.35 * absf(tint - 0.5))
-			color = Color("#8d8064").lerp(color, stone)
-			color.a = stone * (0.75 + 0.25 * tint)
-			image.set_pixel(x, y, color)
-	return image
-
-
-func _paint_noise(dark: Color, light: Color, frequency: float, relief: float) -> Image:
-	var source := _noise(randi(), frequency, 4).get_seamless_image(TEXTURE_SIZE, TEXTURE_SIZE)
-	var image := Image.create_empty(TEXTURE_SIZE, TEXTURE_SIZE, false, Image.FORMAT_RGBA8)
-	for y in TEXTURE_SIZE:
-		for x in TEXTURE_SIZE:
-			var value := source.get_pixel(x, y).r
-			var color := dark.lerp(light, smoothstep(0.25, 0.75, value))
-			color.a = value * relief
-			image.set_pixel(x, y, color)
-	return image
-
-
-func _dab(image: Image, point: Vector2, color: Color, height: float, opacity: float) -> void:
-	var x := posmod(int(point.x), TEXTURE_SIZE)
-	var y := posmod(int(point.y), TEXTURE_SIZE)
-	var mixed := image.get_pixel(x, y).lerp(color, opacity)
-	mixed.a = height
-	image.set_pixel(x, y, mixed)
 
 
 func _noise(noise_seed: int, frequency: float, octaves: int) -> FastNoiseLite:

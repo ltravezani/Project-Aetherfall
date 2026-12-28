@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://duvw8nqrag5j"
+path="res://.godot/imported/golpe_gelo.efkefc-ff13475cd256ff6e4d00a1d05aed5298.res"
+
+[deps]
+
+source_file="res://assets/effects/golpe_gelo.efkefc"
+dest_files=["res://.godot/imported/golpe_gelo.efkefc-ff13475cd256ff6e4d00a1d05aed5298.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

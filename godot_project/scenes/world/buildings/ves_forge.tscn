@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ves_forge_mesh.res" id="1_wjlws"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m2dtg"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0se2"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ixdey"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mtgqy"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12n25"]
+size = Vector3(8.4, 3.4, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pf6w3"]
+size = Vector3(3.2, 3, 3.2)
+
+[node name="VesForge" type="Node3D" unique_id=1176878930]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=987920086]
+mesh = ExtResource("1_wjlws")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1871558418]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=165851627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2, -3)
+shape = SubResource("BoxShape3D_m2dtg")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=1094725539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.9, 2, 3)
+shape = SubResource("BoxShape3D_x0se2")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=2033074158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2, -3)
+shape = SubResource("BoxShape3D_ixdey")
+
+[node name="Shape4" type="CollisionShape3D" parent="Collision" unique_id=643266299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 2, 3)
+shape = SubResource("BoxShape3D_mtgqy")
+
+[node name="Shape5" type="CollisionShape3D" parent="Collision" unique_id=1053236583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -3.4)
+shape = SubResource("BoxShape3D_12n25")
+
+[node name="Shape6" type="CollisionShape3D" parent="Collision" unique_id=592672671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.5, -2)
+shape = SubResource("BoxShape3D_pf6w3")

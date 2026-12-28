@@ -1,7 +1,7 @@
 shader_type canvas_item;
 // Escurece as bordas da tela, para o olhar ficar no centro da ação.
 
-uniform vec4 edge_color : source_color = vec4(0.03, 0.02, 0.03, 0.72);
+uniform vec4 edge_color : source_color = vec4(0.035, 0.015, 0.075, 0.72);
 
 void fragment() {
 	vec2 from_center = (UV - 0.5) * 2.0;

@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/mer_rib_mesh.res" id="1_2yb86"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dg28f"]
+size = Vector3(2.6, 6, 2.6)
+
+[node name="MerRib" type="Node3D" unique_id=1326411239]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=183863697]
+mesh = ExtResource("1_2yb86")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=500827973]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1957482210]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -0.3)
+shape = SubResource("BoxShape3D_dg28f")

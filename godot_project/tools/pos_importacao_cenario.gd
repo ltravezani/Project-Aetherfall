@@ -13,6 +13,7 @@ const NO_COLLISION: PackedStringArray = [
 	"prop_support", "bush", "fern", "flower", "mushroom", "plant", "banner", "book_", "bookgroup",
 	"bottle", "candle_", "coin", "lantern", "peg", "pickaxe", "potion", "scroll", "sword", "torch",
 	"shield", "farmcrate", "bucket", "vase", "stool",
+	"top", "shortwall", "platform", "cable", "light", "vent", "accesspoint", "rail",
 ]
 
 

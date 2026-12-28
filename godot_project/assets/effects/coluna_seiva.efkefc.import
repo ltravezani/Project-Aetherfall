@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://b4b6hiqu5vioa"
+path="res://.godot/imported/coluna_seiva.efkefc-7c497bbafab590a2d5d52f33d3dd57ff.res"
+
+[deps]
+
+source_file="res://assets/effects/coluna_seiva.efkefc"
+dest_files=["res://.godot/imported/coluna_seiva.efkefc-7c497bbafab590a2d5d52f33d3dd57ff.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

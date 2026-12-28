@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_cascade_mesh.res" id="1_b0xwn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7aqhn"]
+size = Vector3(9.4, 6, 3.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_htref"]
+size = Vector3(6.4, 1.2, 3.4)
+
+[node name="YsmCascade" type="Node3D" unique_id=1167387411]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=49294932]
+mesh = ExtResource("1_b0xwn")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1437776587]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2019372958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -1.6)
+shape = SubResource("BoxShape3D_7aqhn")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=606288894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 1.4)
+shape = SubResource("BoxShape3D_htref")

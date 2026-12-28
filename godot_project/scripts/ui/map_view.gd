@@ -6,10 +6,10 @@ extends Control
 signal place_chosen(point: Vector2)
 
 const REFRESH := 0.06
-const FRAME := Color("#a87538")
-const RIVET := Color("#e2b05a")
-const BACK := Color("#15110f")
-const PERSON := Color("#8fd0ff")
+const FRAME := Color("#8a4f9e")
+const RIVET := Color("#ff9a5c")
+const BACK := Color("#120b24")
+const PERSON := Color("#3fe0dc")
 const MONSTER_RANGE := 45.0
 ## Distância em que um baú de tesouro fechado aparece.
 const CHEST_RANGE := 28.0
@@ -25,7 +25,7 @@ const ROLES := {
 	"potions_and_buffs": ["potion", "Alquimista"], "mounts_and_pets": ["pet_luma_fox", "Montarias e pets"],
 	"lore_and_bestiary": ["skills", "Cronista"], "stash_vault": ["stash", "Guardião do cofre"],
 	"main_quest_giver": ["journal", "Missões"], "zone_quest_giver": ["journal", "Missões"],
-	"wing_and_gem_crafter": ["gem_bless", "Joias e asas"], "shrine_blessing": ["bless", "Bênção"],
+	"wing_and_gem_crafter": ["gem_bless", "Joias e asas"], "hour_shop": ["mat_hour_shard", "Trocas"], "dew_shop": ["mat_dew_drop", "Trocas"], "skirmish_master": ["event", "Vigia dos faróis"], "shrine_blessing": ["bless", "Bênção"],
 }
 
 ## Metros do centro até a borda. Zero mostra o mapa inteiro.
@@ -42,6 +42,8 @@ var _until_refresh := 0.0
 var _name_areas: Array[Rect2] = []
 ## Nome de quem está sob o mouse no mapa grande.
 var _hovered := ""
+## Sinais de missão a desenhar: [lugar, texto, cor].
+var _signs: Array[Array] = []
 
 
 func setup(map: GameMap, radius := 0.0) -> void:
@@ -112,6 +114,10 @@ func _draw() -> void:
 	_draw_markers()
 	if view_radius == 0.0:
 		_draw_names(origin, factor)
+	# Os sinais ficam por cima dos nomes: são o que mais importa ver no mapa.
+	for sign in _signs:
+		_text(sign[0], sign[1], 26 if view_radius == 0.0 else 21, sign[2])
+	if view_radius == 0.0:
 		_draw_hovered()
 	_draw_goal(origin, factor)
 	_draw_player(origin + _flat(_map.player.global_position) * factor)
@@ -142,22 +148,31 @@ func _draw_monsters(origin: Vector2, factor: float) -> void:
 					draw_circle(at, 3.0, Color("#ff5a48"))
 
 
-## Marcas fixas do mapa: [lugar, desenho ou "", nome, sinal de missão].
+## Marcas fixas do mapa: [lugar, desenho ou "", nome, sinais de missão: [texto, cor]].
 func markers() -> Array[Array]:
 	var found: Array[Array] = []
 	for data: Dictionary in _map.map["npcs"]:
-		var npc: Npc = _map.npcs[data["id"]]
-		var quest := QuestLog.quest_for_npc(npc.npc_id)
-		var state := QuestLog.State.LOCKED if quest.is_empty() else QuestLog.state(quest)
-		var sign := "?" if state == QuestLog.State.READY else "!" if state == QuestLog.State.AVAILABLE or QuestLog.wants_talk(npc.npc_id) else ""
-		found.append([_flat(npc.global_position), ROLES.get(data["role"], ["", ""])[0], npc.display_name, sign])
+		# Quem está fora do posto (uma escolta, ou um capítulo que ainda não chegou) não aparece.
+		var npc: Npc = _map.npcs.get(data["id"])
+		if npc == null:
+			continue
+		found.append([_flat(npc.global_position), ROLES.get(data["role"], ["", ""])[0], npc.display_name, QuestLog.signs_for_npc(npc.npc_id)])
+	for escort in _map.escorts:
+		if escort.state != Escort.State.OFF:
+			found.append([_flat(escort.global_position), "", escort.data["who"], [["!", QuestLog.MAIN_COLOR]] if escort.state == Escort.State.WAITING else []])
 	if _map.stash_spot != Vector2.INF:
-		found.append([_map.stash_spot, "stash", "Seu baú", ""])
+		found.append([_map.stash_spot, "stash", "Seu baú", []])
 	for event in _map.events:
-		found.append([_flat(event.global_position), "event", "Evento: %s" % event.data["name"], "!" if event.state == MapEvent.State.READY else ""])
+		found.append([_flat(event.global_position), "event", "Evento: %s" % event.data["name"], [["!", QuestLog.SIDE_COLOR]] if event.state == MapEvent.State.READY else []])
+	for pastime in _map.pastimes:
+		found.append([_flat(pastime.global_position), "bless", "Passatempo: %s" % pastime.data["name"], []])
+	for site in _map.skirmishes:
+		found.append([_flat(site.global_position), "event", "Combate: %s" % site.data["name"], [["!", QuestLog.SIDE_COLOR]] if site.state == MapEvent.State.READY else []])
+	for boss: Dictionary in _map.map.get("world_bosses", []):
+		found.append([Vector2(boss["pos"][0], boss["pos"][2]), "boss", "%s: %s" % [GameDatabase.get_monster_by_id(boss["monster_id"])["name"], BellClock.text()], [["!", QuestLog.SIDE_COLOR]] if BellClock.is_waiting() else []])
 	for chest: CryptObject in _map.chests:
 		if not chest.id in PlayerSession.opened and chest.global_position.distance_to(_map.player.global_position) < CHEST_RANGE:
-			found.append([_flat(chest.global_position), "chest", "Baú de tesouro", ""])
+			found.append([_flat(chest.global_position), "chest", "Baú de tesouro", []])
 	return found
 
 
@@ -178,6 +193,7 @@ func _draw_markers() -> void:
 					places[k] += push
 	_hovered = ""
 	_name_areas.clear()
+	_signs.clear()
 	for i in shown.size():
 		var at := places[i]
 		var room := radius if shown[i][1] != "" else 5.0
@@ -187,8 +203,11 @@ func _draw_markers() -> void:
 			draw_circle(at, 3.6, PERSON)
 		else:
 			_medal(at, shown[i][1], radius)
-		if shown[i][3] != "":
-			_text(at + Vector2(0, -radius), shown[i][3], 18, UiStyle.GOLD)
+		var signs: Array = shown[i][3]
+		for k in signs.size():
+			_signs.append([at + Vector2((k - (signs.size() - 1) / 2.0) * (15.0 if view_radius == 0.0 else 13.0), -radius), signs[k][0], signs[k][1]])
+		if not signs.is_empty():
+			_name_areas.append(Rect2(at + Vector2(-15.0, -radius - 34.0), Vector2(30.0, 34.0)))
 		if view_radius == 0.0 and get_local_mouse_position().distance_to(at) < radius + 2.0:
 			_hovered = shown[i][2]
 
@@ -202,13 +221,13 @@ func _draw_hovered() -> void:
 func _medal(at: Vector2, icon: String, radius: float) -> void:
 	draw_circle(at, radius + 1.0, BACK, true, -1.0, true)
 	draw_circle(at, radius, RIVET if icon != "boss" else Color("#ff5a48"), true, -1.0, true)
-	draw_circle(at, radius - 1.6, Color("#2a1c15"), true, -1.0, true)
+	draw_circle(at, radius - 1.6, Color("#1f1440"), true, -1.0, true)
 	ItemIcon.draw_icon(self, icon, at, (radius - 2.0) / 25.0)
 
 
 func _draw_names(origin: Vector2, factor: float) -> void:
 	for poi: Dictionary in _map.map["pois"]:
-		_text(origin + Vector2(poi["pos"][0], poi["pos"][2]) * factor, poi["name"], 13, Color("#f0dcb4"), true)
+		_text(origin + Vector2(poi["pos"][0], poi["pos"][2]) * factor, poi["name"], 13, Color("#f2e6ff"), true)
 	for portal: Dictionary in _map.map["portals"]:
 		_text(origin + Vector2(portal["pos"][0], portal["pos"][2]) * factor + Vector2(0, 20), GameDatabase.get_map_by_id(portal["to_map"])["name"], 12, UiStyle.DIM, true)
 
@@ -228,7 +247,7 @@ func _draw_goal(origin: Vector2, factor: float) -> void:
 	var pulse := 7.0 + sin(Time.get_ticks_msec() * 0.005) * 1.5
 	draw_colored_polygon(PackedVector2Array([at + Vector2(0, -pulse), at + Vector2(pulse, 0), at + Vector2(0, pulse), at + Vector2(-pulse, 0)]), Color(BACK, 0.9))
 	pulse -= 2.5
-	draw_colored_polygon(PackedVector2Array([at + Vector2(0, -pulse), at + Vector2(pulse, 0), at + Vector2(0, pulse), at + Vector2(-pulse, 0)]), UiStyle.GOLD)
+	draw_colored_polygon(PackedVector2Array([at + Vector2(0, -pulse), at + Vector2(pulse, 0), at + Vector2(0, pulse), at + Vector2(-pulse, 0)]), QuestLog.color_of(quest))
 
 
 func _draw_player(at: Vector2) -> void:

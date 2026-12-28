@@ -2,15 +2,14 @@ class_name Steampunk
 extends Node3D
 ## Peças a vapor montadas por código: engrenagens que giram, caldeiras, canos, chaminés com fumaça e lampiões.
 
-const IRON := Color(0.15, 0.14, 0.16)
-const BRASS := Color(0.72, 0.47, 0.18)
-const COPPER := Color(0.6, 0.27, 0.15)
+const IRON := Color(0.15, 0.12, 0.2)
+const BRASS := Color(0.72, 0.46, 0.24)
+const COPPER := Color(0.6, 0.27, 0.2)
 const GLOW := Color(1.0, 0.55, 0.2)
 ## Camada "objetos".
 const OBJECT_LAYER := 16
 const DETAIL_RANGE := 55.0
 
-static var _materials: Dictionary[Color, StandardMaterial3D] = {}
 static var _glow_material: StandardMaterial3D
 static var _gears: Dictionary[Vector2, ArrayMesh] = {}
 static var _halo_mesh: QuadMesh
@@ -176,17 +175,9 @@ func light_lamp(post: Node3D) -> void:
 # --- Peças -----------------------------------------------------------------------------------
 
 
+## Metal gasto e com textura, um só material para cada cor.
 static func metal_material(color: Color) -> StandardMaterial3D:
-	if not _materials.has(color):
-		var material := StandardMaterial3D.new()
-		material.albedo_color = color
-		material.metallic = 0.45
-		material.roughness = 0.42
-		material.rim_enabled = true
-		material.rim = 0.5
-		material.rim_tint = 0.6
-		_materials[color] = material
-	return _materials[color]
+	return Surface.metal(color)
 
 
 static func glow_material() -> StandardMaterial3D:
@@ -206,6 +197,8 @@ static func gear_mesh(radius: float, teeth: int, thickness: float) -> ArrayMesh:
 		return _gears[key]
 	var tool := SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Com cor, para não sair preta ao ser juntada a outras malhas.
+	tool.set_color(Color.WHITE)
 	var steps := teeth * 4
 	var inner := radius * 0.62
 	for i in steps:

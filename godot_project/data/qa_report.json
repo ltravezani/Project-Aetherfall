@@ -4,12 +4,12 @@
     "generated_by": "qa_test_agent",
     "strategy_domain": "validation_integrity_and_qa",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.557259+00:00",
+    "generated_at": "2026-12-28T15:37:39.035424+00:00",
     "schema_version": "1.0.0"
   },
   "data": {
-    "total_checks": 125,
-    "passed": 125,
+    "total_checks": 484,
+    "passed": 484,
     "failed_errors": 0,
     "failed_warnings": 0,
     "status": "PASS",
@@ -107,6 +107,60 @@
         "detail": "Raio máximo sem detalhe = 14m (meta <= 25m)"
       },
       {
+        "check": "map_density_pois:tomorrow_ruins",
+        "passed": true,
+        "severity": "error",
+        "detail": "11 POIs (mínimo exigido: 9)"
+      },
+      {
+        "check": "map_density_npcs:tomorrow_ruins",
+        "passed": true,
+        "severity": "error",
+        "detail": "14 NPCs (mínimo exigido: 10)"
+      },
+      {
+        "check": "map_empty_radius:tomorrow_ruins",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 22m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:ysmerel_realm",
+        "passed": true,
+        "severity": "error",
+        "detail": "15 POIs (mínimo exigido: 12)"
+      },
+      {
+        "check": "map_density_npcs:ysmerel_realm",
+        "passed": true,
+        "severity": "error",
+        "detail": "16 NPCs (mínimo exigido: 14)"
+      },
+      {
+        "check": "map_empty_radius:ysmerel_realm",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 20m (meta <= 25m)"
+      },
+      {
+        "check": "map_density_pois:ithravel_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "9 POIs (mínimo exigido: 8)"
+      },
+      {
+        "check": "map_density_npcs:ithravel_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "2 NPCs (mínimo exigido: 2)"
+      },
+      {
+        "check": "map_empty_radius:ithravel_castle",
+        "passed": true,
+        "severity": "warning",
+        "detail": "Raio máximo sem detalhe = 14m (meta <= 25m)"
+      },
+      {
         "check": "portal_target:valen_bastion->sylvara_canopy",
         "passed": true,
         "severity": "error",
@@ -171,6 +225,42 @@
         "passed": true,
         "severity": "error",
         "detail": "Destino 'frostspire_citadel' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:lost_tower->tomorrow_ruins",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'tomorrow_ruins' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:tomorrow_ruins->lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'lost_tower' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:tomorrow_ruins->ysmerel_realm",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'ysmerel_realm' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:ysmerel_realm->tomorrow_ruins",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'tomorrow_ruins' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:ysmerel_realm->ithravel_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'ithravel_castle' existe no catálogo de mapas"
+      },
+      {
+        "check": "portal_target:ithravel_castle->ysmerel_realm",
+        "passed": true,
+        "severity": "error",
+        "detail": "Destino 'ysmerel_realm' existe no catálogo de mapas"
       },
       {
         "check": "quest_map:q_main_01_valen_awakening",
@@ -479,6 +569,1650 @@
         "detail": "item=acc_broken_moon_pendant"
       },
       {
+        "check": "quest_map:q_main_06_cracked_lake",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_06_cracked_lake",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_commander_valerie"
+      },
+      {
+        "check": "quest_turnin:q_main_06_cracked_lake",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_hermit_kuro"
+      },
+      {
+        "check": "quest_prereq:q_main_06_cracked_lake",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_05_lost_tower"
+      },
+      {
+        "check": "quest_obj_monster:q_main_06_cracked_lake:thawed_soldier",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=thawed_soldier"
+      },
+      {
+        "check": "quest_reward_item:q_main_06_cracked_lake:acc_living_crystal_earrings",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_living_crystal_earrings"
+      },
+      {
+        "check": "quest_map:q_main_07_voices_in_water",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_07_voices_in_water",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_hermit_kuro"
+      },
+      {
+        "check": "quest_turnin:q_main_07_voices_in_water",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_spirit_ora"
+      },
+      {
+        "check": "quest_prereq:q_main_07_voices_in_water",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_06_cracked_lake"
+      },
+      {
+        "check": "quest_obj_monster:q_main_07_voices_in_water:drowned_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=drowned_archer"
+      },
+      {
+        "check": "quest_obj_poi:q_main_07_voices_in_water:poi_mother_tree",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_mother_tree"
+      },
+      {
+        "check": "quest_reward_item:q_main_07_voices_in_water:acc_broken_moon_pendant",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_broken_moon_pendant"
+      },
+      {
+        "check": "quest_map:q_main_08_north_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_main_08_north_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_spirit_ora"
+      },
+      {
+        "check": "quest_turnin:q_main_08_north_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_guild_captain_kael"
+      },
+      {
+        "check": "quest_prereq:q_main_08_north_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_07_voices_in_water"
+      },
+      {
+        "check": "quest_obj_npc:q_main_08_north_gate:npc_sentinel_rui",
+        "passed": true,
+        "severity": "error",
+        "detail": "npc=npc_sentinel_rui"
+      },
+      {
+        "check": "quest_obj_monster:q_main_08_north_gate:siege_breaker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=siege_breaker"
+      },
+      {
+        "check": "quest_reward_item:q_main_08_north_gate:wpn_blizzard_breaker",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_blizzard_breaker"
+      },
+      {
+        "check": "quest_map:q_main_09_princes_name",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=valen_bastion"
+      },
+      {
+        "check": "quest_giver:q_main_09_princes_name",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_guild_captain_kael"
+      },
+      {
+        "check": "quest_turnin:q_main_09_princes_name",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_keeper_nea"
+      },
+      {
+        "check": "quest_prereq:q_main_09_princes_name",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_08_north_gate"
+      },
+      {
+        "check": "quest_obj_npc:q_main_09_princes_name:npc_clockmaker_isidro",
+        "passed": true,
+        "severity": "error",
+        "detail": "npc=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_obj_monster:q_main_09_princes_name:royal_guard",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=royal_guard"
+      },
+      {
+        "check": "quest_obj_poi:q_main_09_princes_name:poi_frozen_gallery",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_frozen_gallery"
+      },
+      {
+        "check": "quest_reward_item:q_main_09_princes_name:acc_prince_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_prince_ring"
+      },
+      {
+        "check": "quest_map:q_main_10_promised_spring",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_10_promised_spring",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_keeper_nea"
+      },
+      {
+        "check": "quest_turnin:q_main_10_promised_spring",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_keeper_nea"
+      },
+      {
+        "check": "quest_prereq:q_main_10_promised_spring",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_09_princes_name"
+      },
+      {
+        "check": "quest_obj_monster:q_main_10_promised_spring:boss_alaric_thaw_prince",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_alaric_thaw_prince"
+      },
+      {
+        "check": "quest_reward_item:q_main_10_promised_spring:wpn_spring_oath",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_spring_oath"
+      },
+      {
+        "check": "quest_map:q_side_03_drowned_plates",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_side_03_drowned_plates",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_smith_borin"
+      },
+      {
+        "check": "quest_turnin:q_side_03_drowned_plates",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_smith_borin"
+      },
+      {
+        "check": "quest_prereq:q_side_03_drowned_plates",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_05_lost_tower"
+      },
+      {
+        "check": "quest_obj_monster:q_side_03_drowned_plates:thawed_soldier",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=thawed_soldier"
+      },
+      {
+        "check": "quest_reward_item:q_side_03_drowned_plates:acc_glacier_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_glacier_ring"
+      },
+      {
+        "check": "quest_map:q_side_04_lantern_names",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_side_04_lantern_names",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_smith_lirael"
+      },
+      {
+        "check": "quest_turnin:q_side_04_lantern_names",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_smith_lirael"
+      },
+      {
+        "check": "quest_prereq:q_side_04_lantern_names",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_06_cracked_lake"
+      },
+      {
+        "check": "quest_obj_monster:q_side_04_lantern_names:drowned_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=drowned_archer"
+      },
+      {
+        "check": "quest_reward_item:q_side_04_lantern_names:arm_sap_plate",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=arm_sap_plate"
+      },
+      {
+        "check": "quest_map:q_main_11_thirteenth_bell",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=frostspire_citadel"
+      },
+      {
+        "check": "quest_giver:q_main_11_thirteenth_bell",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_keeper_nea"
+      },
+      {
+        "check": "quest_turnin:q_main_11_thirteenth_bell",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_prereq:q_main_11_thirteenth_bell",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_10_promised_spring"
+      },
+      {
+        "check": "quest_obj_monster:q_main_11_thirteenth_bell:black_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=black_sentinel"
+      },
+      {
+        "check": "quest_obj_poi:q_main_11_thirteenth_bell:poi_great_dial",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_great_dial"
+      },
+      {
+        "check": "quest_reward_item:q_main_11_thirteenth_bell:wing_black_watch",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wing_black_watch"
+      },
+      {
+        "check": "quest_map:q_main_12_buried_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=lost_tower"
+      },
+      {
+        "check": "quest_giver:q_main_12_buried_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_turnin:q_main_12_buried_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_botanist_finn"
+      },
+      {
+        "check": "quest_prereq:q_main_12_buried_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_11_thirteenth_bell"
+      },
+      {
+        "check": "quest_obj_monster:q_main_12_buried_gears:scout_drone",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=scout_drone"
+      },
+      {
+        "check": "quest_obj_poi:q_main_12_buried_gears:poi_ruined_amphitheater",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_ruined_amphitheater"
+      },
+      {
+        "check": "quest_reward_item:q_main_12_buried_gears:hlm_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=hlm_sentinel"
+      },
+      {
+        "check": "quest_map:q_main_13_black_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_main_13_black_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_botanist_finn"
+      },
+      {
+        "check": "quest_turnin:q_main_13_black_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_blacksmith_garin"
+      },
+      {
+        "check": "quest_prereq:q_main_13_black_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_12_buried_gears"
+      },
+      {
+        "check": "quest_obj_monster:q_main_13_black_iron:iron_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=iron_beetle"
+      },
+      {
+        "check": "quest_reward_item:q_main_13_black_iron:wpn_unborn_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_unborn_iron"
+      },
+      {
+        "check": "quest_map:q_main_14_echo_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=valen_bastion"
+      },
+      {
+        "check": "quest_giver:q_main_14_echo_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_blacksmith_garin"
+      },
+      {
+        "check": "quest_turnin:q_main_14_echo_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_prereq:q_main_14_echo_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_13_black_iron"
+      },
+      {
+        "check": "quest_obj_echo:q_main_14_echo_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "eco=lost_tower"
+      },
+      {
+        "check": "quest_reward_item:q_main_14_echo_of_tomorrow:acc_black_pendulum",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_black_pendulum"
+      },
+      {
+        "check": "quest_map:q_main_15_door_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=lost_tower"
+      },
+      {
+        "check": "quest_giver:q_main_15_door_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_turnin:q_main_15_door_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_prereq:q_main_15_door_of_tomorrow",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_14_echo_of_tomorrow"
+      },
+      {
+        "check": "quest_obj_npc:q_main_15_door_of_tomorrow:npc_keeper_nea",
+        "passed": true,
+        "severity": "error",
+        "detail": "npc=npc_keeper_nea"
+      },
+      {
+        "check": "quest_obj_monster:q_main_15_door_of_tomorrow:black_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=black_sentinel"
+      },
+      {
+        "check": "quest_reward_item:q_main_15_door_of_tomorrow:arm_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=arm_sentinel"
+      },
+      {
+        "check": "quest_map:q_side_05_brass_legs",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=sylvara_canopy"
+      },
+      {
+        "check": "quest_giver:q_side_05_brass_legs",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_scout_dario"
+      },
+      {
+        "check": "quest_turnin:q_side_05_brass_legs",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_scout_dario"
+      },
+      {
+        "check": "quest_prereq:q_side_05_brass_legs",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_11_thirteenth_bell"
+      },
+      {
+        "check": "quest_obj_monster:q_side_05_brass_legs:scout_drone",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=scout_drone"
+      },
+      {
+        "check": "quest_reward_item:q_side_05_brass_legs:glv_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=glv_sentinel"
+      },
+      {
+        "check": "quest_map:q_side_06_blank_page",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=valen_bastion"
+      },
+      {
+        "check": "quest_giver:q_side_06_blank_page",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_archivist_elena"
+      },
+      {
+        "check": "quest_turnin:q_side_06_blank_page",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_archivist_elena"
+      },
+      {
+        "check": "quest_prereq:q_side_06_blank_page",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_12_buried_gears"
+      },
+      {
+        "check": "quest_obj_monster:q_side_06_blank_page:black_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=black_sentinel"
+      },
+      {
+        "check": "quest_reward_item:q_side_06_blank_page:acc_tick_earrings",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_tick_earrings"
+      },
+      {
+        "check": "quest_map:q_main_16_city_without_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=lost_tower"
+      },
+      {
+        "check": "quest_giver:q_main_16_city_without_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_clockmaker_isidro"
+      },
+      {
+        "check": "quest_turnin:q_main_16_city_without_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_commander_vera"
+      },
+      {
+        "check": "quest_prereq:q_main_16_city_without_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_15_door_of_tomorrow"
+      },
+      {
+        "check": "quest_obj_poi:q_main_16_city_without_hours:poi_tomorrow_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_tomorrow_gate"
+      },
+      {
+        "check": "quest_obj_poi:q_main_16_city_without_hours:poi_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_vesper"
+      },
+      {
+        "check": "quest_reward_material:q_main_16_city_without_hours:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_map:q_main_17_hour_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_17_hour_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_commander_vera"
+      },
+      {
+        "check": "quest_turnin:q_main_17_hour_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_smith_brasa"
+      },
+      {
+        "check": "quest_prereq:q_main_17_hour_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_16_city_without_hours"
+      },
+      {
+        "check": "quest_obj_monster:q_main_17_hour_hand:slag_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slag_beetle"
+      },
+      {
+        "check": "quest_obj_monster:q_main_17_hour_hand:slag_smith",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slag_smith"
+      },
+      {
+        "check": "quest_obj_monster:q_main_17_hour_hand:boss_hand_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_hours"
+      },
+      {
+        "check": "quest_reward_material:q_main_17_hour_hand:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_main_17_hour_hand:wpn_vesper_oath",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_vesper_oath"
+      },
+      {
+        "check": "quest_map:q_main_18_minute_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_18_minute_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_smith_brasa"
+      },
+      {
+        "check": "quest_turnin:q_main_18_minute_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_gardener_olivia"
+      },
+      {
+        "check": "quest_prereq:q_main_18_minute_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_17_hour_hand"
+      },
+      {
+        "check": "quest_obj_monster:q_main_18_minute_hand:glass_stalker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=glass_stalker"
+      },
+      {
+        "check": "quest_obj_monster:q_main_18_minute_hand:wire_gardener",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=wire_gardener"
+      },
+      {
+        "check": "quest_obj_monster:q_main_18_minute_hand:boss_hand_minutes",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_minutes"
+      },
+      {
+        "check": "quest_reward_material:q_main_18_minute_hand:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_main_18_minute_hand:acc_vesper_hourglass",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_vesper_hourglass"
+      },
+      {
+        "check": "quest_map:q_main_19_second_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_19_second_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_gardener_olivia"
+      },
+      {
+        "check": "quest_turnin:q_main_19_second_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_sentinel_sete"
+      },
+      {
+        "check": "quest_prereq:q_main_19_second_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_18_minute_hand"
+      },
+      {
+        "check": "quest_obj_monster:q_main_19_second_hand:hour_shade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=hour_shade"
+      },
+      {
+        "check": "quest_obj_monster:q_main_19_second_hand:archive_trilobite",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=archive_trilobite"
+      },
+      {
+        "check": "quest_obj_monster:q_main_19_second_hand:boss_hand_seconds",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_seconds"
+      },
+      {
+        "check": "quest_reward_material:q_main_19_second_hand:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_main_19_second_hand:arm_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=arm_vesper"
+      },
+      {
+        "check": "quest_map:q_main_20_last_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_20_last_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_sentinel_sete"
+      },
+      {
+        "check": "quest_turnin:q_main_20_last_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_commander_vera"
+      },
+      {
+        "check": "quest_prereq:q_main_20_last_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_19_second_hand"
+      },
+      {
+        "check": "quest_obj_monster:q_main_20_last_hour:boss_meridian",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_meridian"
+      },
+      {
+        "check": "quest_reward_material:q_main_20_last_hour:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_main_20_last_hour:wpn_hour_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_hour_hand"
+      },
+      {
+        "check": "quest_map:q_side_07_first_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_07_first_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_beacon_iris"
+      },
+      {
+        "check": "quest_turnin:q_side_07_first_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_beacon_iris"
+      },
+      {
+        "check": "quest_prereq:q_side_07_first_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_16_city_without_hours"
+      },
+      {
+        "check": "quest_obj_skirmish:q_side_07_first_beacon",
+        "passed": true,
+        "severity": "error",
+        "detail": "dificuldade=any"
+      },
+      {
+        "check": "quest_reward_material:q_side_07_first_beacon:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_07_first_beacon:bts_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=bts_vesper"
+      },
+      {
+        "check": "quest_map:q_side_08_family_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_08_family_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_scout_baltazar"
+      },
+      {
+        "check": "quest_turnin:q_side_08_family_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_scout_baltazar"
+      },
+      {
+        "check": "quest_prereq:q_side_08_family_iron",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_16_city_without_hours"
+      },
+      {
+        "check": "quest_obj_monster:q_side_08_family_iron:slag_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slag_beetle"
+      },
+      {
+        "check": "quest_reward_material:q_side_08_family_iron:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_08_family_iron:pnt_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=pnt_vesper"
+      },
+      {
+        "check": "quest_map:q_side_09_real_seeds",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_09_real_seeds",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_gardener_olivia"
+      },
+      {
+        "check": "quest_turnin:q_side_09_real_seeds",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_gardener_olivia"
+      },
+      {
+        "check": "quest_prereq:q_side_09_real_seeds",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_17_hour_hand"
+      },
+      {
+        "check": "quest_obj_monster:q_side_09_real_seeds:glass_stalker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=glass_stalker"
+      },
+      {
+        "check": "quest_reward_material:q_side_09_real_seeds:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_09_real_seeds:acc_glass_seed_earrings",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_glass_seed_earrings"
+      },
+      {
+        "check": "quest_map:q_side_10_copied_book",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_10_copied_book",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_copyist_abilio"
+      },
+      {
+        "check": "quest_turnin:q_side_10_copied_book",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_copyist_abilio"
+      },
+      {
+        "check": "quest_prereq:q_side_10_copied_book",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_18_minute_hand"
+      },
+      {
+        "check": "quest_obj_monster:q_side_10_copied_book:hour_shade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=hour_shade"
+      },
+      {
+        "check": "quest_reward_material:q_side_10_copied_book:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_10_copied_book:hlm_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=hlm_vesper"
+      },
+      {
+        "check": "quest_map:q_side_11_bell_man",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_11_bell_man",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_child_nina"
+      },
+      {
+        "check": "quest_turnin:q_side_11_bell_man",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_child_nina"
+      },
+      {
+        "check": "quest_prereq:q_side_11_bell_man",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_16_city_without_hours"
+      },
+      {
+        "check": "quest_obj_monster:q_side_11_bell_man:boss_bell_ringer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_bell_ringer"
+      },
+      {
+        "check": "quest_reward_material:q_side_11_bell_man:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_11_bell_man:glv_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=glv_vesper"
+      },
+      {
+        "check": "quest_map:q_side_12_dead_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_side_12_dead_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_beacon_iris"
+      },
+      {
+        "check": "quest_turnin:q_side_12_dead_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_beacon_iris"
+      },
+      {
+        "check": "quest_prereq:q_side_12_dead_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_side_07_first_beacon"
+      },
+      {
+        "check": "quest_obj_skirmish:q_side_12_dead_hour",
+        "passed": true,
+        "severity": "error",
+        "detail": "dificuldade=dead_hour"
+      },
+      {
+        "check": "quest_reward_material:q_side_12_dead_hour:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_item:q_side_12_dead_hour:acc_meridian_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_meridian_ring"
+      },
+      {
+        "check": "quest_map:q_main_21_emissary",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_21_emissary",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_commander_vera"
+      },
+      {
+        "check": "quest_turnin:q_main_21_emissary",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_archkeeper_tamiel"
+      },
+      {
+        "check": "quest_prereq:q_main_21_emissary",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_20_last_hour"
+      },
+      {
+        "check": "quest_obj_npc:q_main_21_emissary:npc_ilvane_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "npc=npc_ilvane_vesper"
+      },
+      {
+        "check": "quest_obj_escort:q_main_21_emissary:esc_dew_road",
+        "passed": true,
+        "severity": "error",
+        "detail": "escolta=esc_dew_road"
+      },
+      {
+        "check": "quest_reward_material:q_main_21_emissary:mat_hour_shard",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_hour_shard"
+      },
+      {
+        "check": "quest_reward_material:q_main_21_emissary:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_21_emissary:acc_leaf_earrings",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_leaf_earrings"
+      },
+      {
+        "check": "quest_map:q_main_22_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=tomorrow_ruins"
+      },
+      {
+        "check": "quest_giver:q_main_22_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_archkeeper_tamiel"
+      },
+      {
+        "check": "quest_turnin:q_main_22_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_captain_seren"
+      },
+      {
+        "check": "quest_prereq:q_main_22_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_21_emissary"
+      },
+      {
+        "check": "quest_obj_poi:q_main_22_other_shore:poi_dew_arch",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_dew_arch"
+      },
+      {
+        "check": "quest_obj_escort:q_main_22_other_shore:esc_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "escolta=esc_other_shore"
+      },
+      {
+        "check": "quest_reward_material:q_main_22_other_shore:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_22_other_shore:bts_dawn",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=bts_dawn"
+      },
+      {
+        "check": "quest_map:q_main_23_sunless",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_main_23_sunless",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_captain_seren"
+      },
+      {
+        "check": "quest_turnin:q_main_23_sunless",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_oriel"
+      },
+      {
+        "check": "quest_prereq:q_main_23_sunless",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_22_other_shore"
+      },
+      {
+        "check": "quest_obj_monster:q_main_23_sunless:dusk_blade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_blade"
+      },
+      {
+        "check": "quest_obj_monster:q_main_23_sunless:dusk_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_archer"
+      },
+      {
+        "check": "quest_obj_poi:q_main_23_sunless:poi_altacopa",
+        "passed": true,
+        "severity": "error",
+        "detail": "poi=poi_altacopa"
+      },
+      {
+        "check": "quest_reward_material:q_main_23_sunless:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_23_sunless:glv_dawn",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=glv_dawn"
+      },
+      {
+        "check": "quest_map:q_main_24_hollow_stag",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_main_24_hollow_stag",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_stagkeeper_thandor"
+      },
+      {
+        "check": "quest_turnin:q_main_24_hollow_stag",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_stagkeeper_thandor"
+      },
+      {
+        "check": "quest_prereq:q_main_24_hollow_stag",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_23_sunless"
+      },
+      {
+        "check": "quest_obj_monster:q_main_24_hollow_stag:gloom_hound",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=gloom_hound"
+      },
+      {
+        "check": "quest_obj_monster:q_main_24_hollow_stag:rot_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=rot_treant"
+      },
+      {
+        "check": "quest_obj_monster:q_main_24_hollow_stag:boss_othrael",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_othrael"
+      },
+      {
+        "check": "quest_reward_material:q_main_24_hollow_stag:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_24_hollow_stag:pnt_dawn",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=pnt_dawn"
+      },
+      {
+        "check": "quest_map:q_main_25_borrowed_light",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_main_25_borrowed_light",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_oriel"
+      },
+      {
+        "check": "quest_turnin:q_main_25_borrowed_light",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_oriel"
+      },
+      {
+        "check": "quest_prereq:q_main_25_borrowed_light",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_24_hollow_stag"
+      },
+      {
+        "check": "quest_obj_pastime:q_main_25_borrowed_light",
+        "passed": true,
+        "severity": "error",
+        "detail": "3 passatempos"
+      },
+      {
+        "check": "quest_obj_monster:q_main_25_borrowed_light:dusk_weaver",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_weaver"
+      },
+      {
+        "check": "quest_reward_material:q_main_25_borrowed_light:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_25_borrowed_light:hlm_dawn",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=hlm_dawn"
+      },
+      {
+        "check": "quest_map:q_main_26_fallen_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ithravel_castle"
+      },
+      {
+        "check": "quest_giver:q_main_26_fallen_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_exile_corvane"
+      },
+      {
+        "check": "quest_turnin:q_main_26_fallen_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_exile_corvane"
+      },
+      {
+        "check": "quest_prereq:q_main_26_fallen_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_25_borrowed_light"
+      },
+      {
+        "check": "quest_obj_monster:q_main_26_fallen_castle:fallen_knight",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=fallen_knight"
+      },
+      {
+        "check": "quest_obj_monster:q_main_26_fallen_castle:boss_castellan",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_castellan"
+      },
+      {
+        "check": "quest_reward_material:q_main_26_fallen_castle:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_26_fallen_castle:arm_dawn",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=arm_dawn"
+      },
+      {
+        "check": "quest_map:q_main_27_dawnless_queen",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ithravel_castle"
+      },
+      {
+        "check": "quest_giver:q_main_27_dawnless_queen",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_exile_corvane"
+      },
+      {
+        "check": "quest_turnin:q_main_27_dawnless_queen",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_oriel"
+      },
+      {
+        "check": "quest_prereq:q_main_27_dawnless_queen",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_26_fallen_castle"
+      },
+      {
+        "check": "quest_obj_monster:q_main_27_dawnless_queen:boss_naevra",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_naevra"
+      },
+      {
+        "check": "quest_reward_material:q_main_27_dawnless_queen:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_main_27_dawnless_queen:wpn_dawn_branch",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=wpn_dawn_branch"
+      },
+      {
+        "check": "quest_map:q_side_13_first_day",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_side_13_first_day",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_child_pim"
+      },
+      {
+        "check": "quest_turnin:q_side_13_first_day",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_child_pim"
+      },
+      {
+        "check": "quest_prereq:q_side_13_first_day",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_22_other_shore"
+      },
+      {
+        "check": "quest_obj_pastime:q_side_13_first_day",
+        "passed": true,
+        "severity": "error",
+        "detail": "5 passatempos"
+      },
+      {
+        "check": "quest_reward_material:q_side_13_first_day:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_side_13_first_day:acc_dew_pendant",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_dew_pendant"
+      },
+      {
+        "check": "quest_map:q_side_14_wooden_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_side_14_wooden_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_clockmaker_tamsin"
+      },
+      {
+        "check": "quest_turnin:q_side_14_wooden_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_clockmaker_tamsin"
+      },
+      {
+        "check": "quest_prereq:q_side_14_wooden_gears",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_23_sunless"
+      },
+      {
+        "check": "quest_obj_monster:q_side_14_wooden_gears:rot_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=rot_treant"
+      },
+      {
+        "check": "quest_reward_material:q_side_14_wooden_gears:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_material:q_side_14_wooden_gears:mat_cinder_core",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_cinder_core"
+      },
+      {
+        "check": "quest_map:q_side_15_runaway_lights",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_side_15_runaway_lights",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_wellkeeper_nive"
+      },
+      {
+        "check": "quest_turnin:q_side_15_runaway_lights",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_wellkeeper_nive"
+      },
+      {
+        "check": "quest_prereq:q_side_15_runaway_lights",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_23_sunless"
+      },
+      {
+        "check": "quest_obj_monster:q_side_15_runaway_lights:moon_wisp",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=moon_wisp"
+      },
+      {
+        "check": "quest_reward_material:q_side_15_runaway_lights:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_material:q_side_15_runaway_lights:mat_star_crystal",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_star_crystal"
+      },
+      {
+        "check": "quest_map:q_side_16_steady_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ysmerel_realm"
+      },
+      {
+        "check": "quest_giver:q_side_16_steady_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_marksman_calis"
+      },
+      {
+        "check": "quest_turnin:q_side_16_steady_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_marksman_calis"
+      },
+      {
+        "check": "quest_prereq:q_side_16_steady_hand",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_24_hollow_stag"
+      },
+      {
+        "check": "quest_obj_monster:q_side_16_steady_hand:dusk_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_archer"
+      },
+      {
+        "check": "quest_reward_material:q_side_16_steady_hand:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_material:q_side_16_steady_hand:mat_protection",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_protection"
+      },
+      {
+        "check": "quest_map:q_side_17_open_cages",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ithravel_castle"
+      },
+      {
+        "check": "quest_giver:q_side_17_open_cages",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_mirror_maelis"
+      },
+      {
+        "check": "quest_turnin:q_side_17_open_cages",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_mirror_maelis"
+      },
+      {
+        "check": "quest_prereq:q_side_17_open_cages",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_25_borrowed_light"
+      },
+      {
+        "check": "quest_obj_monster:q_side_17_open_cages:mirror_maiden",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=mirror_maiden"
+      },
+      {
+        "check": "quest_reward_material:q_side_17_open_cages:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_item:q_side_17_open_cages:acc_naevra_ring",
+        "passed": true,
+        "severity": "error",
+        "detail": "item=acc_naevra_ring"
+      },
+      {
+        "check": "quest_map:q_side_18_night_watch",
+        "passed": true,
+        "severity": "error",
+        "detail": "map_id=ithravel_castle"
+      },
+      {
+        "check": "quest_giver:q_side_18_night_watch",
+        "passed": true,
+        "severity": "error",
+        "detail": "giver=npc_page_orin"
+      },
+      {
+        "check": "quest_turnin:q_side_18_night_watch",
+        "passed": true,
+        "severity": "error",
+        "detail": "turnin=npc_page_orin"
+      },
+      {
+        "check": "quest_prereq:q_side_18_night_watch",
+        "passed": true,
+        "severity": "error",
+        "detail": "prereq=q_main_25_borrowed_light"
+      },
+      {
+        "check": "quest_obj_monster:q_side_18_night_watch:living_statue",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=living_statue"
+      },
+      {
+        "check": "quest_reward_material:q_side_18_night_watch:mat_dew_drop",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_dew_drop"
+      },
+      {
+        "check": "quest_reward_material:q_side_18_night_watch:mat_cinder_core",
+        "passed": true,
+        "severity": "error",
+        "detail": "material=mat_cinder_core"
+      },
+      {
         "check": "class_weapon:blade_vanguard",
         "passed": true,
         "severity": "error",
@@ -494,7 +2228,13 @@
         "check": "class_skills_count:blade_vanguard",
         "passed": true,
         "severity": "error",
-        "detail": "3 skills cadastradas (mínimo 3)"
+        "detail": "4 skills cadastradas (esperado 4)"
+      },
+      {
+        "check": "class_passive:blade_vanguard",
+        "passed": true,
+        "severity": "error",
+        "detail": "Uma passiva, com um valor por grau"
       },
       {
         "check": "class_weapon:aether_arcanist",
@@ -512,7 +2252,13 @@
         "check": "class_skills_count:aether_arcanist",
         "passed": true,
         "severity": "error",
-        "detail": "3 skills cadastradas (mínimo 3)"
+        "detail": "4 skills cadastradas (esperado 4)"
+      },
+      {
+        "check": "class_passive:aether_arcanist",
+        "passed": true,
+        "severity": "error",
+        "detail": "Uma passiva, com um valor por grau"
       },
       {
         "check": "class_weapon:sylvan_ranger",
@@ -530,7 +2276,13 @@
         "check": "class_skills_count:sylvan_ranger",
         "passed": true,
         "severity": "error",
-        "detail": "3 skills cadastradas (mínimo 3)"
+        "detail": "4 skills cadastradas (esperado 4)"
+      },
+      {
+        "check": "class_passive:sylvan_ranger",
+        "passed": true,
+        "severity": "error",
+        "detail": "Uma passiva, com um valor por grau"
       },
       {
         "check": "class_weapon:rune_gunblade",
@@ -548,7 +2300,13 @@
         "check": "class_skills_count:rune_gunblade",
         "passed": true,
         "severity": "error",
-        "detail": "3 skills cadastradas (mínimo 3)"
+        "detail": "4 skills cadastradas (esperado 4)"
+      },
+      {
+        "check": "class_passive:rune_gunblade",
+        "passed": true,
+        "severity": "error",
+        "detail": "Uma passiva, com um valor por grau"
       },
       {
         "check": "skill_class_valid:sk_twisting_slash",
@@ -564,6 +2322,12 @@
       },
       {
         "check": "skill_class_valid:sk_aether_bastion",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=blade_vanguard"
+      },
+      {
+        "check": "skill_class_valid:sk_valen_rift",
         "passed": true,
         "severity": "error",
         "detail": "class_id=blade_vanguard"
@@ -587,6 +2351,12 @@
         "detail": "class_id=aether_arcanist"
       },
       {
+        "check": "skill_class_valid:sk_star_chain",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=aether_arcanist"
+      },
+      {
         "check": "skill_class_valid:sk_triple_shot",
         "passed": true,
         "severity": "error",
@@ -600,6 +2370,12 @@
       },
       {
         "check": "skill_class_valid:sk_sylvara_hymn",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=sylvan_ranger"
+      },
+      {
+        "check": "skill_class_valid:sk_arrow_rain",
         "passed": true,
         "severity": "error",
         "detail": "class_id=sylvan_ranger"
@@ -623,10 +2399,16 @@
         "detail": "class_id=rune_gunblade"
       },
       {
+        "check": "skill_class_valid:sk_pressure_bomb",
+        "passed": true,
+        "severity": "error",
+        "detail": "class_id=rune_gunblade"
+      },
+      {
         "check": "gear_skill_links",
         "passed": true,
         "severity": "error",
-        "detail": "20 itens únicos e conjuntos mudam uma skill da própria classe"
+        "detail": "40 itens únicos e conjuntos mudam uma skill da própria classe"
       },
       {
         "check": "monster_typical_slots",
@@ -650,7 +2432,7 @@
         "check": "economy_xp_monotonic",
         "passed": true,
         "severity": "error",
-        "detail": "Curva estritamente crescente com 50 níveis"
+        "detail": "Curva estritamente crescente com 110 níveis"
       },
       {
         "check": "progression_skill_milestones",
@@ -695,6 +2477,30 @@
         "detail": "monstro=goblin_scavenger"
       },
       {
+        "check": "spawn_monster_valid:valen_bastion:siege_breaker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=siege_breaker"
+      },
+      {
+        "check": "spawn_monster_valid:valen_bastion:iron_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=iron_beetle"
+      },
+      {
+        "check": "needs_quest:valen_bastion:siege_breaker",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_05_lost_tower"
+      },
+      {
+        "check": "needs_quest:valen_bastion:iron_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_12_buried_gears"
+      },
+      {
         "check": "spawn_monster_valid:sylvara_canopy:sylvan_stalker",
         "passed": true,
         "severity": "error",
@@ -707,6 +2513,30 @@
         "detail": "monstro=corrupted_treant"
       },
       {
+        "check": "spawn_monster_valid:sylvara_canopy:drowned_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=drowned_archer"
+      },
+      {
+        "check": "spawn_monster_valid:sylvara_canopy:scout_drone",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=scout_drone"
+      },
+      {
+        "check": "needs_quest:sylvara_canopy:drowned_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_05_lost_tower"
+      },
+      {
+        "check": "needs_quest:sylvara_canopy:scout_drone",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_11_thirteenth_bell"
+      },
+      {
         "check": "spawn_monster_valid:frostspire_citadel:frost_lancer",
         "passed": true,
         "severity": "error",
@@ -717,6 +2547,30 @@
         "passed": true,
         "severity": "error",
         "detail": "monstro=crystal_golem"
+      },
+      {
+        "check": "spawn_monster_valid:frostspire_citadel:thawed_soldier",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=thawed_soldier"
+      },
+      {
+        "check": "summon_valid:frostspire_citadel:boss_alaric_thaw_prince",
+        "passed": true,
+        "severity": "error",
+        "detail": "chefe=boss_alaric_thaw_prince, missão=q_main_10_promised_spring"
+      },
+      {
+        "check": "needs_quest:frostspire_citadel:thawed_soldier",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_05_lost_tower"
+      },
+      {
+        "check": "needs_quest:frostspire_citadel:lost_tower",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_04_frozen_wings"
       },
       {
         "check": "spawn_monster_valid:crypt_of_embers:ember_skeleton",
@@ -755,16 +2609,316 @@
         "detail": "monstro=clockwork_sentry"
       },
       {
+        "check": "spawn_monster_valid:lost_tower:royal_guard",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=royal_guard"
+      },
+      {
         "check": "spawn_monster_valid:lost_tower:frost_lancer",
         "passed": true,
         "severity": "error",
         "detail": "monstro=frost_lancer"
       },
       {
+        "check": "spawn_monster_valid:lost_tower:black_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=black_sentinel"
+      },
+      {
         "check": "spawn_monster_valid:lost_tower:boss_hiberna_winter_regent",
         "passed": true,
         "severity": "error",
         "detail": "monstro=boss_hiberna_winter_regent"
+      },
+      {
+        "check": "needs_quest:lost_tower:royal_guard",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_05_lost_tower"
+      },
+      {
+        "check": "needs_quest:lost_tower:black_sentinel",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_10_promised_spring"
+      },
+      {
+        "check": "needs_quest:lost_tower:tomorrow_ruins",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_15_door_of_tomorrow"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:slag_beetle",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slag_beetle"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:slag_smith",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=slag_smith"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:glass_stalker",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=glass_stalker"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:wire_gardener",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=wire_gardener"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:hour_shade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=hour_shade"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:archive_trilobite",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=archive_trilobite"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:boss_hand_hours",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_hours"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:boss_hand_minutes",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_minutes"
+      },
+      {
+        "check": "spawn_monster_valid:tomorrow_ruins:boss_hand_seconds",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_hand_seconds"
+      },
+      {
+        "check": "summon_valid:tomorrow_ruins:boss_meridian",
+        "passed": true,
+        "severity": "error",
+        "detail": "chefe=boss_meridian, missão=q_main_20_last_hour"
+      },
+      {
+        "check": "needs_quest:tomorrow_ruins:ysmerel_realm",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_21_emissary"
+      },
+      {
+        "check": "skirmish_valid:tomorrow_ruins:skm_north_gate",
+        "passed": true,
+        "severity": "error",
+        "detail": "inimigos=['black_sentinel', 'scout_drone'], capitão=black_sentinel"
+      },
+      {
+        "check": "skirmish_valid:tomorrow_ruins:skm_foundry",
+        "passed": true,
+        "severity": "error",
+        "detail": "inimigos=['slag_beetle', 'iron_beetle', 'black_sentinel'], capitão=slag_smith"
+      },
+      {
+        "check": "skirmish_valid:tomorrow_ruins:skm_garden",
+        "passed": true,
+        "severity": "error",
+        "detail": "inimigos=['glass_stalker', 'scout_drone'], capitão=wire_gardener"
+      },
+      {
+        "check": "skirmish_valid:tomorrow_ruins:skm_archive",
+        "passed": true,
+        "severity": "error",
+        "detail": "inimigos=['hour_shade', 'black_sentinel'], capitão=archive_trilobite"
+      },
+      {
+        "check": "escort_valid:tomorrow_ruins:esc_dew_road",
+        "passed": true,
+        "severity": "error",
+        "detail": "13 pontos e 3 emboscadas"
+      },
+      {
+        "check": "npc_gate:tomorrow_ruins:npc_ilvane_vesper",
+        "passed": true,
+        "severity": "error",
+        "detail": "missões=['q_main_20_last_hour', 'q_main_21_emissary']"
+      },
+      {
+        "check": "npc_gate:tomorrow_ruins:npc_archkeeper_tamiel",
+        "passed": true,
+        "severity": "error",
+        "detail": "missões=['q_main_20_last_hour']"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:dusk_blade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_blade"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:dusk_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_archer"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:dusk_weaver",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_weaver"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:gloom_hound",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=gloom_hound"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:rot_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=rot_treant"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:moon_wisp",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=moon_wisp"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:boss_othrael",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_othrael"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:gloom_hound",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=gloom_hound"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:dusk_blade",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_blade"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:dusk_archer",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=dusk_archer"
+      },
+      {
+        "check": "spawn_monster_valid:ysmerel_realm:rot_treant",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=rot_treant"
+      },
+      {
+        "check": "needs_quest:ysmerel_realm:ithravel_castle",
+        "passed": true,
+        "severity": "error",
+        "detail": "missão=q_main_25_borrowed_light"
+      },
+      {
+        "check": "escort_valid:ysmerel_realm:esc_other_shore",
+        "passed": true,
+        "severity": "error",
+        "detail": "7 pontos e 2 emboscadas"
+      },
+      {
+        "check": "npc_gate:ysmerel_realm:npc_ilvane_home",
+        "passed": true,
+        "severity": "error",
+        "detail": "missões=['q_main_22_other_shore']"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:fallen_knight",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=fallen_knight"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:mirror_maiden",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=mirror_maiden"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:living_statue",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=living_statue"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:boss_castellan",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_castellan"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:boss_naevra",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=boss_naevra"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:gloom_hound",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=gloom_hound"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:mirror_maiden",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=mirror_maiden"
+      },
+      {
+        "check": "spawn_monster_valid:ithravel_castle:fallen_knight",
+        "passed": true,
+        "severity": "error",
+        "detail": "monstro=fallen_knight"
+      },
+      {
+        "check": "skirmish_grades",
+        "passed": true,
+        "severity": "error",
+        "detail": "4 dificuldades de combate"
+      },
+      {
+        "check": "echo_places",
+        "passed": true,
+        "severity": "error",
+        "detail": "Ecos em ['crypt_of_embers', 'ithravel_castle', 'lost_tower']"
+      },
+      {
+        "check": "hour_shop_offers",
+        "passed": true,
+        "severity": "error",
+        "detail": "8 trocas por Fragmentos de Hora"
+      },
+      {
+        "check": "dew_shop_offers",
+        "passed": true,
+        "severity": "error",
+        "detail": "8 trocas por Gotas do Orvalho"
+      },
+      {
+        "check": "quest_targets_on_maps",
+        "passed": true,
+        "severity": "error",
+        "detail": "Todo alvo de missão aparece em um mapa"
       }
     ]
   }

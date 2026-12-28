@@ -5,7 +5,7 @@ const GLOW := Color("#7fe0ff")
 ## Deita uma argola no plano do chão.
 const FLAT := Basis(Vector3.RIGHT, Vector3.BACK, Vector3.DOWN)
 
-static var _meshes: Dictionary[String, ArrayMesh] = {}
+var _meshes := MeshKit.shelf("sentry")
 
 var _key := Node3D.new()
 var _saw: MeshInstance3D
@@ -63,7 +63,7 @@ func die() -> float:
 	return super()
 
 
-static func _make_meshes() -> void:
+func _make_meshes() -> void:
 	var shaft := MeshKit.begin()
 	MeshKit.tube(shaft, [Vector3(0, -0.9, 0), Vector3(0, 0.92, 0)], [0.026, 0.026], 7)
 	MeshKit.lathe(shaft, [Vector2(0.0, -0.98), Vector2(0.05, -0.92), Vector2(0.03, -0.84)], 8)

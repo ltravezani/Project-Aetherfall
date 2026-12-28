@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bt5p5xil5f7ui"
+path="res://.godot/imported/pilar_seiva.efkefc-15ea061c3628cc698bd5d960053e6245.res"
+
+[deps]
+
+source_file="res://assets/effects/pilar_seiva.efkefc"
+dest_files=["res://.godot/imported/pilar_seiva.efkefc-15ea061c3628cc698bd5d960053e6245.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

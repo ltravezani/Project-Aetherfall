@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_lamp_mesh.res" id="1_dlpx3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3lhcu"]
+size = Vector3(0.5, 3, 0.5)
+
+[node name="YsmLamp" type="Node3D" unique_id=1639314451]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1486892787]
+visibility_range_end = 75.0
+mesh = ExtResource("1_dlpx3")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=118676694]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1926073992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_3lhcu")

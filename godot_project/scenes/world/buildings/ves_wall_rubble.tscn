@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ves_wall_rubble_mesh.res" id="1_k100i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_w6nqa"]
+size = Vector3(8.2, 2.4, 2.8)
+
+[node name="VesWallRubble" type="Node3D" unique_id=1647488949]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=23813104]
+mesh = ExtResource("1_k100i")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1342191046]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=767416539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_w6nqa")

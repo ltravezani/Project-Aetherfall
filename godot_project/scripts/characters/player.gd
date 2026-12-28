@@ -45,6 +45,10 @@ var auto_direction := Vector3.ZERO
 var mount: Mount
 ## Os lugares fechados não deixam montar.
 var can_ride := true
+## Animação que toma o lugar do repouso, como a dança nos passatempos; vazia, vale a da classe.
+var pose := &""
+## O motivo dito a quem tenta montar com "can_ride" falso.
+var ride_block := "Aqui dentro não dá para montar"
 
 var _dash_left := 0.0
 var _protected_left := 0.0
@@ -55,11 +59,15 @@ var _action_left := 0.0
 var _action_duration := 0.0
 var _action_move_factor := 1.0
 var _action_yaw := 0.0
+## O golpe de volta é a mesma animação tocada do fim para o começo.
+var _action_backwards := false
 var _spin_speed := 0.0
 var _leap_left := 0.0
 var _leap_velocity := Vector3.ZERO
 var _leap_gravity := 0.0
 var _is_dead := false
+## Raízes que o prendem no lugar, se houver.
+var held_by: RootGrab
 var _walked := 0.0
 var _legs: RunLegs
 var _ride_pose: RidePose
@@ -81,9 +89,16 @@ func _ready() -> void:
 	_legs = RunLegs.add_to(character)
 	_ride_pose = RidePose.add_to(character)
 	HIDDEN_LOOK.set_shader_parameter("gap", HIDDEN_GAP)
-	health.damaged.connect(func(_amount: int, _critical: bool, _source: Node3D) -> void: dismount())
+	health.damaged.connect(_on_damaged)
 	for mesh: MeshInstance3D in character.skeleton.find_children("*", "MeshInstance3D", true, false):
 		mesh.material_overlay = HIDDEN_LOOK
+
+
+func _on_damaged(amount: int, _critical: bool, _source: Node3D) -> void:
+	dismount()
+	if amount > health.maximum * Hud.HURT_FROM:
+		character.set_flash(0.3)
+		create_tween().tween_callback(character.set_flash.bind(0.0)).set_delay(0.08)
 
 
 ## Solta o contorno antes de as malhas serem apagadas.
@@ -101,6 +116,8 @@ func _physics_process(delta: float) -> void:
 	_leap_left = maxf(0.0, _leap_left - delta)
 
 	var direction := _get_move_direction()
+	if held_by != null:
+		direction = Vector3.ZERO
 	if input_enabled and not is_typing and Input.is_action_just_pressed("dash"):
 		try_dash(direction)
 
@@ -170,10 +187,12 @@ func ride() -> bool:
 	if mount != null or _is_dead:
 		return mount != null
 	var problem := ""
+	if held_by != null:
+		return false
 	if Inventory.mount == "":
-		problem = "Você ainda não tem montaria. O Toren, no estábulo do Bastião, vende"
+		problem = "Você ainda não tem montaria. O Toren vende, no estábulo do Bastião"
 	elif not can_ride:
-		problem = "Aqui dentro não dá para montar"
+		problem = ride_block
 	elif not combat.is_calm(RIDE_CALM):
 		problem = "Espere a luta acabar para montar"
 	if problem != "":
@@ -230,6 +249,10 @@ func _update_mount(delta: float) -> void:
 func try_dash(direction: Vector3) -> bool:
 	if dash_cooldown_left > 0.0 or _is_dead or _leap_left > 0.0:
 		return false
+	if held_by != null:
+		dash_cooldown_left = 0.35
+		held_by.struggle()
+		return false
 	dismount()
 	_action_left = 0.0
 	_dash_direction = direction.normalized() if direction != Vector3.ZERO else -model.global_basis.z
@@ -242,13 +265,14 @@ func try_dash(direction: Vector3) -> bool:
 
 
 ## Toca a animação de um golpe por "duration" segundos, virado para "yaw".
-func play_action(animation: StringName, duration: float, move_factor: float, yaw: float) -> void:
+func play_action(animation: StringName, duration: float, move_factor: float, yaw: float, backwards := false) -> void:
 	dismount()
 	_action = animation
 	_action_left = duration
 	_action_duration = duration
 	_action_move_factor = move_factor
 	_action_yaw = yaw
+	_action_backwards = backwards
 	_spin_speed = 0.0
 	character.animation_player.stop(true)
 
@@ -260,6 +284,8 @@ func spin(duration: float, turns: int) -> void:
 
 ## Salta "offset" metros na horizontal em "duration" segundos.
 func leap(offset: Vector3, duration: float, height := 1.6, animation := &"Jump") -> void:
+	if held_by != null:
+		held_by.release()
 	_leap_left = duration
 	_leap_velocity = offset / duration
 	_leap_gravity = 8.0 * height / (duration * duration)
@@ -323,7 +349,10 @@ func _update_animation() -> void:
 		return
 	if _action_left > 0.0 and not is_invulnerable:
 		var length := character.animation_player.get_animation(_action).length
-		character.play(_action, 1.0 if _action == &"Jump" else length / _action_duration)
+		if _action_backwards:
+			character.animation_player.play(_action, CharacterModel.BLEND_TIME, -length / _action_duration, true)
+		else:
+			character.play(_action, 1.0 if _action == &"Jump" else length / _action_duration)
 		return
 	if is_invulnerable:
 		var roll := character.animation_player.get_animation("Roll")
@@ -337,7 +366,7 @@ func _update_animation() -> void:
 		if not was_running and _legs.is_running():
 			character.animation_player.seek(_legs.phase)
 	else:
-		character.play(combat.stance())
+		character.play(pose if pose != &"" else combat.stance())
 
 
 ## O alvo é o dono da área interativa mais próxima.

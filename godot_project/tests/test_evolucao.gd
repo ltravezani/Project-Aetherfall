@@ -31,6 +31,10 @@ func _ready() -> void:
 			await _test_skills(player_class["id"])
 	PlayerSession.class_id = "blade_vanguard"
 	PlayerSession.reset()
+	# Alguns moradores só chegam depois de uma missão: aqui estão todos.
+	for person: Dictionary in GameDatabase.village_life.get(map_id, {}).get("villagers", []):
+		if person.get("needs_quest", "") != "" and not person["needs_quest"] in QuestLog.completed:
+			QuestLog.completed.append(person["needs_quest"])
 	await _load_map(map_id)
 	if is_full:
 		await _test_screens()
@@ -50,7 +54,7 @@ func _load_map(map_id: String) -> void:
 func _test_rules() -> void:
 	HeroProgress.reset()
 	_check(HeroProgress.free_attributes(1) == 0 and HeroProgress.free_attributes(10) == 27, "3 pontos de atributo por nível a partir do 2")
-	_check(HeroProgress.free_attributes(60) == HeroProgress.free_attributes(50), "os pontos param no nível 50")
+	_check(HeroProgress.free_attributes(60) > HeroProgress.free_attributes(50) and HeroProgress.free_attributes(120) == HeroProgress.free_attributes(110), "os pontos seguem até o nível 110 e param ali")
 	_check(not HeroProgress.add_attributes({"str": 19}, 10) and not HeroProgress.add_attributes({"str": 18, "vit": 10}, 10), "limites por atributo e de total são respeitados")
 	_check(HeroProgress.add_attributes({"str": 10, "vit": 5}, 10) and HeroProgress.free_attributes(10) == 12, "aplicar gasta os pontos")
 	var bonus := HeroProgress.bonus()
@@ -60,8 +64,10 @@ func _test_rules() -> void:
 	_check(HeroProgress.reset_group("attributes", 10) and Inventory.gold == 1000, "refazer é grátis até o nível 10")
 	_check(HeroProgress.reset_group("skills", 11) and Inventory.gold == 560 and HeroProgress.rank("sk_twisting_slash") == 1, "depois custa ouro")
 	var slime := GameDatabase.get_monster_by_id("slime_aether")
+	PlayerSession.level = 10
 	for i in 100:
 		HeroProgress.record_kill(slime)
+	PlayerSession.level = 1
 	_check(HeroProgress.bestiary_level("slime_aether") == 0 and HeroProgress.weapon_level() == 0 and HeroProgress.free_mastery_points(1) == 0, "derrotar monstros não dá pontos de maestria")
 	_check(HeroProgress.free_mastery_points(10) == 5, "1 ponto de maestria a cada 2 níveis")
 	_check(HeroProgress.raise_mastery("weapon", 10) and HeroProgress.raise_mastery("slime_aether", 10) and HeroProgress.free_mastery_points(10) == 3, "o ponto vai para a arma ou para uma espécie")
@@ -69,7 +75,7 @@ func _test_rules() -> void:
 		HeroProgress.raise_mastery("slime_aether", 10)
 	_check(HeroProgress.bestiary_level("slime_aether") == 3 and HeroProgress.free_mastery_points(10) == 1 and not HeroProgress.raise_mastery("slime_aether", 10), "o bestiário para no grau III")
 	_check(not HeroProgress.raise_mastery("weapon", 2), "sem pontos, nada sobe")
-	_check(HeroProgress.active_title == "ttl_orchard" and HeroProgress.bonus()["gold"] > 0.0, "o primeiro título é conquistado e já vale")
+	_check(HeroProgress.worn_titles == (["ttl_orchard"] as Array[String]) and HeroProgress.bonus()["gold"] > 0.0, "o primeiro título é conquistado e já vale")
 	_check(not HeroProgress.swear("oath_wall", 19) and HeroProgress.swear("oath_wall", 20) and not HeroProgress.swear("oath_execution", 20), "juramento no nível 20, um só")
 	var offer := HeroProgress.offer_contract(5)
 	HeroProgress.accept_contract()
@@ -81,7 +87,7 @@ func _test_rules() -> void:
 	var saved: Dictionary = JSON.parse_string(JSON.stringify(HeroProgress.to_data()))
 	var before := HeroProgress.bonus()
 	HeroProgress.from_data(saved)
-	_check(HeroProgress.bonus() == before and HeroProgress.rank("sk_valen_leap") == 2 and HeroProgress.active_title == "ttl_orchard", "a evolução volta igual do arquivo salvo")
+	_check(HeroProgress.bonus() == before and HeroProgress.rank("sk_valen_leap") == 2 and HeroProgress.worn_titles == (["ttl_orchard"] as Array[String]), "a evolução volta igual do arquivo salvo")
 	HeroProgress.from_data({})
 	_check(HeroProgress.titles.is_empty() and HeroProgress.free_attributes(5) == 12, "partida antiga, sem evolução, abre e ganha os pontos do nível")
 	HeroProgress.reset()
@@ -97,7 +103,7 @@ func _test_skills(class_id: String) -> void:
 	for skill in combat.skills:
 		HeroProgress.ranks[skill["id"]] = 5
 	HeroProgress.changed.emit()
-	_check(range(3).all(func(i: int) -> bool: return combat.skills[i]["has_milestone"] and combat.skills[i]["power_ratio"] >= weak[i]), "%s: nível 5 libera os marcos" % class_id)
+	_check(range(4).all(func(i: int) -> bool: return combat.skills[i]["has_milestone"] and combat.skills[i]["power_ratio"] >= weak[i]), "%s: nível 5 libera os marcos" % class_id)
 	_world.player.global_position = _world.ground_point([0, 0, 40]) + Vector3.UP * 0.2
 	await _seconds(0.2)
 	for i in combat.skills.size():

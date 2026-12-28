@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/rui_column_mesh.res" id="1_vqam1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qhywt"]
+size = Vector3(1.4, 2.8, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mb1mx"]
+size = Vector3(3, 1, 1.6)
+
+[node name="RuiColumn" type="Node3D" unique_id=958953663]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1674571943]
+visibility_range_end = 80.0
+mesh = ExtResource("1_vqam1")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=631786787]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=528223401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("BoxShape3D_qhywt")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=2094986893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0.4, 0.8)
+shape = SubResource("BoxShape3D_mb1mx")

@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/monsters/hour_visual.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/character_model.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/characters/quaternius/female_ranger.gltf" id="3"]
+[ext_resource type="PackedScene" path="res://assets/characters/quaternius/animations_ual1.glb" id="5"]
+[ext_resource type="PackedScene" path="res://assets/characters/quaternius/female_head_hood.gltf" id="10"]
+
+[node name="HourShadeVisual" type="Node3D"]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+script = ExtResource("1")
+kind = "shade"
+attack_animation = "Spell_Simple_Shoot"
+
+[node name="Character" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+script = ExtResource("2")
+outfit = ExtResource("3")
+parts = Array[PackedScene]([ExtResource("10")])
+animation_source = ExtResource("5")
+outfit_tint = Color(0.32, 0.36, 0.66, 1)
+parts_tint = Color(0.6, 0.7, 1.1, 1)
+glow_color = Color(0.56, 0.72, 1, 1)
+glow = 0.08

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://jfv4dvskchpw"
+path="res://.godot/imported/raio_noite.efkefc-bd2b333e3fecd541913307b0110a98ff.res"
+
+[deps]
+
+source_file="res://assets/effects/raio_noite.efkefc"
+dest_files=["res://.godot/imported/raio_noite.efkefc-bd2b333e3fecd541913307b0110a98ff.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

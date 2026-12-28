@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bramfune8se0k"
+path="res://.godot/imported/pilar_ouro.efkefc-db37aab4b5b702210d8a2a6ad796070d.res"
+
+[deps]
+
+source_file="res://assets/effects/pilar_ouro.efkefc"
+dest_files=["res://.godot/imported/pilar_ouro.efkefc-db37aab4b5b702210d8a2a6ad796070d.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

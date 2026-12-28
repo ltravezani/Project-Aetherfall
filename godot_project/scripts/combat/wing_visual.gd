@@ -27,6 +27,42 @@ const STYLES := {
 	"wing_clockwork_dawn": {"metallic": 0.6, "gear": Color("#7fe3ff"), "layers": [
 		[8, 72.0, -52.0, 1.5, 0.9, 0.17, Color("#7a5420"), Color("#f3d58a"), 0.1, 0.0],
 		[7, 62.0, -42.0, 0.85, 0.5, 0.12, Color("#2b7f95"), Color("#7fe3ff"), 0.9, 0.035]]},
+	"wing_black_watch": {"metallic": 0.65, "gear": Color("#c98a35"), "layers": [
+		[8, 70.0, -54.0, 1.4, 0.8, 0.16, Color("#1c1a22"), Color("#5a5668"), 0.0, 0.0],
+		[6, 58.0, -40.0, 0.78, 0.5, 0.14, Color("#8a4a1c"), Color("#ff9a3a"), 0.7, 0.035]]},
+	"wing_vesper_banner": {"metallic": 0.1, "layers": [
+		[5, 72.0, 8.0, 1.55, 1.2, 0.34, Color("#4a1428"), Color("#c0466a"), 0.1, 0.0],
+		[4, -10.0, -60.0, 1.1, 0.8, 0.3, Color("#38101f"), Color("#96305a"), 0.1, 0.0],
+		[8, 70.0, -56.0, 0.72, 0.44, 0.1, Color("#b98a3a"), Color("#ffd9a0"), 0.5, 0.04]]},
+	"wing_glass_choir": {"metallic": 0.35, "layers": [
+		[6, 80.0, -6.0, 1.65, 1.1, 0.18, Color("#5a8ac0"), Color("#e6f6ff"), 0.55, 0.0],
+		[6, 68.0, -24.0, 1.1, 0.7, 0.14, Color("#8a5ad8"), Color("#e0c6ff"), 0.85, 0.035],
+		[5, -20.0, -68.0, 0.95, 0.7, 0.15, Color("#3f6aa8"), Color("#bfe6ff"), 0.6, 0.01]]},
+	"wing_sunless_moth": {"metallic": 0.0, "layers": [
+		[4, 58.0, 10.0, 1.45, 1.3, 0.46, Color("#1c1828"), Color("#6a5a8c"), 0.15, 0.0],
+		[3, -14.0, -50.0, 1.05, 0.9, 0.42, Color("#241c32"), Color("#8a6ac0"), 0.35, 0.03],
+		[4, 50.0, -36.0, 0.7, 0.55, 0.2, Color("#c9a2ff"), Color("#f4e6ff"), 0.9, 0.05]]},
+	"wing_noon_gears": {"metallic": 0.7, "gear": Color("#ffe6a0"), "layers": [
+		[12, 84.0, -72.0, 1.5, 1.0, 0.09, Color("#8a6424"), Color("#ffe08a"), 0.45, 0.0],
+		[8, 76.0, -60.0, 0.95, 0.62, 0.15, Color("#3a2c4a"), Color("#7a6a9a"), 0.05, 0.03],
+		[6, 64.0, -48.0, 0.56, 0.4, 0.1, Color("#e8c060"), Color("#fff4c8"), 1.0, 0.06]]},
+	# Capítulo 4: Ysmerel.
+	"wing_dawn_feathers": {"metallic": 0.05, "layers": [
+		[10, 80.0, -50.0, 1.7, 0.95, 0.21, Color("#e07a5a"), Color("#fff0cc"), 0.35, 0.0],
+		[8, 70.0, -40.0, 1.08, 0.62, 0.18, Color("#f0a45c"), Color("#ffe6a4"), 0.6, 0.03],
+		[6, 60.0, -30.0, 0.6, 0.42, 0.15, Color("#ffd98a"), Color("#fffaf0"), 0.9, 0.055]]},
+	"wing_moon_veil": {"metallic": 0.1, "layers": [
+		[5, 78.0, 14.0, 1.7, 1.35, 0.32, Color("#2c2a6e"), Color("#a9c4ff"), 0.45, 0.0],
+		[4, -2.0, -62.0, 1.35, 1.05, 0.3, Color("#3c3486"), Color("#c9b8ff"), 0.45, 0.02],
+		[7, 74.0, -50.0, 0.8, 0.5, 0.09, Color("#cfe0ff"), Color("#ffffff"), 1.0, 0.05]]},
+	"wing_living_leaf": {"metallic": 0.0, "layers": [
+		[4, 70.0, 16.0, 1.5, 1.35, 0.44, Color("#2c6a3a"), Color("#9ade72"), 0.15, 0.0],
+		[3, -12.0, -54.0, 1.15, 0.95, 0.4, Color("#245a34"), Color("#7ccf68"), 0.15, 0.03],
+		[5, 62.0, -40.0, 0.66, 0.46, 0.17, Color("#f0a6c0"), Color("#fff2f6"), 0.5, 0.055]]},
+	"wing_brass_dragonfly": {"metallic": 0.45, "gear": Color("#dcb264"), "layers": [
+		[2, 34.0, 20.0, 1.85, 1.8, 0.3, Color("#4a8a7a"), Color("#c8fff0"), 0.5, 0.0],
+		[2, -12.0, -28.0, 1.55, 1.45, 0.32, Color("#3c7a8a"), Color("#b0f0ff"), 0.5, 0.02],
+		[4, 36.0, -30.0, 0.95, 0.8, 0.05, Color("#a8702c"), Color("#f0c878"), 0.3, 0.05]]},
 }
 
 var item_id := ""

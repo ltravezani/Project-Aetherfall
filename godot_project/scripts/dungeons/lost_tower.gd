@@ -7,8 +7,8 @@ const ABYSS := preload("res://assets/shaders/abyss.gdshader")
 const DOOR := preload("res://assets/shaders/ember_door.gdshader")
 const CRACK := preload("res://assets/shaders/ember_crack.gdshader")
 const ICE := Color("#7fd4ff")
-const PALE := Color(0.62, 0.7, 0.86)
-const DEEP := Color(0.5, 0.58, 0.78)
+const PALE := Color(0.66, 0.66, 0.9)
+const DEEP := Color(0.54, 0.52, 0.84)
 const WARM := Color(0.74, 0.7, 0.72)
 const ARENA := Vector3(0, 0, -98)
 const HALL := Vector3(0, 0, 10)
@@ -22,6 +22,8 @@ const LEVERS := {
 	"tower_lever_gallery": [Vector3(-52, 0, -66), 0.0, "Contrapeso da galeria"],
 }
 const AMBUSH := 3
+## Em um eco, cada contrapeso solto vale tantas derrotas.
+const ECHO_LEVER := 3
 
 var boss: HibernaBoss
 var braziers: Array[WinterBrazier] = []
@@ -41,14 +43,20 @@ func _init() -> void:
 	music = "tower"
 	spawn_point = SPAWN_POINT
 	flame_color = Color("#8fdcff")
+	echo_flame = Color("#ffb45c")
 
 
 func _build_world() -> void:
 	# Sempre a mesma Torre, a cada visita.
 	_rng.seed = 12
 	_flame_material = MonsterVisual.ethereal(Color("#1f66e0"), Color("#8fdcff"), 1.3)
-	builder.wall_tint = Color(0.56, 0.64, 0.82)
-	builder.wall_back = Color(0.24, 0.3, 0.44)
+	if Echoes.is_running():
+		# Na lembrança a Torre ainda é quente: fogo cor de latão em vez de gelo.
+		flame_color = echo_flame
+		own_light = 0.25
+		_flame_material = MonsterVisual.ethereal(Color("#d9671a"), Color("#ffe2a0"), 1.4)
+	builder.wall_tint = Color(0.6, 0.58, 0.88)
+	builder.wall_back = Color(0.28, 0.23, 0.48)
 	builder.add_circle(Vector2(0, 104), 19.0, WARM)
 	builder.add_room(Vector2(-8, 30), Vector2(8, 90), PALE)
 	builder.add_circle(Vector2(HALL.x, HALL.z), 27.0, PALE)
@@ -77,6 +85,7 @@ func _build_world() -> void:
 	_add_door()
 	# Uma patrulha guarda o Grande Mostrador.
 	_add_patrol("clockwork_sentry", HALL, 17.0, 4)
+	_add_echoes({"light": Color(1.0, 0.72, 0.5), "energy": 0.62, "fog": Color(0.42, 0.2, 0.12), "density": 0.01})
 
 
 ## Corredores, salões redondos, alavancas e a frente dos baús ficam livres.
@@ -90,9 +99,13 @@ func is_passage(point: Vector2) -> bool:
 			or absf(point.x - 63.0) < 6.0 and point.y < -10.0 and point.y > -46.0 or point.distance_to(Vector2(63, -62)) < 6.0
 
 
-func _add_spawner(zone: Dictionary) -> void:
-	super(zone)
-	spawners[zone["monster_id"]].accepts = _is_spawn_point
+func _add_spawner(zone: Dictionary) -> MonsterSpawner:
+	var spawner := super(zone)
+	spawner.accepts = _is_spawn_point
+	if Echoes.is_running():
+		spawner.level = PlayerSession.echo["level"]
+		spawner.more_elites = Echoes.value("elite_chance")
+	return spawner
 
 
 func _is_spawn_point(point: Vector3) -> bool:
@@ -117,7 +130,7 @@ func _process(delta: float) -> void:
 	_door_hint_left -= delta
 	if is_door_closed() and _door_hint_left <= 0.0 and player.global_position.distance_to(_door.global_position) < 5.0:
 		_door_hint_left = 5.0
-		hud.show_notice("O gelo não cede. Contrapesos soltos: %d de 3" % released.size())
+		hud.show_notice("Selo intacto. Faltam %d derrotas; cada contrapeso solto vale %d" % [maxi(0, int(echo_rules()["kills"]) - echo_kills), ECHO_LEVER] if Echoes.is_running() else "O gelo não cede. Contrapesos soltos: %d de 3" % released.size())
 	_until_tick -= delta
 	if _until_tick <= 0.0:
 		_until_tick = 1.0
@@ -435,14 +448,17 @@ func release(id: String) -> void:
 	hud.show_banner("Contrapeso solto: %d de 3" % released.size())
 	player.camera_rig.shake(0.25)
 	_ambush(lever)
-	if released.size() == LEVERS.size():
+	if Echoes.is_running():
+		_count_for_echo(ECHO_LEVER)
+	elif released.size() == LEVERS.size():
 		_open_door()
 
 
 func _ambush(lever: CryptObject) -> void:
 	for i in AMBUSH:
 		var way := (lever.basis.z).rotated(Vector3.UP, (i - 1) * 0.8)
-		var monster := MonsterSpawner.create("clockwork_sentry", lever.position + lever.basis.z * 8.0, 20.0)
+		var monster := MonsterSpawner.create("clockwork_sentry", lever.position + lever.basis.z * 8.0, 20.0, PlayerSession.echo.get("level", 0))
+		Echoes.prepare(monster)
 		monster.hunt(24.0)
 		monster.position = lever.position + way * 8.0 + Vector3.UP * 0.1
 		monster.died.connect(_on_ambusher_died)
@@ -521,6 +537,7 @@ func _add_door() -> void:
 	veil.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_door = _add_box(Vector3(0, 0, DOOR_Z), Vector3(16, 9, 0.8))
 	_door.name = "Selo"
+	_door.collision_layer |= DungeonBuilder.WALL_LAYER
 	_door.add_child(veil)
 	var ice := MeshKit.begin()
 	for i in 22:
@@ -534,6 +551,8 @@ func is_door_closed() -> bool:
 
 
 func _open_door() -> void:
+	if not is_door_closed():
+		return
 	_door.hide()
 	_door.collision_layer = 0
 	hud.show_banner("O relógio bate. O Salão da Regente se abriu")
@@ -552,7 +571,8 @@ func _on_monster_spawned(monster: Monster) -> void:
 	boss.disengaged.connect(func() -> void:
 		GameAudio.play_music(music)
 		hud.hide_boss()
-		weather.set_strong(false))
+		weather.set_strong(false)
+		_track_echo())
 	boss.phase_changed.connect(func(phase: int) -> void:
 		if phase == 2:
 			weather.set_strong(true)
@@ -569,6 +589,8 @@ func _on_boss_died(_monster: Monster) -> void:
 	else:
 		hud.show_banner("Hiberna foi derrotada\nO Corcel do Inverno agora segue você")
 		Inventory.add_mount(PRIZE_MOUNT)
+	if Echoes.is_running():
+		_finish_echo("boss_hiberna_winter_regent", ARENA + Vector3(0, 0, 9), ARENA + Vector3(-9, 0, 13))
 	# Atalho de volta, para não atravessar a Torre inteira.
 	if not has_node("Atalho"):
 		_add_portal({"to_map": "frostspire_citadel", "label": "Voltar à Cidadela", "pos": [0, 0, -78]})

@@ -12,6 +12,10 @@ const TOWER_DOOR := Vector2(0, -252)
 const DOOR_GEARS := [[0.0, 5.2, 3.6, 20, 0.05], [-4.7, 7.6, 1.4, 12, -0.13], [4.7, 7.6, 1.4, 12, -0.13]]
 ## Os monstros não nascem em cima de quem conversa com um NPC.
 const NPC_CLEARANCE := 13.0
+const LAST_QUEST := "q_main_10_promised_spring"
+
+## Chama o chefe final do Capítulo 2.
+var horn: LakeHorn
 
 
 func _init() -> void:
@@ -28,6 +32,34 @@ func _build_world() -> void:
 	_add_cathedral()
 	_add_tower_door()
 	_add_machines()
+	for summon: Dictionary in map["summons"]:
+		horn = LakeHorn.create(self, summon)
+		add_child(horn)
+	if LAST_QUEST in QuestLog.completed:
+		_add_flowers()
+
+
+## A primavera que chega à margem do lago com o fim do Capítulo 2.
+func _add_flowers() -> void:
+	var stems := MeshKit.begin()
+	var petals := MeshKit.begin()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 17
+	for i in 150:
+		var way := Vector2.from_angle(rng.randf() * TAU) * (LAKE_RADIUS + rng.randf_range(3.5, 9.0))
+		var at := ground_point([LAKE.x + way.x, 0.0, LAKE.z + way.y])
+		if is_nan(at.y) or absf(at.y) > 1.5:
+			continue
+		var color: Color = [Color("#ff9ad5"), Color("#ffe27a"), Color("#c9a4ff"), Color("#ffffff")][rng.randi() % 4]
+		for k in 4:
+			var foot := at + Vector3(rng.randf_range(-0.6, 0.6), -0.03, rng.randf_range(-0.6, 0.6))
+			var tip := foot + Vector3(rng.randf_range(-0.07, 0.07), rng.randf_range(0.25, 0.5), rng.randf_range(-0.07, 0.07))
+			MeshKit.tube(stems, [foot, tip], [0.018, 0.012], 3)
+			MeshKit.lathe(petals, [Vector2(0.0, -0.03), Vector2(0.11, 0.04), Vector2(0.0, 0.02)], 5, color, tip)
+	MeshKit.instance(self, stems, MeshKit.matte(Color("#4fbf6a"), 0.1)).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var look := MeshKit.matte(Color.WHITE, 0.0)
+	look.vertex_color_use_as_albedo = true
+	MeshKit.instance(self, petals, look).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _add_lake() -> void:
@@ -75,7 +107,7 @@ func _add_cathedral() -> void:
 	for side: float in [-1.0, 1.0]:
 		MeshKit.tube(ice, [Vector3(side * 4.4, -0.3, -22), Vector3(side * 5.2, 6.0, -22), Vector3(side * 3.0, 11.0, -22), Vector3(0, 13.4, -22)], [0.8, 0.55, 0.4, 0.15], 6)
 		_add_pillar_body(root, Vector3(side * 4.6, 0, -22))
-	MeshKit.instance(root, stone, MeshKit.matte(Color("#5d6c86")))
+	MeshKit.instance(root, stone, Surface.create("tijolo", Color("#5d6c86")))
 	MeshKit.instance(root, ice, MeshKit.matte(Color("#6fa9d8"), 0.12))
 	MeshKit.instance(root, glow, MeshKit.matte(ICE, 0.75))
 	MeshKit.instance(root, brass, Steampunk.metal_material(Steampunk.BRASS))
@@ -113,7 +145,7 @@ func _add_tower_door() -> void:
 		var z := 12.6 + step * 1.05
 		var height := ground_point([TOWER_DOOR.x, 0.0, TOWER_DOOR.y + z]).y - root.position.y
 		MeshKit.box(steps, Transform3D(Basis(), Vector3(0, height - 0.42, z)), Vector3(9.6, 1.0, 1.05), Color.WHITE.darkened(0.42 * (step % 2)))
-	MeshKit.instance(root, stone, MeshKit.matte(Color("#55637d")))
+	MeshKit.instance(root, stone, Surface.create("tijolo", Color("#55637d")))
 	MeshKit.instance(root, steps, MapLook.stone_material(Color("#dbe6f7")))
 	MeshKit.instance(root, ice, MeshKit.matte(ICE, 0.45))
 	var body := StaticBody3D.new()
@@ -173,6 +205,8 @@ func _on_quest_completed(quest: Dictionary) -> void:
 	super(quest)
 	if quest["id"] == "q_main_04_frozen_wings":
 		hud.show_banner("Ao norte, a porta da Torre Perdida destravou")
+	elif quest["id"] == LAST_QUEST:
+		_add_flowers()
 
 
 func _is_spawn_point(point: Vector3) -> bool:
@@ -182,9 +216,10 @@ func _is_spawn_point(point: Vector3) -> bool:
 	return true
 
 
-func _add_spawner(zone: Dictionary) -> void:
-	super(zone)
-	spawners[zone["monster_id"]].accepts = _is_spawn_point
+func _add_spawner(zone: Dictionary) -> MonsterSpawner:
+	var spawner := super(zone)
+	spawner.accepts = _is_spawn_point
+	return spawner
 
 
 ## O lago congelado e a nave da catedral ficam abertos.

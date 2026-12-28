@@ -1,12 +1,14 @@
 class_name SteamFrame
 extends PanelContainer
-## Moldura dos menus: chapa escura com borda de latão, cantoneiras rebitadas e um emblema no alto.
+## Moldura dos menus: chapa escura com borda de metal violeta, cantoneiras rebitadas e um emblema no alto.
 
-const IRON := Color("#2a2422")
-const BRASS := Color("#b5813c")
-const BRASS_LIGHT := Color("#f0c674")
-const BRASS_DARK := Color("#5e3f1b")
-const PLATE := Color(0.066, 0.055, 0.053, 0.985)
+const IRON := Color("#231a3d")
+const BRASS := Color("#8a4f9e")
+const BRASS_LIGHT := Color("#ff9a5c")
+const BRASS_DARK := Color("#452a66")
+## Cor dos cristais: rebites e o que está sob o mouse ou o teclado.
+const CRYSTAL := Color("#14b9b5")
+const PLATE := Color(0.052, 0.034, 0.11, 0.985)
 
 ## Desenho de ItemIcon no emblema; vazio deixa a moldura sem ele.
 var emblem := "":
@@ -23,9 +25,9 @@ func _draw() -> void:
 	var area := Rect2(Vector2.ZERO, size)
 	draw_rect(area.grow(5.0), Color(0, 0, 0, 0.45))
 	draw_rect(area, PLATE)
-	# Luz quente que cai do alto da chapa.
+	# Luz magenta que cai do alto da chapa.
 	draw_polygon([Vector2(4, 4), Vector2(size.x - 4, 4), Vector2(size.x - 4, 130), Vector2(4, 130)],
-			[Color(0.32, 0.18, 0.08, 0.5), Color(0.32, 0.18, 0.08, 0.5), Color(0.32, 0.18, 0.08, 0.0), Color(0.32, 0.18, 0.08, 0.0)])
+			[Color(0.44, 0.16, 0.4, 0.5), Color(0.44, 0.16, 0.4, 0.5), Color(0.44, 0.16, 0.4, 0.0), Color(0.44, 0.16, 0.4, 0.0)])
 	draw_rect(area.grow(-1.0), IRON, false, 7.0)
 	bevel(self, area.grow(1.0), 2.0)
 	draw_rect(area.grow(-6.0), BRASS_DARK, false, 1.5)
@@ -45,7 +47,7 @@ func _draw() -> void:
 		gear(self, middle, 31.0, 14, BRASS_DARK)
 		gear(self, middle, 28.5, 14, BRASS)
 		draw_circle(middle, 22.0, BRASS_DARK, true, -1.0, true)
-		draw_circle(middle, 20.0, Color("#1a1413"), true, -1.0, true)
+		draw_circle(middle, 20.0, Color("#150e2a"), true, -1.0, true)
 		draw_arc(middle, 20.0, PI * 1.05, PI * 1.75, 16, BRASS_LIGHT, 1.5, true)
 		ItemIcon.draw_icon(self, emblem, middle, 0.66)
 
@@ -59,7 +61,7 @@ static func bevel(on: CanvasItem, area: Rect2, width := 2.0) -> void:
 
 static func rivet(on: CanvasItem, at: Vector2, radius: float) -> void:
 	on.draw_circle(at, radius + 1.0, BRASS_DARK, true, -1.0, true)
-	on.draw_circle(at, radius, BRASS_LIGHT.darkened(0.15), true, -1.0, true)
+	on.draw_circle(at, radius, CRYSTAL, true, -1.0, true)
 	on.draw_circle(at - Vector2.ONE * radius * 0.3, radius * 0.4, Color.WHITE, true, -1.0, true)
 
 

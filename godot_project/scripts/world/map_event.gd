@@ -60,6 +60,19 @@ func _ready() -> void:
 	add_child(trigger)
 	trigger.used.connect(start)
 	add_child(_gears)
+	_build_machine()
+	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_label.font_size = UiStyle.font_size(44)
+	_label.outline_size = 14
+	_label.pixel_size = 0.0075
+	_label.position.y = _label_height()
+	_label.visibility_range_end = 34.0
+	add_child(_label)
+	_map.player.combat.player_died.connect(cancel)
+	_set_state(State.RESTING if rest_left() > 0.0 else State.READY)
+
+
+func _build_machine() -> void:
 	match data["machine"]:
 		"siren":
 			_build_siren()
@@ -67,15 +80,19 @@ func _ready() -> void:
 			_build_organ()
 		"boiler":
 			_build_boiler()
-	_label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	_label.font_size = UiStyle.font_size(44)
-	_label.outline_size = 14
-	_label.pixel_size = 0.0075
-	_label.position.y = 4.1
-	_label.visibility_range_end = 34.0
-	add_child(_label)
-	_map.player.combat.player_died.connect(cancel)
-	_set_state(State.RESTING if rest_left() > 0.0 else State.READY)
+		"moon":
+			_build_moon()
+		"drum":
+			_build_drum()
+
+
+func _label_height() -> float:
+	return 4.1
+
+
+## Nome sobre o mecanismo.
+func _title() -> String:
+	return "Evento: %s" % data["name"]
 
 
 func rest_left() -> float:
@@ -99,7 +116,7 @@ func _set_state(next: State) -> void:
 
 func _update_label() -> void:
 	_label.modulate = UiStyle.GOLD if state != State.RESTING else UiStyle.DIM
-	_label.text = "Evento: %s" % data["name"]
+	_label.text = _title()
 	if state == State.RESTING:
 		_label.text += "\nVolta em %d min" % ceili(rest_left() / 60.0)
 
@@ -195,7 +212,6 @@ func _drop_chest(is_first: bool) -> void:
 	var at := _open_point(3.5, 3.5)
 	var prize_level := level()
 	chest = _map.add_chest("%s_chest" % data["id"], at, 0.0, func() -> Array[Dictionary]: return LootTable.event_reward(prize_level, is_first, data["kind"] == "giant"), false, true)
-	Steampunk.add_halo(chest, Vector3(0, 0.9, 0), Color("#ffc65c"), 3.0)
 	SkillFx.burst(self, at + Vector3.UP * 0.6, "star", Color("#ffd257"), 18, 1.4)
 	SkillFx.dust_ring(self, at, 1.4)
 
@@ -244,7 +260,7 @@ func _run_hold(delta: float, away: float) -> void:
 	var is_inside := away < HOLD_RADIUS
 	progress = clampf(progress + delta / HOLD_TIME * (1.0 if is_inside else -0.35), 0.0, 1.0)
 	(_zone.material_override as StandardMaterial3D).emission_energy_multiplier = 1.8 if is_inside else 0.5
-	_map.hud.track_event(data["name"] if is_inside else "Volte para perto da caldeira", progress)
+	_map.hud.track_event(data["name"] if is_inside else data.get("stay", "Volte para perto da caldeira"), progress)
 	if progress >= 1.0:
 		_win()
 		return
@@ -357,7 +373,7 @@ func _build_organ() -> void:
 	MeshKit.box(wood, Transform3D(Basis.IDENTITY, Vector3(0, 0.1, 0)), Vector3(1.7, 0.2, 1.0))
 	MeshKit.box(wood, Transform3D(Basis.IDENTITY, Vector3(0, 0.75, 0)), Vector3(1.45, 1.1, 0.8))
 	MeshKit.box(wood, Transform3D(Basis.IDENTITY, Vector3(0, 1.36, 0)), Vector3(1.62, 0.14, 0.94))
-	MeshKit.instance(trigger, wood, MeshKit.matte(Color("#4a2a22")))
+	MeshKit.instance(trigger, wood, Surface.wood(Color("#4a2a22")))
 	var pipes := MeshKit.begin()
 	for i in 7:
 		var tall := 1.35 - absf(i - 3) * 0.2
@@ -396,6 +412,43 @@ func _build_boiler() -> void:
 	MeshKit.box(fire, Transform3D(Basis.IDENTITY, Vector3(0, 0.82, 0.79)), Vector3(0.46, 0.3, 0.05))
 	MeshKit.lathe(fire, [Vector2(0, 0), Vector2(0.15, 0.0), Vector2(0.0, 0.03)], 12, Color.WHITE, Vector3(0, 1.72, 0.72))
 	MeshKit.instance(trigger, fire, _lamp)
+
+
+## Taça lunar: três raízes prateadas seguram uma bacia com a chama, sob um crescente.
+func _build_moon() -> void:
+	var stone := MeshKit.begin()
+	MeshKit.lathe(stone, [Vector2(1.0, 0.0), Vector2(1.0, 0.16), Vector2(0.78, 0.22), Vector2(0.78, 0.36), Vector2(0.0, 0.36)], 9)
+	MeshKit.instance(trigger, stone, ElfKit.stone())
+	var roots := MeshKit.begin()
+	for i in 3:
+		var way := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 3.0)
+		MeshKit.tube(roots, [way * 0.95 + Vector3.UP * 0.1, way * 0.5 + Vector3.UP * 0.7, way * 0.26 + Vector3.UP * 1.1, way * 0.62 + Vector3.UP * 1.6], [0.12, 0.09, 0.08, 0.04], 7)
+	MeshKit.instance(trigger, roots, ElfKit.bark())
+	var bowl := MeshKit.begin()
+	MeshKit.lathe(bowl, [Vector2(0.0, 1.08), Vector2(0.3, 1.14), Vector2(0.62, 1.42), Vector2(0.68, 1.5), Vector2(0.6, 1.48), Vector2(0.0, 1.3)], 16)
+	var moon := MeshKit.begin()
+	MeshKit.plate(moon, ElfKit.crescent(0.62, 0.42), 0.1, 0.03, Transform3D(Basis.IDENTITY, Vector3(0, 2.9, 0)))
+	for tool: SurfaceTool in [bowl, moon]:
+		MeshKit.instance(trigger, tool, ElfKit.silver())
+	_lamp_at(Vector3(0, 1.72, 0), 0.3)
+
+
+## Tambor de raiz: um tronco oco com a pele esticada e duas baquetas.
+func _build_drum() -> void:
+	var trunk := MeshKit.begin()
+	MeshKit.lathe(trunk, [Vector2(0.98, 0.0), Vector2(0.74, 0.22), Vector2(0.66, 0.7), Vector2(0.78, 1.12), Vector2(0.7, 1.14)], 13)
+	for i in 6:
+		var way := Vector3.FORWARD.rotated(Vector3.UP, TAU * i / 6.0 + 0.3)
+		MeshKit.tube(trunk, [way * 0.7 + Vector3.UP * 0.5, way * 1.1 + Vector3.UP * 0.18, way * 1.7 + Vector3.DOWN * 0.1], [0.12, 0.13, 0.05], 6)
+	MeshKit.instance(trigger, trunk, ElfKit.bark(true))
+	var skin := MeshKit.begin()
+	MeshKit.lathe(skin, [Vector2(0.76, 1.1), Vector2(0.7, 1.16), Vector2(0.0, 1.18)], 16)
+	MeshKit.instance(trigger, skin, MeshKit.matte(Color("#d8c7a0")))
+	var ring := MeshKit.begin()
+	MeshKit.hoop(ring, Vector3(0, 1.1, 0), 0.78, 0.045, 0.0, TAU, Basis(Vector3.RIGHT, PI / 2.0), 6)
+	MeshKit.tube(ring, [Vector3(-0.4, 1.24, 0.2), Vector3(0.3, 1.3, -0.3)], [0.025, 0.03], 5)
+	MeshKit.instance(trigger, ring, ElfKit.silver())
+	_lamp_at(Vector3(0, 2.1, 0), 0.16)
 
 
 ## Círculo no chão que mostra de onde a caldeira precisa do herói.

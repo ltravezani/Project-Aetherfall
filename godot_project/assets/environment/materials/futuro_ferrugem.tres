@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/ferro.jpg" id="1_isb47"]
+[ext_resource type="Texture2D" path="res://assets/textures/superficies/ferro_relevo.jpg" id="2_3aul7"]
+
+[resource]
+resource_name = "MI_Futuro_ferrugem"
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_color = Color(0.7764706, 0.52235293, 0.4658824, 1)
+albedo_texture = ExtResource("1_isb47")
+metallic = 0.45
+roughness = 0.45
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_3aul7")
+rim_enabled = true
+rim = 0.5
+rim_tint = 0.6
+uv1_scale = Vector3(0.3, 0.3, 0.3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

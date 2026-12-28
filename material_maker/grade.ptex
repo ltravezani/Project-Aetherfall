@@ -1,0 +1,408 @@
+{
+	"type": "graph",
+	"name": "grade",
+	"label": "grade",
+	"longdesc": "",
+	"shortdesc": "",
+	"node_position": {
+		"x": 0,
+		"y": 0
+	},
+	"parameters": {},
+	"seed_int": 0,
+	"nodes": [
+		{
+			"name": "beehive2_1",
+			"type": "beehive2",
+			"parameters": {
+				"sx": 8,
+				"sy": 5
+			},
+			"node_position": {
+				"x": 0,
+				"y": 0
+			},
+			"seed_int": 8574,
+			"seed_locked": true
+		},
+		{
+			"name": "colorize_2",
+			"type": "colorize",
+			"parameters": {
+				"gradient": {
+					"type": "Gradient",
+					"interpolation": 1,
+					"points": [
+						{
+							"pos": 0.12,
+							"r": 1.0,
+							"g": 1.0,
+							"b": 1.0,
+							"a": 1
+						},
+						{
+							"pos": 0.24,
+							"r": 0.55,
+							"g": 0.55,
+							"b": 0.55,
+							"a": 1
+						},
+						{
+							"pos": 0.3,
+							"r": 0.0,
+							"g": 0.0,
+							"b": 0.0,
+							"a": 1
+						}
+					]
+				}
+			},
+			"node_position": {
+				"x": 300,
+				"y": 0
+			},
+			"seed_int": 16493,
+			"seed_locked": true
+		},
+		{
+			"name": "colorize_3",
+			"type": "colorize",
+			"parameters": {
+				"gradient": {
+					"type": "Gradient",
+					"interpolation": 1,
+					"points": [
+						{
+							"pos": 0.0,
+							"r": 1.0,
+							"g": 1.0,
+							"b": 1.0,
+							"a": 1
+						},
+						{
+							"pos": 0.16,
+							"r": 0.9,
+							"g": 0.9,
+							"b": 0.9,
+							"a": 1
+						},
+						{
+							"pos": 0.3,
+							"r": 0.0,
+							"g": 0.0,
+							"b": 0.0,
+							"a": 1
+						}
+					]
+				}
+			},
+			"node_position": {
+				"x": 300,
+				"y": 190
+			},
+			"seed_int": 24412,
+			"seed_locked": true
+		},
+		{
+			"name": "perlin_4",
+			"type": "perlin",
+			"parameters": {
+				"scale_x": 6,
+				"scale_y": 6,
+				"iterations": 6,
+				"persistence": 0.65
+			},
+			"node_position": {
+				"x": 0,
+				"y": 190
+			},
+			"seed_int": 32331,
+			"seed_locked": true
+		},
+		{
+			"name": "colorize_5",
+			"type": "colorize",
+			"parameters": {
+				"gradient": {
+					"type": "Gradient",
+					"interpolation": 1,
+					"points": [
+						{
+							"pos": 0,
+							"r": 0.16,
+							"g": 0.16,
+							"b": 0.16,
+							"a": 1
+						},
+						{
+							"pos": 0.5,
+							"r": 0.7,
+							"g": 0.7,
+							"b": 0.7,
+							"a": 1
+						},
+						{
+							"pos": 0.9,
+							"r": 1.0,
+							"g": 1.0,
+							"b": 1.0,
+							"a": 1
+						}
+					]
+				}
+			},
+			"node_position": {
+				"x": 600,
+				"y": 0
+			},
+			"seed_int": 40250,
+			"seed_locked": true
+		},
+		{
+			"name": "colorize_6",
+			"type": "colorize",
+			"parameters": {
+				"gradient": {
+					"type": "Gradient",
+					"interpolation": 1,
+					"points": [
+						{
+							"pos": 0.25,
+							"r": 0.68,
+							"g": 0.68,
+							"b": 0.68,
+							"a": 1
+						},
+						{
+							"pos": 0.6,
+							"r": 1.0,
+							"g": 1.0,
+							"b": 1.0,
+							"a": 1
+						}
+					]
+				}
+			},
+			"node_position": {
+				"x": 300,
+				"y": 380
+			},
+			"seed_int": 48169,
+			"seed_locked": true
+		},
+		{
+			"name": "blend_7",
+			"type": "blend",
+			"parameters": {
+				"blend_type": 2,
+				"amount": 1.0
+			},
+			"node_position": {
+				"x": 900,
+				"y": 0
+			},
+			"seed_int": 56088,
+			"seed_locked": true
+		},
+		{
+			"name": "uniform_8",
+			"type": "uniform",
+			"parameters": {
+				"color": {
+					"type": "Color",
+					"r": 0.5,
+					"g": 0.5,
+					"b": 0.5,
+					"a": 1
+				}
+			},
+			"node_position": {
+				"x": 0,
+				"y": 380
+			},
+			"seed_int": 64007,
+			"seed_locked": true
+		},
+		{
+			"name": "normal_map2_9",
+			"type": "normal_map2",
+			"parameters": {
+				"param2": 0,
+				"size": 9,
+				"strength": 1.0,
+				"buffer": 1
+			},
+			"node_position": {
+				"x": 600,
+				"y": 190
+			},
+			"seed_int": 71926,
+			"seed_locked": true
+		},
+		{
+			"name": "occlusion2_10",
+			"type": "occlusion2",
+			"parameters": {
+				"param0": 9,
+				"param2": 1.6,
+				"param1": 14,
+				"param3": 1
+			},
+			"node_position": {
+				"x": 600,
+				"y": 380
+			},
+			"seed_int": 79845,
+			"seed_locked": true
+		},
+		{
+			"name": "invert_11",
+			"type": "invert",
+			"parameters": {},
+			"node_position": {
+				"x": 600,
+				"y": 570
+			},
+			"seed_int": 87764,
+			"seed_locked": true
+		},
+		{
+			"name": "uniform_12",
+			"type": "uniform",
+			"parameters": {
+				"color": {
+					"type": "Color",
+					"r": 0.5,
+					"g": 0.5,
+					"b": 0.5,
+					"a": 1
+				}
+			},
+			"node_position": {
+				"x": 0,
+				"y": 570
+			},
+			"seed_int": 95683,
+			"seed_locked": true
+		},
+		{
+			"name": "Material",
+			"type": "material",
+			"export_paths": {},
+			"node_position": {
+				"x": 1200,
+				"y": 0
+			},
+			"parameters": {
+				"albedo_color": {
+					"type": "Color",
+					"r": 1,
+					"g": 1,
+					"b": 1,
+					"a": 1
+				},
+				"metallic": 1,
+				"roughness": 1,
+				"emission_energy": 1,
+				"normal": 1,
+				"ao": 1,
+				"depth_scale": 0.5,
+				"flags_transparent": false,
+				"sss": 0,
+				"size": 9
+			}
+		}
+	],
+	"connections": [
+		{
+			"from": "beehive2_1",
+			"from_port": 0,
+			"to": "colorize_2",
+			"to_port": 0
+		},
+		{
+			"from": "beehive2_1",
+			"from_port": 0,
+			"to": "colorize_3",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_3",
+			"from_port": 0,
+			"to": "colorize_5",
+			"to_port": 0
+		},
+		{
+			"from": "perlin_4",
+			"from_port": 0,
+			"to": "colorize_6",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_5",
+			"from_port": 0,
+			"to": "blend_7",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_6",
+			"from_port": 0,
+			"to": "blend_7",
+			"to_port": 1
+		},
+		{
+			"from": "colorize_3",
+			"from_port": 0,
+			"to": "normal_map2_9",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_3",
+			"from_port": 0,
+			"to": "occlusion2_10",
+			"to_port": 0
+		},
+		{
+			"from": "colorize_3",
+			"from_port": 0,
+			"to": "invert_11",
+			"to_port": 0
+		},
+		{
+			"from": "blend_7",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 0
+		},
+		{
+			"from": "uniform_12",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 1
+		},
+		{
+			"from": "uniform_8",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 2
+		},
+		{
+			"from": "normal_map2_9",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 4
+		},
+		{
+			"from": "occlusion2_10",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 5
+		},
+		{
+			"from": "invert_11",
+			"from_port": 0,
+			"to": "Material",
+			"to_port": 6
+		}
+	]
+}

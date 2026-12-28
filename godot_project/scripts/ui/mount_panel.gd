@@ -1,14 +1,20 @@
 class_name MountPanel
 extends MenuPanel
-## Estábulo do Toren: as montarias em três quadros, com preço, nível e velocidade.
+## Estábulo do Toren, em Valen, e Prado do Thandor, em Ysmerel: as montarias lado a lado, com preço, nível e velocidade.
 
-const VIEW := Vector2(236, 196)
+const VIEW := Vector2(144, 136)
+## Cada quadro redesenha só uma parte das montarias: seis cenas 3D de uma vez pesavam mais que o próprio mapa.
+const SHIFTS := 3
+
+## Quem atende.
+var title := "Estábulo do Toren"
 
 var _combat: PlayerCombat
-var _cards: HBoxContainer
+var _cards := GridContainer.new()
 var _gold: Label
 var _how: Label
 var _turntables: Array[Node3D] = []
+var _shift := 0
 ## Montaria -> {"button", "note", "sheet"}
 var _parts: Dictionary[String, Dictionary] = {}
 
@@ -18,26 +24,33 @@ func setup(combat: PlayerCombat) -> void:
 
 
 func open() -> void:
-	_title.text = "Estábulo do Toren"
+	_title.text = title
 	_frame.emblem = "mount"
 	if _parts.is_empty():
 		for entry: Dictionary in GameDatabase.economy["mounts"]:
 			_add_card(entry)
+	# Na janela em pé, as montarias vão em duas fileiras.
+	_cards.columns = 6 if get_viewport().get_visible_rect().size.x > 1100.0 else 3
 	_refresh()
 	_show_menu()
 
 
 func _build() -> void:
 	_gold = ItemIcon.labeled(_content, "gold", "", UiStyle.GOLD, 16)
-	_cards = UiStyle.row(_content, 14)
+	_content.add_child(_cards)
+	for side: String in ["h_separation", "v_separation"]:
+		_cards.add_theme_constant_override(side, 8)
 	_how = UiStyle.label(_content, "", UiStyle.GOLD, 17, true)
 	UiStyle.label(_content, "Nas viagens longas, o herói monta sozinho. Lutar, esquivar ou levar um golpe o põe no chão, e nas masmorras não dá para montar.", UiStyle.DIM, 14, true)
 
 
 func _process(delta: float) -> void:
 	if visible:
-		for table in _turntables:
-			table.rotation.y += delta * 0.6
+		_shift = (_shift + 1) % SHIFTS
+		for i in _turntables.size():
+			_turntables[i].rotation.y += delta * 0.6
+			if i % SHIFTS == _shift:
+				(_turntables[i].get_parent() as SubViewport).render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _add_card(entry: Dictionary) -> void:
@@ -45,12 +58,12 @@ func _add_card(entry: Dictionary) -> void:
 	_cards.add_child(sheet)
 	var box := UiStyle.column(sheet, 4)
 	box.custom_minimum_size.x = VIEW.x
-	var title := UiStyle.label(box, entry["name"], UiStyle.TEXT, 18)
+	var title := UiStyle.label(box, entry["name"], UiStyle.TEXT, 15)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(_view(entry["id"]))
-	ItemIcon.labeled(box, "speed", "+%d%% de velocidade" % roundi(entry["speed"] * 100.0), UiStyle.TEXT, 15)
+	ItemIcon.labeled(box, "speed", "+%d%% de velocidade" % roundi(entry["speed"] * 100.0), UiStyle.TEXT, 14)
 	var note := UiStyle.label(box, entry["text"], UiStyle.DIM, 14, true)
-	note.custom_minimum_size.y = 84.0
+	note.custom_minimum_size.y = 128.0
 	note.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var button := UiStyle.button(box, "", _act.bind(entry["id"]))
 	_parts[entry["id"]] = {"button": button, "note": note, "sheet": sheet}
@@ -64,7 +77,8 @@ func _view(id: String) -> SubViewportContainer:
 	var viewport := SubViewport.new()
 	viewport.own_world_3d = true
 	viewport.transparent_bg = true
-	viewport.msaa_3d = Viewport.MSAA_4X
+	viewport.msaa_3d = Viewport.MSAA_2X
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	holder.add_child(viewport)
 	var world := WorldEnvironment.new()
 	world.environment = Environment.new()
@@ -112,4 +126,4 @@ func _refresh() -> void:
 		var problem := "" if known else Inventory.mount_problem(id, _combat.level)
 		button.text = "Em uso" if chosen else "Usar esta" if known else problem if problem != "" and problem != "Falta ouro" else "Comprar por %d" % Mount.data(id)["price"]
 		button.disabled = chosen or problem != ""
-		(_parts[id]["sheet"] as PanelContainer).add_theme_stylebox_override("panel", UiStyle.box(Color(0.13, 0.1, 0.085), UiStyle.GOLD if chosen else SteamFrame.BRASS_DARK, 3, 10.0))
+		(_parts[id]["sheet"] as PanelContainer).add_theme_stylebox_override("panel", UiStyle.box(Color(0.105, 0.072, 0.2), UiStyle.GOLD if chosen else SteamFrame.BRASS_DARK, 3, 10.0))

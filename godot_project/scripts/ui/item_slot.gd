@@ -6,7 +6,7 @@ extends Button
 signal item_dropped(dropped_item: Dictionary)
 
 const SIZE := 60.0
-const EMPTY_BORDER := Color(0.36, 0.28, 0.2)
+const EMPTY_BORDER := Color(0.3, 0.2, 0.44)
 
 var item := {}
 ## Desenho apagado quando o espaço está vazio.
@@ -71,12 +71,12 @@ func _draw() -> void:
 	var tint := EMPTY_BORDER if item.is_empty() or unknown else ItemStats.color(item)
 	var frame := Rect2(1.0, 1.0, side - 2.0, side - 2.0)
 	var middle := Vector2.ONE * side / 2.0
-	draw_rect(frame, Color("#120e0d"))
+	draw_rect(frame, Color("#0e091d"))
 	draw_texture_rect(HotbarSlot.glow_texture(), frame, false, Color(tint, 0.16 if item.is_empty() else 0.62))
 	if not item.is_empty():
 		ItemIcon.draw_icon(self, item["item_id"], middle, side / 65.0, 0.0 if usable else 0.6)
 		if unknown:
-			draw_rect(frame, Color(0.05, 0.04, 0.04, 0.82))
+			draw_rect(frame, Color(0.045, 0.03, 0.09, 0.82))
 		if not usable:
 			draw_rect(frame, Color(0.5, 0.04, 0.02, 0.28))
 	elif slot != "":
@@ -86,7 +86,7 @@ func _draw() -> void:
 	draw_rect(frame.grow(-1.5), Color(0, 0, 0, 0.55), false, 1.5)
 	draw_rect(frame, Color.WHITE if selected else tint, false, 3.0 if selected else 1.5)
 	if is_hovered() and not selected:
-		draw_rect(frame, Color(1, 0.9, 0.7, 0.13))
+		draw_rect(frame, Color(0.5, 1.0, 0.98, 0.13))
 	if not item.is_empty() and item["level"] > 0:
 		var at := Vector2(0.0, 16.0)
 		var level_color: Color = WeaponVisual.tier(item["level"])["color"] if item["level"] >= 7 else UiStyle.TEXT
@@ -98,7 +98,7 @@ func _draw() -> void:
 		draw_rect(frame, Color(1.0, 0.45, 0.15, 0.26))
 		draw_rect(frame.grow(-2.5), Color(1.0, 0.55, 0.2, 0.9), false, 2.0)
 		var seal := Vector2(side - 11.0, side - 11.0)
-		draw_circle(seal, 9.5, Color("#120d0b"), true, -1.0, true)
+		draw_circle(seal, 9.5, Color("#0e091d"), true, -1.0, true)
 		draw_circle(seal, 8.0, Color("#ff8a2b"), true, -1.0, true)
 		draw_polyline(PackedVector2Array([seal + Vector2(-4, 0), seal + Vector2(-1, 3.5), seal + Vector2(4.5, -3.5)]), Color.WHITE, 2.4, true)
 	if not item.is_empty() and show_worn and Inventory.is_equipped(item):
@@ -122,13 +122,13 @@ static func draw_outline(on: CanvasItem, icon: String, c: Vector2, tint: Color) 
 		"gloves":
 			on.draw_colored_polygon([c + Vector2(-9, 18), c + Vector2(-10, 4), c + Vector2(-17, -3), c + Vector2(-13, -8), c + Vector2(-8, -4), c + Vector2(-8, -16), c + Vector2(-4, -18),
 					c + Vector2(9, -18), c + Vector2(12, -14), c + Vector2(12, 4), c + Vector2(9, 18)], tint)
-			on.draw_line(c + Vector2(-10, 9), c + Vector2(11, 9), Color(0.075, 0.065, 0.065), 2.0)
+			on.draw_line(c + Vector2(-10, 9), c + Vector2(11, 9), Color(0.06, 0.04, 0.12), 2.0)
 		"pants":
 			on.draw_colored_polygon([c + Vector2(-12, -18), c + Vector2(12, -18), c + Vector2(15, 18), c + Vector2(4, 18), c + Vector2(0, -4), c + Vector2(-4, 18), c + Vector2(-15, 18)], tint)
-			on.draw_line(c + Vector2(-13, -12), c + Vector2(13, -12), Color(0.075, 0.065, 0.065), 2.0)
+			on.draw_line(c + Vector2(-13, -12), c + Vector2(13, -12), Color(0.06, 0.04, 0.12), 2.0)
 		"boots":
 			on.draw_colored_polygon([c + Vector2(-9, -18), c + Vector2(4, -18), c + Vector2(4, 4), c + Vector2(16, 9), c + Vector2(17, 16), c + Vector2(-10, 16)], tint)
-			on.draw_line(c + Vector2(-9, -11), c + Vector2(4, -11), Color(0.075, 0.065, 0.065), 2.0)
+			on.draw_line(c + Vector2(-9, -11), c + Vector2(4, -11), Color(0.06, 0.04, 0.12), 2.0)
 		"earrings":
 			for side: float in [-1.0, 1.0]:
 				on.draw_arc(c + Vector2(side * 9, -10), 5.0, 0.0, TAU, 16, tint, 2.5, true)
@@ -147,4 +147,4 @@ static func draw_outline(on: CanvasItem, icon: String, c: Vector2, tint: Color) 
 			on.draw_colored_polygon([c + Vector2(-15, -17), c + Vector2(-5, -8), c + Vector2(5, -8), c + Vector2(15, -17),
 					c + Vector2(15, 2), c + Vector2(0, 17), c + Vector2(-15, 2)], tint)
 			for side: float in [-1.0, 1.0]:
-				on.draw_circle(c + Vector2(side * 6, 0), 2.2, Color(0.075, 0.065, 0.065))
+				on.draw_circle(c + Vector2(side * 6, 0), 2.2, Color(0.06, 0.04, 0.12))

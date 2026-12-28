@@ -140,7 +140,7 @@ func _material(look: String) -> Material:
 			var ember := MeshKit.matte(Color("#ffb060"), 2.2)
 			ember.vertex_color_use_as_albedo = false
 			return ember
-	return MeshKit.matte(Color.WHITE)
+	return Surface.wood(Color.WHITE)
 
 
 static func _ice_material() -> StandardMaterial3D:

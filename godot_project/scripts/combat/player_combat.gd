@@ -7,6 +7,8 @@ extends Node
 signal fury_changed(current: float, maximum: float)
 signal experience_changed(current: int, needed: int, level: int)
 signal skill_used(index: int)
+## Um golpe comum ou skill saiu.
+signal swung
 signal action_denied(reason: String)
 signal blessing_changed(seconds: float)
 signal player_died
@@ -31,6 +33,20 @@ const FURY_PER_HIT := 9.0
 const ATTACK_DURATION := 0.58
 const ATTACK_HIT_TIME := 0.24
 const ATTACK_RANGE := 2.7
+## Sequência do golpe corpo a corpo: corte, volta mais rápida e golpe pesado.
+## O tempo e a força médios são os de um golpe só, para o dano por segundo não mudar.
+const COMBO := [
+	{"time": 0.93, "power": 0.9, "reach": 1.0, "arc": 1.0},
+	{"time": 0.79, "power": 0.9, "reach": 1.0, "arc": 1.0},
+	{"time": 1.28, "power": 1.2, "reach": 1.12, "arc": 1.25},
+]
+## Segundos sem golpear que fazem a sequência voltar ao começo.
+const COMBO_WAIT := 0.7
+## Tecla apertada um pouco antes de o herói poder agir: vale por este tempo.
+const EARLY_PRESS := 0.2
+## Pausa e intervalo mínimo entre as pausas dos acertos críticos.
+const CRITICAL_HOLD := 0.035
+const CRITICAL_WAIT := 0.35
 const ATTACK_HALF_ANGLE := 1.15
 ## Distância em que o golpe se corrige sozinho para o inimigo mais próximo da mira.
 const AIM_ASSIST_RANGE := 3.6
@@ -41,6 +57,7 @@ const AUTO_RANGE := 22.0
 const SKILL_REACH := {
 	"aoe_melee": 2.4, "gap_closer": 8.0, "aoe_ranged": 4.5, "aoe_ground": 11.0, "cone_ranged": 11.0,
 	"cc_aoe": 11.0, "mid_range": 9.0, "aoe_dash": 6.0, "summon": 8.0,
+	"line_quake": 7.0, "chain": 11.0, "arrow_rain": 11.0, "pressure_bomb": 9.0,
 }
 const TARGET_REFRESH := 0.1
 
@@ -98,7 +115,8 @@ var critical_chance := 0.0
 var critical_damage := 0.0
 var fury_gain := 1.0
 var skills: Array[Dictionary] = []
-var cooldowns: Array[float] = [0.0, 0.0, 0.0]
+var cooldowns: Array[float] = []
+var passive: ClassPassive
 ## Tempo restante da ação atual; novos golpes esperam ela terminar.
 var busy_left := 0.0
 ## A ação atual é o golpe comum, não uma skill.
@@ -117,6 +135,15 @@ var _since_hurt := REGEN_DELAY
 var _guard_left := 0.0
 var _shield_bursts := false
 var _attack_held := false
+## Pedidos feitos cedo demais: o espaço da barra e o clique, com o tempo que ainda valem.
+var _early_slot := -1
+var _early_slot_left := 0.0
+var _early_attack_left := 0.0
+var _combo_step := 0
+var _combo_until := 0.0
+var _next_hold := 0.0
+## O herói caiu durante uma conversa: quem devolve o controle é ela.
+var _fell_talking := false
 var _base_defense := 0.0
 var _base_speed := 0.0
 var _base_dash := 0.0
@@ -136,7 +163,7 @@ var haste_left := 0.0
 ## Pegada da arma; "high" faz o cajado subir acima da cabeça nas magias de área.
 var grip: WeaponGrip
 var _respawn_point := Vector3.ZERO
-## Efeitos marcados para daqui a pouco: [tempo restante, função].
+## Efeitos marcados para daqui a pouco: [tempo restante, função, se é do golpe comum].
 var _pending: Array[Array] = []
 var _aegis := AegisVisual.new()
 ## Monstro sob a mira; só ele mostra o nome, para os textos não se amontoarem.
@@ -158,6 +185,8 @@ func _ready() -> void:
 	for skill: Dictionary in GameDatabase.skills:
 		if skill["class_id"] == PlayerSession.class_id:
 			skills.append(skill)
+			cooldowns.append(0.0)
+	passive = ClassPassive.new(self)
 	PlayerSession.check_hotbar(skills)
 	_base_speed = player.move_speed
 	_base_dash = player.dash_cooldown
@@ -177,6 +206,7 @@ func _ready() -> void:
 	health.current = maxf(1.0, health.maximum * PlayerSession.health_ratio)
 	health.damaged.connect(_on_damaged)
 	health.died.connect(_on_died)
+	player.dash_started.connect(_drop_attack)
 	player.add_child.call_deferred(_aegis)
 	_target_mark = _create_target_mark()
 	set_respawn_point(player.global_position)
@@ -212,14 +242,19 @@ func _physics_process(delta: float) -> void:
 	_update_auto_target(delta)
 	_update_aimed()
 	if not player.input_enabled or health.is_dead():
+		_early_slot = -1
+		_early_attack_left = 0.0
 		return
+	_use_early_slot(delta)
 	# Vale onde o clique começou: segurar o botão e passar por cima do chat não interrompe os golpes.
 	if Input.is_action_just_pressed("attack"):
 		_attack_held = not _is_over_interface()
+		_early_attack_left = EARLY_PRESS if _attack_held else 0.0
 	if not Input.is_action_pressed("attack"):
 		_attack_held = false
-	elif _attack_held:
-		attack()
+	if (_attack_held or _early_attack_left > 0.0) and attack():
+		_early_attack_left = 0.0
+	_early_attack_left -= delta
 	_regenerate(delta)
 
 
@@ -232,7 +267,32 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	for i in PlayerSession.SLOT_ACTIONS.size():
 		if event.is_action_pressed(PlayerSession.SLOT_ACTIONS[i]):
-			use_slot(i)
+			if _can_act() or PlayerSession.hotbar[i] == "potion":
+				use_slot(i)
+			else:
+				# Com o botão do golpe apertado, a skill espera o golpe inteiro; senão, só vale um pouco antes da hora.
+				_early_slot = i
+				_early_slot_left = maxf(EARLY_PRESS, busy_left + 0.05 if is_basic_attack else 0.0)
+
+
+func _use_early_slot(delta: float) -> void:
+	if _early_slot < 0:
+		return
+	if _can_act():
+		var slot := _early_slot
+		_early_slot = -1
+		use_slot(slot)
+	_early_slot_left -= delta
+	if _early_slot_left <= 0.0:
+		_early_slot = -1
+
+
+## A esquiva desiste do golpe comum que ainda não acertou e libera a próxima ação.
+func _drop_attack() -> void:
+	if not is_basic_attack or busy_left <= 0.0:
+		return
+	busy_left = 0.0
+	_pending = _pending.filter(func(entry: Array) -> bool: return not entry[2])
 
 
 ## Guarda o que precisa seguir com o jogador para o próximo mapa.
@@ -254,24 +314,38 @@ func attack() -> bool:
 	if not _can_act():
 		return false
 	is_basic_attack = true
+	swung.emit()
 	_locked = _basic_target()
 	if style["basic"] != "melee":
 		_shoot()
 		_locked = null
 		return true
-	busy_left = ATTACK_DURATION / haste
+	var step := _combo_step if clock < _combo_until else 0
+	var blow: Dictionary = COMBO[step]
+	busy_left = ATTACK_DURATION * blow["time"] / haste
+	_combo_step = (step + 1) % COMBO.size()
+	_combo_until = clock + busy_left + COMBO_WAIT
 	var yaw := aim_yaw(AIM_ASSIST_RANGE)
 	_locked = null
-	player.play_action("Sword_Attack", busy_left, 0.55, yaw)
-	Sfx.play("swing", player, -12.0)
-	after(ATTACK_HIT_TIME / haste, func() -> void:
-		Vfx.slash(player, player.global_position + Vector3.UP * 1.05, yaw, ATTACK_RANGE, 2.6, BLADE_COLOR, _weapon.trail_time(0.28), edge_color())
-		var targets := monsters_within(player.global_position, ATTACK_RANGE).filter(func(monster: Monster) -> bool:
+	var is_back := step == 1
+	var is_heavy := step == 2
+	var reach: float = ATTACK_RANGE * blow["reach"]
+	var half_angle: float = ATTACK_HALF_ANGLE * blow["arc"]
+	var pressure := passive.spend_on_basic()
+	player.play_action("Sword_Attack", busy_left, 0.55, yaw, is_back)
+	Sfx.play("swing", player, -9.0 if is_heavy else -12.0)
+	after(ATTACK_HIT_TIME * blow["time"] / haste, func() -> void:
+		Vfx.slash(player, player.global_position + Vector3.UP * (0.9 if is_back else 1.05), yaw, reach, 2.6 * blow["arc"], SkillFx.PALETTE["rune"][0] if pressure > 1.0 else FURY_COLOR if is_heavy else BLADE_COLOR, _weapon.trail_time(0.34 if is_heavy else 0.28), edge_color(), is_back)
+		var targets := monsters_within(player.global_position, reach).filter(func(monster: Monster) -> bool:
 			var to_monster := monster.global_position - player.global_position
-			return absf(angle_difference(yaw, atan2(-to_monster.x, -to_monster.z))) < ATTACK_HALF_ANGLE)
-		_break_props(ATTACK_RANGE, yaw, ATTACK_HALF_ANGLE)
-		if strike(targets, basic_ratio()) > 0:
-			add_fury(style["per_hit"]))
+			return absf(angle_difference(yaw, atan2(-to_monster.x, -to_monster.z))) < half_angle)
+		_break_props(reach, yaw, half_angle)
+		if is_heavy:
+			SkillFx.dust_ring(player, player.global_position + Vector3.FORWARD.rotated(Vector3.UP, yaw) * 1.4, 0.6, 8)
+		if strike(targets, basic_ratio() * blow["power"] * pressure) > 0:
+			add_fury(style["per_hit"])
+			if is_heavy:
+				player.camera_rig.shake(0.1), true)
 	return true
 
 
@@ -285,7 +359,7 @@ func _shoot() -> void:
 	Sfx.play("swing" if is_arrow else "crystal", player, -13.0, 0.15)
 	after(0.16 / haste, func() -> void:
 		var bolt := PlayerBolt.launch(self, yaw, style["basic"], effect_color(), RANGED_POWER * basic_ratio())
-		bolt.hit.connect(func(_monster: Monster) -> void: add_fury(style["per_hit"])))
+		bolt.hit.connect(func(_monster: Monster) -> void: add_fury(style["per_hit"])), true)
 
 
 ## Usa o que estiver no espaço da barra: habilidade, poção ou nada.
@@ -336,7 +410,9 @@ func use_skill(index: int) -> bool:
 			_locked = null
 			return false
 	is_basic_attack = false
+	swung.emit()
 	add_fury(-skill_cost(index))
+	skill = passive.on_skill(skill)
 	if skill["kind"] == "cone_ranged":
 		free_shots = maxi(0, free_shots - 1)
 	cooldowns[index] = skill["cooldown"]
@@ -360,6 +436,8 @@ func has_unique(effect: String) -> bool:
 
 ## Custo de agora: o Amuleto do Canto sem Fim zera o dos Disparos seguintes ao Hino.
 func skill_cost(index: int) -> float:
+	if passive.has_echo() and skills[index]["power_ratio"] > 0.0:
+		return 0.0
 	return 0.0 if free_shots > 0 and skills[index]["kind"] == "cone_ranged" else skills[index]["cost"]
 
 
@@ -414,7 +492,9 @@ func drink_potion() -> bool:
 	HeroProgress.potion_used = true
 	var amount := health.maximum * potion_ratio()
 	health.heal(amount)
-	Sfx.play("pickup", player)
+	Sfx.play("potion", player, -7.0, 0.04)
+	SkillFx.burst(player, player.global_position + Vector3.UP * 0.4, "star", Color("#7dff9b"), 12, 0.9, Vector3.UP, 35.0, 0.55)
+	SkillFx.flash(player, player.global_position + Vector3.UP * 1.0, Color("#5fe08a"), 2.4, "brilho", 0.35)
 	Vfx.floating_text(player, player.global_position + Vector3.UP * 2.0, "+%d" % roundi(amount), Color("#7dff9b"))
 	return true
 
@@ -438,15 +518,21 @@ func bless() -> void:
 
 func gain_experience(amount: int) -> void:
 	experience += roundi(amount * (1.0 + _growth.get("xp", 0.0)))
+	var before := level
 	while experience >= needed_experience() and level < HeroProgress.max_level():
 		experience -= needed_experience()
 		level += 1
+		PlayerSession.level = level
 		_update_stats()
-		health.revive()
+		# Um golpe que já estava no ar pode render nível a quem caiu; ele só levanta ao renascer.
+		if not health.is_dead():
+			health.revive()
 		Sfx.play("level_up", player, -6.0, 0.0)
 		Vfx.shockwave(player, player.global_position, 4.0, Color(1.0, 0.86, 0.4, 0.9), 0.8)
 		Vfx.floating_text(player, player.global_position + Vector3.UP * 2.4, "Nível %d!" % level, Color("#ffd257"), 1.5)
 		leveled_up.emit(level)
+	if level > before:
+		EffectFx.play(player, player.global_position, "pilar", "ouro", 2.4, 1.8)
 	experience_changed.emit(experience, needed_experience(), level)
 
 
@@ -605,7 +691,7 @@ func nearest_visible(reach := AUTO_RANGE) -> Monster:
 	near.sort_custom(func(a: Monster, b: Monster) -> bool: return flat_distance(here, a.global_position) < flat_distance(here, b.global_position))
 	var space := player.get_world_3d().direct_space_state
 	for monster in near:
-		var sight := PhysicsRayQueryParameters3D.create(here + Vector3.UP * 1.3, monster.global_position + Vector3.UP * 1.0, 1)
+		var sight := PhysicsRayQueryParameters3D.create(here + Vector3.UP * 1.3, monster.global_position + Vector3.UP * 1.0, 1 | DungeonBuilder.WALL_LAYER)
 		if space.intersect_ray(sight).is_empty():
 			return monster
 	return null
@@ -703,18 +789,26 @@ func break_props_at(point: Vector3, radius: float) -> void:
 
 ## Fere os alvos e devolve quantos foram atingidos.
 func strike(targets: Array, power_ratio: float) -> int:
+	var is_critical := false
 	for monster: Monster in targets:
 		# Maestria, bestiário, título e juramento somam entre si em vez de se multiplicar.
-		var more: float = 1.0 + _growth.get("damage", 0.0) + HeroProgress.bestiary_damage(monster.monster_id)
+		var more: float = 1.0 + _growth.get("damage", 0.0) + HeroProgress.bestiary_damage(monster.monster_id) + passive.bonus_against(monster)
 		if monster.health.current < monster.health.maximum * 0.3:
 			more += _growth.get("execute", 0.0)
 		var hit := CombatMath.roll(attack_power, power_ratio * more, critical_chance, critical_damage)
 		monster.health.take_damage(hit[0], hit[1], player)
+		passive.on_hit(monster)
 		SkillFx.impact(player, monster.global_position + Vector3.UP * minf(1.1, monster.body_radius + 0.5), _hit_colors()[1 if hit[1] else 0], 0.7 if hit[1] else 0.75 / sqrt(targets.size()), HIT_KINDS[PlayerSession.class_id])
 		SkillFx.flip(player, monster.global_position + Vector3.UP * minf(1.2, monster.body_radius + 0.6), "hit_big" if hit[1] else "hit", _hit_colors()[0], 3.4 if hit[1] else 2.3)
 		if hit[1]:
+			is_critical = true
 			player.camera_rig.shake(0.12)
-	if not targets.is_empty():
+	if is_critical:
+		Sfx.play("critical", player, -6.0, 0.06)
+		if clock >= _next_hold:
+			_next_hold = clock + CRITICAL_WAIT
+			SkillFx.hold(player, CRITICAL_HOLD)
+	elif not targets.is_empty():
 		Sfx.play("hit", player, -7.0)
 	return targets.size()
 
@@ -783,8 +877,8 @@ func _on_equipment_changed() -> void:
 	WeaponVisual.update_halo(_halo, _weapon.level)
 
 
-func after(seconds: float, action: Callable) -> void:
-	_pending.append([seconds, action])
+func after(seconds: float, action: Callable, is_basic := false) -> void:
+	_pending.append([seconds, action, is_basic])
 
 
 func _run_pending(delta: float) -> void:
@@ -873,6 +967,7 @@ func _on_died(_source: Node3D) -> void:
 	_class_skills.return_until = 0.0
 	free_shots = 0
 	_end_shield()
+	_fell_talking = not player.input_enabled
 	player.input_enabled = false
 	player.play_death()
 	player_died.emit()
@@ -885,7 +980,8 @@ func _respawn() -> void:
 	player.reset_physics_interpolation()
 	player.camera_rig.snap()
 	player.end_death()
-	player.input_enabled = true
+	if not _fell_talking:
+		player.input_enabled = true
 	busy_left = 0.0
 	health.revive()
 	player_respawned.emit()

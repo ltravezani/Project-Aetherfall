@@ -93,8 +93,19 @@ class QATestAgent(BaseAgent):
                     record(f"quest_obj_monster:{q['id']}:{obj['target_id']}", obj["target_id"] in monster_ids, f"monstro={obj['target_id']}")
                 elif obj["kind"] == "talk":
                     record(f"quest_obj_npc:{q['id']}:{obj['target_id']}", obj["target_id"] in npc_ids, f"npc={obj['target_id']}")
+                elif obj["kind"] == "echo":
+                    record(f"quest_obj_echo:{q['id']}", obj["target_id"] in combat.get("echoes", {}).get("places", {}), f"eco={obj['target_id']}")
+                elif obj["kind"] == "skirmish":
+                    grades = {"any"} | {grade["id"] for grade in combat.get("skirmish", {}).get("grades", [])}
+                    record(f"quest_obj_skirmish:{q['id']}", obj["target_id"] in grades, f"dificuldade={obj['target_id']}")
+                elif obj["kind"] == "escort":
+                    record(f"quest_obj_escort:{q['id']}:{obj['target_id']}", obj["target_id"] in {e["id"] for m in maps for e in m.get("escorts", [])}, f"escolta={obj['target_id']}")
+                elif obj["kind"] == "pastime":
+                    record(f"quest_obj_pastime:{q['id']}", obj["count"] <= sum(len(m.get("pastimes", [])) for m in maps), f"{obj['count']} passatempos")
                 elif obj["kind"] == "visit_poi":
                     record(f"quest_obj_poi:{q['id']}:{obj['target_id']}", obj["target_id"] in poi_ids, f"poi={obj['target_id']}")
+            for material_id in q["rewards"].get("materials", {}):
+                record(f"quest_reward_material:{q['id']}:{material_id}", material_id in {m["id"] for m in economy.get("materials", [])}, f"material={material_id}")
             for item_id in q["rewards"].get("items", []):
                 record(f"quest_reward_item:{q['id']}:{item_id}", item_id in item_ids, f"item={item_id}")
 
@@ -103,7 +114,9 @@ class QATestAgent(BaseAgent):
             record(f"class_weapon:{c['id']}", c["starting_weapon"] in item_ids, f"arma={c['starting_weapon']}")
             record(f"class_wings:{c['id']}", c["signature_wings"] in item_ids, f"asas={c['signature_wings']}")
             class_skills = [s for s in combat.get("skills", []) if s["class_id"] == c["id"]]
-            record(f"class_skills_count:{c['id']}", len(class_skills) >= 3, f"{len(class_skills)} skills cadastradas (mínimo 3)")
+            record(f"class_skills_count:{c['id']}", len(class_skills) == 4, f"{len(class_skills)} skills cadastradas (esperado 4)")
+            own_passives = [p for p in combat.get("passives", []) if p["class_id"] == c["id"]]
+            record(f"class_passive:{c['id']}", len(own_passives) == 1 and all(len(p["values"]) == len(p["levels"]) == len(p["notes"]) for p in own_passives), "Uma passiva, com um valor por grau")
 
         for s in combat.get("skills", []):
             record(f"skill_class_valid:{s['id']}", s["class_id"] in class_ids, f"class_id={s['class_id']}")
@@ -146,7 +159,7 @@ class QATestAgent(BaseAgent):
         # 6. Validação da economia
         xp_curve = economy.get("xp_curve", [])
         monotonic = all(xp_curve[i]["xp_to_next"] < xp_curve[i + 1]["xp_to_next"] for i in range(len(xp_curve) - 1))
-        record("economy_xp_monotonic", monotonic and len(xp_curve) == 50, f"Curva estritamente crescente com {len(xp_curve)} níveis")
+        record("economy_xp_monotonic", monotonic and len(xp_curve) == int(context.get("progression", {}).get("max_level", 0)), f"Curva estritamente crescente com {len(xp_curve)} níveis")
 
         material_ids = {m["id"] for m in economy.get("materials", [])}
         used_materials = {i for row in economy.get("upgrade_table", []) for option in row["material_options"] for i in option}
@@ -178,7 +191,7 @@ class QATestAgent(BaseAgent):
         astray = []
         for map_id, life in village.items():
             names = {person["name"] for person in life["villagers"]}
-            half = max(sizes[map_id]) / 2 if isinstance(sizes[map_id], (list, tuple)) else 256
+            half = max(sizes[map_id].values()) / 2
             for person in life["villagers"]:
                 if not person["lines"] or not (person["stops"] or person.get("follows") in names):
                     astray.append(person["name"])
@@ -199,6 +212,42 @@ class QATestAgent(BaseAgent):
         for m in maps:
             for sp in m["spawn_zones"]:
                 record(f"spawn_monster_valid:{m['id']}:{sp['monster_id']}", sp["monster_id"] in monster_ids, f"monstro={sp['monster_id']}")
+
+            for summon in m.get("summons", []):
+                record(f"summon_valid:{m['id']}:{summon['monster_id']}", summon["monster_id"] in monster_ids and summon["quest"] in quest_ids, f"chefe={summon['monster_id']}, missão={summon['quest']}")
+            for zone in m["spawn_zones"] + m["portals"]:
+                if "needs_quest" in zone:
+                    target = zone.get("monster_id", zone.get("to_map"))
+                    record(f"needs_quest:{m['id']}:{target}", zone["needs_quest"] in quest_ids, f"missão={zone['needs_quest']}")
+            for site in m.get("skirmishes", []):
+                known = set(site["monsters"] + [site["captain"]]) <= monster_ids and site["poi"] in poi_ids and site["kind"] in ("waves", "hold", "hunt")
+                record(f"skirmish_valid:{m['id']}:{site['id']}", known, f"inimigos={site['monsters']}, capitão={site['captain']}")
+            for escort in m.get("escorts", []):
+                fights = escort["ambushes"]
+                known = {monster for fight in fights for monster in fight["monsters"]} <= monster_ids and escort["quest"] in quest_ids
+                known = known and all(0 < fight["at"] < len(escort["route"]) for fight in fights) and all(int(step) < len(escort["route"]) for step in escort["lines"])
+                record(f"escort_valid:{m['id']}:{escort['id']}", known and escort["npc"] in npc_ids | {""}, f"{len(escort['route'])} pontos e {len(fights)} emboscadas")
+            for npc in m["npcs"]:
+                gates = {npc[key] for key in ("needs_quest", "until_quest") if key in npc}
+                record(f"npc_gate:{m['id']}:{npc['id']}", gates <= quest_ids, f"missões={sorted(gates)}") if gates else None
+        skirmish = combat.get("skirmish", {})
+        gates = [grade["needs_quest"] for grade in skirmish.get("grades", []) if "needs_quest" in grade]
+        record("skirmish_grades", len(skirmish.get("grades", [])) >= 3 and set(gates) <= quest_ids, f"{len(skirmish.get('grades', []))} dificuldades de combate")
+        places = combat.get("echoes", {}).get("places", {})
+        record("echo_places", set(places) <= map_ids and {place["quest"] for place in places.values()} <= quest_ids, f"Ecos em {sorted(places)}")
+        shop = economy.get("hour_shop", [])
+        lost_offers = [offer["id"] for offer in shop if offer["kind"] == "material" and offer["target"] not in material_ids]
+        record("hour_shop_offers", bool(shop) and not lost_offers and all(offer["cost"] > 0 for offer in shop), f"{len(shop)} trocas por Fragmentos de Hora")
+
+        dew = economy.get("dew_shop", [])
+        mounts = {mount["id"] for mount in economy.get("mounts", [])}
+        lost_dew = [offer["id"] for offer in dew if offer["kind"] == "material" and offer["target"] not in material_ids or offer["kind"] == "mount" and offer["target"] not in mounts]
+        record("dew_shop_offers", bool(dew) and not lost_dew and all(offer["cost"] > 0 for offer in dew), f"{len(dew)} trocas por Gotas do Orvalho")
+
+        # Todo alvo de caça precisa existir em algum lugar.
+        found = {zone["monster_id"] for m in maps for zone in m["spawn_zones"] + m.get("summons", []) + m.get("world_bosses", [])}
+        nowhere = sorted({obj["target_id"] for q in quests for obj in q["objectives"] if obj["kind"] == "kill"} - found)
+        record("quest_targets_on_maps", not nowhere, "Todo alvo de missão aparece em um mapa" if not nowhere else f"Alvos sem lugar: {nowhere}")
 
         passed_count = sum(1 for c in checks if c["passed"])
         report = {

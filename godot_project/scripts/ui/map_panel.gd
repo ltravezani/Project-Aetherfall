@@ -50,9 +50,15 @@ func _fill_legend(map: GameMap) -> void:
 			ItemIcon.labeled(_legend, role[0], role[1], UiStyle.TEXT, 13)
 	if map.stash_spot != Vector2.INF and not "stash" in icons:
 		ItemIcon.labeled(_legend, "stash", "Seu baú", UiStyle.TEXT, 13)
-	if map.map["spawn_zones"].any(func(zone: Dictionary) -> bool: return GameDatabase.get_monster_by_id(zone["monster_id"])["tier"] == "boss"):
+	if (map.map["spawn_zones"] + map.map.get("summons", [])).any(func(zone: Dictionary) -> bool: return GameDatabase.get_monster_by_id(zone["monster_id"])["tier"] == "boss"):
 		ItemIcon.labeled(_legend, "boss", "Chefe", UiStyle.TEXT, 13)
-	for entry: Array in [[MapView.PERSON, "Moradores"], [Color("#ff5a48"), "Monstros perto"], [UiStyle.GOLD, "Objetivo"]]:
+	for entry: Array in [[QuestLog.MAIN_COLOR, "História principal"], [QuestLog.SIDE_COLOR, "Contratos, secundárias\ne eventos"]]:
+		var row := UiStyle.row(_legend, 7)
+		var sign := UiStyle.label(row, "!", entry[0], 20)
+		sign.custom_minimum_size.x = 20.0
+		sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UiStyle.label(row, entry[1], UiStyle.TEXT, 13)
+	for entry: Array in [[MapView.PERSON, "Moradores"], [Color("#ff5a48"), "Monstros perto"], [UiStyle.GOLD, "Objetivo (losango)"]]:
 		var line := UiStyle.row(_legend, 7)
 		var dot := Control.new()
 		dot.custom_minimum_size = Vector2(20, 20)

@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dungeons/ithravel_castle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/map_base.tscn" id="base"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.03, 0.02, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.84, 1, 1)
+ambient_light_energy = 0.75
+tonemap_mode = 3
+glow_enabled = true
+glow_hdr_threshold = 0.9
+adjustment_enabled = true
+adjustment_saturation = 1.0
+fog_enabled = true
+fog_light_color = Color(0.17, 0.13, 0.36, 1)
+fog_density = 0.008
+
+[node name="IthravelCastle" instance=ExtResource("base")]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_edit_mode = 0
+rotation = Vector3(-0.95, 0.7, 0)
+light_color = Color(0.78, 0.84, 1, 1)
+light_energy = 0.7
+shadow_enabled = true
+
+[node name="Player" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 124)

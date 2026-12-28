@@ -12,6 +12,11 @@ uniform float shadow_cut : hint_range(0.0, 1.0) = 0.42;
 uniform float shadow_smoothness : hint_range(0.01, 0.35) = 0.09;
 uniform vec4 shadow_tint : source_color = vec4(0.42, 0.44, 0.62, 1.0);
 
+// Faixa do meio, entre a sombra e a luz, e o reflexo recortado das peças de metal.
+uniform float light_cut : hint_range(0.0, 1.0) = 0.66;
+uniform float mid_light : hint_range(0.0, 1.0) = 0.84;
+uniform float shine : hint_range(0.0, 2.0) = 0.0;
+
 uniform vec4 rim_color : source_color = vec4(1.0, 0.78, 0.5, 1.0);
 uniform float rim_strength : hint_range(0.0, 2.0) = 0.7;
 uniform float rim_power : hint_range(1.0, 8.0) = 3.2;
@@ -48,7 +53,10 @@ void fragment() {
 void light() {
 	float ndotl = dot(NORMAL, LIGHT) * 0.5 + 0.5;
 	float band = smoothstep(shadow_cut - shadow_smoothness, shadow_cut + shadow_smoothness, ndotl);
-	vec3 lit = mix(shadow_tint.rgb, vec3(1.0), band);
+	float high = smoothstep(light_cut - shadow_smoothness, light_cut + shadow_smoothness, ndotl);
+	vec3 lit = mix(shadow_tint.rgb, vec3(mix(mid_light, 1.0, high)), band);
 	// O Godot multiplica DIFFUSE_LIGHT por ALBEDO depois; multiplicar aqui escureceria as cores.
 	DIFFUSE_LIGHT += LIGHT_COLOR * ATTENUATION * lit / PI;
+	float glint = pow(max(dot(NORMAL, normalize(LIGHT + VIEW)), 0.0), 48.0);
+	SPECULAR_LIGHT += LIGHT_COLOR * ATTENUATION * smoothstep(0.35, 0.55, glint) * shine * 0.12;
 }

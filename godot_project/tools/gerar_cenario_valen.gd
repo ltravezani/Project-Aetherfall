@@ -7,7 +7,7 @@ extends SceneTree
 ##
 ## ATENÇÃO: rodar de novo apaga mudanças feitas à mão nessa cena.
 ##
-## Modelos: "b/" construções, "p/" objetos, "n/" natureza, "v/" vila, "s/" cenas prontas.
+## Modelos: "b/" construções, "p/" objetos, "n/" natureza, "v/" vila, "f/" kit futurista, "s/" cenas prontas.
 
 const OUTPUT := "res://scenes/world/valen_dressing.tscn"
 const SOURCES := {
@@ -16,6 +16,7 @@ const SOURCES := {
 	"p": "res://assets/environment/props/%s.gltf",
 	"n": "res://assets/environment/nature/%s.gltf",
 	"v": "res://assets/environment/village/%s.gltf",
+	"f": "res://assets/environment/future/%s.gltf",
 }
 ## Distância máxima até algo interessante; maps.json pede 18 m e aqui sobra uma folga.
 const FILL_DISTANCE := 13.0
@@ -512,17 +513,7 @@ func _weapon_stand(x: float, z: float, yaw: float) -> void:
 
 func _signpost(x: float, z: float, text: String, yaw: float) -> void:
 	var node := _put("b/signpost", x, z, rad_to_deg(yaw))
-	var label := Label3D.new()
-	label.name = "Text"
-	label.text = text
-	label.font_size = 40
-	label.outline_size = 8
-	label.pixel_size = 0.0042
-	label.modulate = Color("#fff1cf")
-	label.visibility_range_end = 30.0
-	label.transform = node.transform * Transform3D(Basis.IDENTITY, Vector3(0.0, 2.0, 0.14))
-	_area.add_child(label, true)
-	label.owner = _root
+	node.set("text", text)
 
 
 ## Cerca reta entre dois pontos; com portão, deixa o trecho do meio aberto.

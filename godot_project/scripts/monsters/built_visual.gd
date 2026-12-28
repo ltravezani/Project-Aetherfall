@@ -39,7 +39,7 @@ func flash() -> void:
 		part.material_overlay = _flash_material
 	create_tween().tween_callback(func() -> void:
 		for part in _parts:
-			part.material_overlay = null).set_delay(0.09)
+			part.material_overlay = Outline.overlay()).set_delay(0.09)
 
 
 ## Articulação: um nó vazio que gira as peças presas a ele.

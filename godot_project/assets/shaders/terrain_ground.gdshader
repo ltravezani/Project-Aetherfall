@@ -2,7 +2,7 @@
 // This shader is the minimum needed to allow the terrain to function, without any texturing.
 
 shader_type spatial;
-render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_burley,specular_schlick_ggx,skip_vertex_transform;
+render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_lambert,specular_schlick_ggx,ambient_light_disabled,skip_vertex_transform;
 
 /* This is an example stripped down shader with maximum performance in mind.
  * Only Autoshader/Base/Over/Blend/Holes/Colormap are supported.
@@ -59,6 +59,9 @@ uniform vec3 ground_tint[8];
 uniform float ground_snow[8];
 // Chuva: 0 seco, 1 encharcado e com poças (scripts/world/weather.gd).
 uniform float ground_wet = 0.0;
+// Luz ambiente do mapa, em cor linear (scripts/world/lamp_keeper.gd). Somada aqui em vez de vir do ambiente,
+// porque o reflexo do céu custa caro na placa integrada e o chão é fosco.
+uniform vec3 ground_ambient = vec3(0.12, 0.12, 0.2);
 uniform highp sampler2DArray _height_maps : repeat_disable;
 uniform highp sampler2DArray _control_maps : repeat_disable;
 uniform highp sampler2DArray _color_maps : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -100,6 +103,8 @@ varying float v_vertex_xz_dist;
 varying vec3 v_normal;
 varying vec3 v_camera_pos;
 varying mat3 TBN;
+// Variação larga de tom (rgb) e vãos onde a poça se forma (a). Muda devagar: basta uma leitura por vértice.
+varying vec4 v_macro;
 
 ////////////////////////
 // Vertex
@@ -194,6 +199,11 @@ float interpolated_height(vec2 pos) {
 	return h;
 }
 
+mat2 rotate_plane(float angle) {
+	float c = cos(angle), s = sin(angle);
+	return mat2(vec2(c, s), vec2(-s, c));
+}
+
 void vertex() {
 	// Save Camera Position to varying for access in later functions
 	v_camera_pos = MAIN_CAM_INV_VIEW_MATRIX[3].xyz;
@@ -268,6 +278,14 @@ void vertex() {
 		v_normal = normalize(vec3(h - u, _vertex_spacing, h - v));
 	}
 
+	v_macro = vec4(1.0, 1.0, 1.0, 0.5);
+	if (macro_variation_enabled) {
+		float noise1 = textureLod(noise_texture, (UV * noise1_scale * .1 + noise1_offset) * rotate_plane(noise1_angle), 1.0).r;
+		float noise2 = textureLod(noise_texture, UV * noise2_scale * .1, 1.0).r;
+		vec3 macrov = mix(macro_variation1, vec3(1.), noise1) * mix(macro_variation2, vec3(1.), noise2);
+		v_macro = vec4(mix(vec3(1.0), macrov, clamp(v_normal.y + macro_variation_slope, 0., 1.)), noise1);
+	}
+
 	// Convert model space to view space w/ skip_vertex_transform render mode
 	VERTEX = (VIEW_MATRIX * vec4(v_vertex, 1.0)).xyz;
 
@@ -284,11 +302,6 @@ void vertex() {
 ////////////////////////
 // Fragment
 ////////////////////////
-
-mat2 rotate_plane(float angle) {
-	float c = cos(angle), s = sin(angle);
-	return mat2(vec2(c, s), vec2(-s, c));
-}
 
 void fragment() {
 	// Recover UVs
@@ -408,7 +421,7 @@ void fragment() {
 			for (int t = 0; t < 2; t++) {
 				int id = texture_ids[i][t];
 				uint mask = 1u << uint(id);
-				if ((id_read & mask) == 0u) {
+				if ((id_read & mask) == 0u && t_weights[i][t] > 0.002) {
 					// Set this id bit
 					id_read |= mask;
 					float id_w = t_weights[i][t];
@@ -446,23 +459,11 @@ void fragment() {
 		ao *= weight_inv;
 	}
 
-	// Macro variation. 2 lookups
-	vec3 macrov = vec3(1.);
-	float hollow = 0.5;
-	if (macro_variation_enabled) {
-		float noise1 = texture(noise_texture, (uv * noise1_scale * .1 + noise1_offset) * rotate_plane(noise1_angle)).r;
-		float noise2 = texture(noise_texture, uv * noise2_scale * .1).r;
-		hollow = noise1;
-		macrov = mix(macro_variation1, vec3(1.), noise1);
-		macrov *= mix(macro_variation2, vec3(1.), noise2);
-		macrov = mix(vec3(1.0), macrov, clamp(v_normal.y + macro_variation_slope, 0., 1.));
-	}
-
 	// Wetness/roughness modifier, converting 0 - 1 range to -1 to 1 range, clamped to Godot roughness values
 	float roughness = clamp(fma(color_map.a - 0.5, 2.0, normal_rough.a), 0., 1.);
 
 	// Apply PBR
-	ALBEDO = albedo_height.rgb * color_map.rgb * macrov;
+	ALBEDO = albedo_height.rgb * color_map.rgb * v_macro.rgb;
 	ROUGHNESS = roughness;
 	SPECULAR = 1. - roughness;
 	// Repack final normal map value.
@@ -470,7 +471,7 @@ void fragment() {
 	NORMAL_MAP_DEPTH = normal_map_depth;
 	if (ground_wet > 0.0) {
 		// As poças enchem primeiro os vãos entre as pedras e as partes planas.
-		float level = hollow * 0.7 + (1.0 - albedo_height.a) * 0.45;
+		float level = v_macro.a * 0.7 + (1.0 - albedo_height.a) * 0.45;
 		float puddle = smoothstep(0.66, 0.74, level + (ground_wet - 1.0) * 0.3) * smoothstep(0.965, 0.995, v_normal.y);
 		ALBEDO *= mix(1.0, 0.68 - puddle * 0.22, ground_wet);
 		ALBEDO += vec3(0.035, 0.045, 0.07) * puddle * ground_wet;
@@ -481,5 +482,6 @@ void fragment() {
 
 	AO = clamp(ao, 0., 1.);
 	AO_LIGHT_AFFECT = ao_affect;
+	EMISSION = ALBEDO * ground_ambient * AO;
 
 }

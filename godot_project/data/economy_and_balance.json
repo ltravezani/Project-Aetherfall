@@ -4,7 +4,7 @@
     "generated_by": "economy_balance_agent",
     "strategy_domain": "xp_curve_drops_and_upgrades",
     "style_profile": "Semi-Anime Stylized Fantasy (Aura Kingdom contido + Torchlight II)",
-    "generated_at": "2026-12-26T18:16:57.555311+00:00",
+    "generated_at": "2026-12-28T15:37:39.031513+00:00",
     "schema_version": "1.0.0"
   },
   "data": {
@@ -256,8 +256,308 @@
       },
       {
         "level": 50,
-        "xp_to_next": 63577,
+        "xp_to_next": 75100,
         "recommended_power": 445
+      },
+      {
+        "level": 51,
+        "xp_to_next": 92400,
+        "recommended_power": 453
+      },
+      {
+        "level": 52,
+        "xp_to_next": 111500,
+        "recommended_power": 462
+      },
+      {
+        "level": 53,
+        "xp_to_next": 132400,
+        "recommended_power": 470
+      },
+      {
+        "level": 54,
+        "xp_to_next": 155100,
+        "recommended_power": 479
+      },
+      {
+        "level": 55,
+        "xp_to_next": 179900,
+        "recommended_power": 487
+      },
+      {
+        "level": 56,
+        "xp_to_next": 206700,
+        "recommended_power": 496
+      },
+      {
+        "level": 57,
+        "xp_to_next": 235800,
+        "recommended_power": 504
+      },
+      {
+        "level": 58,
+        "xp_to_next": 267100,
+        "recommended_power": 513
+      },
+      {
+        "level": 59,
+        "xp_to_next": 300900,
+        "recommended_power": 521
+      },
+      {
+        "level": 60,
+        "xp_to_next": 337200,
+        "recommended_power": 530
+      },
+      {
+        "level": 61,
+        "xp_to_next": 376200,
+        "recommended_power": 538
+      },
+      {
+        "level": 62,
+        "xp_to_next": 417800,
+        "recommended_power": 547
+      },
+      {
+        "level": 63,
+        "xp_to_next": 462400,
+        "recommended_power": 555
+      },
+      {
+        "level": 64,
+        "xp_to_next": 509900,
+        "recommended_power": 564
+      },
+      {
+        "level": 65,
+        "xp_to_next": 560600,
+        "recommended_power": 572
+      },
+      {
+        "level": 66,
+        "xp_to_next": 614400,
+        "recommended_power": 581
+      },
+      {
+        "level": 67,
+        "xp_to_next": 671700,
+        "recommended_power": 589
+      },
+      {
+        "level": 68,
+        "xp_to_next": 732400,
+        "recommended_power": 598
+      },
+      {
+        "level": 69,
+        "xp_to_next": 796700,
+        "recommended_power": 606
+      },
+      {
+        "level": 70,
+        "xp_to_next": 864800,
+        "recommended_power": 615
+      },
+      {
+        "level": 71,
+        "xp_to_next": 936700,
+        "recommended_power": 623
+      },
+      {
+        "level": 72,
+        "xp_to_next": 1012700,
+        "recommended_power": 632
+      },
+      {
+        "level": 73,
+        "xp_to_next": 1092800,
+        "recommended_power": 640
+      },
+      {
+        "level": 74,
+        "xp_to_next": 1177300,
+        "recommended_power": 649
+      },
+      {
+        "level": 75,
+        "xp_to_next": 1266100,
+        "recommended_power": 657
+      },
+      {
+        "level": 76,
+        "xp_to_next": 1349000,
+        "recommended_power": 666
+      },
+      {
+        "level": 77,
+        "xp_to_next": 1435900,
+        "recommended_power": 674
+      },
+      {
+        "level": 78,
+        "xp_to_next": 1526700,
+        "recommended_power": 683
+      },
+      {
+        "level": 79,
+        "xp_to_next": 1621700,
+        "recommended_power": 691
+      },
+      {
+        "level": 80,
+        "xp_to_next": 1720900,
+        "recommended_power": 700
+      },
+      {
+        "level": 81,
+        "xp_to_next": 1824500,
+        "recommended_power": 708
+      },
+      {
+        "level": 82,
+        "xp_to_next": 1932600,
+        "recommended_power": 717
+      },
+      {
+        "level": 83,
+        "xp_to_next": 2045300,
+        "recommended_power": 725
+      },
+      {
+        "level": 84,
+        "xp_to_next": 2162800,
+        "recommended_power": 734
+      },
+      {
+        "level": 85,
+        "xp_to_next": 2285200,
+        "recommended_power": 742
+      },
+      {
+        "level": 86,
+        "xp_to_next": 2412600,
+        "recommended_power": 751
+      },
+      {
+        "level": 87,
+        "xp_to_next": 2545100,
+        "recommended_power": 759
+      },
+      {
+        "level": 88,
+        "xp_to_next": 2682900,
+        "recommended_power": 768
+      },
+      {
+        "level": 89,
+        "xp_to_next": 2826200,
+        "recommended_power": 776
+      },
+      {
+        "level": 90,
+        "xp_to_next": 2975000,
+        "recommended_power": 785
+      },
+      {
+        "level": 91,
+        "xp_to_next": 3129500,
+        "recommended_power": 793
+      },
+      {
+        "level": 92,
+        "xp_to_next": 3289900,
+        "recommended_power": 802
+      },
+      {
+        "level": 93,
+        "xp_to_next": 3456200,
+        "recommended_power": 810
+      },
+      {
+        "level": 94,
+        "xp_to_next": 3628700,
+        "recommended_power": 819
+      },
+      {
+        "level": 95,
+        "xp_to_next": 3807500,
+        "recommended_power": 827
+      },
+      {
+        "level": 96,
+        "xp_to_next": 3992700,
+        "recommended_power": 836
+      },
+      {
+        "level": 97,
+        "xp_to_next": 4184500,
+        "recommended_power": 844
+      },
+      {
+        "level": 98,
+        "xp_to_next": 4383000,
+        "recommended_power": 853
+      },
+      {
+        "level": 99,
+        "xp_to_next": 4588400,
+        "recommended_power": 861
+      },
+      {
+        "level": 100,
+        "xp_to_next": 4800800,
+        "recommended_power": 870
+      },
+      {
+        "level": 101,
+        "xp_to_next": 5020400,
+        "recommended_power": 878
+      },
+      {
+        "level": 102,
+        "xp_to_next": 5247400,
+        "recommended_power": 887
+      },
+      {
+        "level": 103,
+        "xp_to_next": 5482000,
+        "recommended_power": 895
+      },
+      {
+        "level": 104,
+        "xp_to_next": 5724200,
+        "recommended_power": 904
+      },
+      {
+        "level": 105,
+        "xp_to_next": 5974200,
+        "recommended_power": 912
+      },
+      {
+        "level": 106,
+        "xp_to_next": 6232300,
+        "recommended_power": 921
+      },
+      {
+        "level": 107,
+        "xp_to_next": 6498500,
+        "recommended_power": 929
+      },
+      {
+        "level": 108,
+        "xp_to_next": 6773100,
+        "recommended_power": 938
+      },
+      {
+        "level": 109,
+        "xp_to_next": 7056200,
+        "recommended_power": 946
+      },
+      {
+        "level": 110,
+        "xp_to_next": 7348000,
+        "recommended_power": 955
       }
     ],
     "materials": [
@@ -295,6 +595,16 @@
         "id": "mat_protection",
         "name": "Amuleto de Proteção",
         "color_hex": "#F5F5F4"
+      },
+      {
+        "id": "mat_hour_shard",
+        "name": "Fragmento de Hora",
+        "color_hex": "#B08CFF"
+      },
+      {
+        "id": "mat_dew_drop",
+        "name": "Gota do Orvalho",
+        "color_hex": "#8CF5D2"
       }
     ],
     "upgrade_table": [
@@ -608,6 +918,239 @@
           "mat_protection": 0.5,
           "mat_cinder_core": 0.35
         }
+      },
+      "boss_alaric_thaw_prince": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 6,
+        "equipment_rolls": 5,
+        "unique_chance": 0.6,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.1,
+          "excellent": 0.45,
+          "ancient": 0.45
+        },
+        "featured_drops": [
+          "wpn_spring_oath",
+          "acc_prince_ring"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 0.7,
+          "mat_cinder_core": 0.7
+        }
+      },
+      "boss_hand_hours": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 5,
+        "equipment_rolls": 4,
+        "unique_chance": 0.45,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.15,
+          "excellent": 0.5,
+          "ancient": 0.35
+        },
+        "featured_drops": [
+          "wpn_slag_cannon",
+          "wpn_vesper_oath",
+          "acc_wrong_hour_ring"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 0.9,
+          "mat_protection": 0.6,
+          "mat_cinder_core": 0.6,
+          "mat_hour_shard": 1.0
+        }
+      },
+      "boss_hand_minutes": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 5,
+        "equipment_rolls": 4,
+        "unique_chance": 0.45,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.15,
+          "excellent": 0.5,
+          "ancient": 0.35
+        },
+        "featured_drops": [
+          "wpn_wire_bow",
+          "wpn_glass_garden",
+          "acc_glass_seed_earrings"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 0.9,
+          "mat_protection": 0.6,
+          "mat_cinder_core": 0.6,
+          "mat_hour_shard": 1.0
+        }
+      },
+      "boss_hand_seconds": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 5,
+        "equipment_rolls": 4,
+        "unique_chance": 0.45,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.15,
+          "excellent": 0.5,
+          "ancient": 0.35
+        },
+        "featured_drops": [
+          "acc_vesper_hourglass",
+          "wpn_glass_garden",
+          "wpn_vesper_oath"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 0.9,
+          "mat_protection": 0.6,
+          "mat_cinder_core": 0.6,
+          "mat_hour_shard": 1.0
+        }
+      },
+      "boss_meridian": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 8,
+        "equipment_rolls": 6,
+        "unique_chance": 0.7,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.0,
+          "excellent": 0.45,
+          "ancient": 0.55
+        },
+        "featured_drops": [
+          "wpn_hour_hand",
+          "wpn_noon_star",
+          "wpn_second_bow",
+          "wpn_minute_cutter",
+          "acc_meridian_ring"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 1.0,
+          "mat_cinder_core": 1.0,
+          "mat_hour_shard": 1.0
+        }
+      },
+      "boss_bell_ringer": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 10,
+        "equipment_rolls": 6,
+        "unique_chance": 0.6,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.0,
+          "excellent": 0.35,
+          "ancient": 0.65
+        },
+        "featured_drops": [
+          "unq_last_gate_helm",
+          "unq_stolen_minutes",
+          "unq_patient_sky",
+          "unq_restless_boiler",
+          "wing_vesper_banner",
+          "wing_glass_choir",
+          "wing_sunless_moth",
+          "wing_noon_gears"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 1.0,
+          "mat_cinder_core": 1.0,
+          "mat_hour_shard": 1.0
+        }
+      },
+      "boss_othrael": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 6,
+        "equipment_rolls": 5,
+        "unique_chance": 0.5,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.05,
+          "excellent": 0.5,
+          "ancient": 0.45
+        },
+        "featured_drops": [
+          "acc_leaf_earrings",
+          "acc_dew_pendant",
+          "wpn_hour_hand",
+          "bts_dawn"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 0.9,
+          "mat_cinder_core": 0.9,
+          "mat_dew_drop": 1.0
+        }
+      },
+      "boss_castellan": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 7,
+        "equipment_rolls": 5,
+        "unique_chance": 0.55,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.0,
+          "excellent": 0.5,
+          "ancient": 0.5
+        },
+        "featured_drops": [
+          "arm_dawn",
+          "hlm_dawn",
+          "pnt_dawn",
+          "glv_dawn"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 0.9,
+          "mat_cinder_core": 0.9,
+          "mat_dew_drop": 1.0
+        }
+      },
+      "boss_naevra": {
+        "gold_chance": 1.0,
+        "guaranteed_gems": 10,
+        "equipment_rolls": 7,
+        "unique_chance": 0.75,
+        "rarity_weights": {
+          "normal": 0.0,
+          "magic": 0.0,
+          "rare": 0.0,
+          "excellent": 0.3,
+          "ancient": 0.7
+        },
+        "featured_drops": [
+          "wpn_dawn_branch",
+          "wing_dawn_feathers",
+          "acc_naevra_ring",
+          "arm_dawn"
+        ],
+        "material_chances": {
+          "mat_star_crystal": 1.0,
+          "gem_chaos": 1.0,
+          "mat_protection": 0.9,
+          "mat_cinder_core": 0.9,
+          "mat_dew_drop": 1.0
+        }
       }
     },
     "mounts": [
@@ -616,7 +1159,7 @@
         "name": "Corcel de Latão",
         "price": 2500,
         "level": 8,
-        "speed": 0.45,
+        "speed": 0.2,
         "text": "O modelo do estábulo do Bastião: caldeira pequena, coração teimoso."
       },
       {
@@ -624,7 +1167,7 @@
         "name": "Cervo a Vapor",
         "price": 12000,
         "level": 18,
-        "speed": 0.6,
+        "speed": 0.28,
         "text": "Feito para as trilhas de Sylvara. Os galhos acendem quando ele corre."
       },
       {
@@ -632,9 +1175,190 @@
         "name": "Corcel do Inverno",
         "price": 0,
         "level": 26,
-        "speed": 0.75,
+        "speed": 0.35,
         "text": "Só atende a quem venceu a dona da Torre Perdida."
+      },
+      {
+        "id": "mnt_black_iron",
+        "name": "Corcel de Ferro Negro",
+        "price": 90000,
+        "level": 55,
+        "speed": 0.35,
+        "text": "Chegou a Valen cem anos antes de ser montado. Toren jura que ele já sabia o próprio nome."
+      },
+      {
+        "id": "mnt_bell_strider",
+        "name": "Andarilho do Sino",
+        "price": 0,
+        "level": 75,
+        "speed": 0.38,
+        "text": "Feito do que sobrou do Sineiro das Três Horas. Cada passo dele bate certo."
+      },
+      {
+        "id": "mnt_white_stag",
+        "name": "Cervo Branco",
+        "price": 0,
+        "level": 95,
+        "speed": 0.42,
+        "text": "Filho de Othrael. O Thandor não vende: troca, com a Savra de testemunha, e só com quem o cervo escolher."
       }
-    ]
+    ],
+    "hour_shop": [
+      {
+        "id": "offer_bless",
+        "name": "Três Joias da Bênção",
+        "kind": "material",
+        "target": "gem_bless",
+        "count": 3,
+        "cost": 4
+      },
+      {
+        "id": "offer_soul",
+        "name": "Três Joias da Alma",
+        "kind": "material",
+        "target": "gem_soul",
+        "count": 3,
+        "cost": 6
+      },
+      {
+        "id": "offer_protection",
+        "name": "Amuleto de Proteção",
+        "kind": "material",
+        "target": "mat_protection",
+        "count": 1,
+        "cost": 8
+      },
+      {
+        "id": "offer_core",
+        "name": "Núcleo do Rei Cinza",
+        "kind": "material",
+        "target": "mat_cinder_core",
+        "count": 1,
+        "cost": 10
+      },
+      {
+        "id": "offer_set",
+        "name": "Peça do conjunto de Vésper da sua classe",
+        "kind": "set",
+        "target": "",
+        "level": 80,
+        "count": 1,
+        "cost": 30
+      },
+      {
+        "id": "offer_weapon",
+        "name": "Arma da resistência da sua classe",
+        "kind": "weapon",
+        "target": "",
+        "level": 75,
+        "count": 1,
+        "cost": 45
+      },
+      {
+        "id": "offer_wings",
+        "name": "Asas de Vésper da sua classe",
+        "kind": "wings",
+        "target": "",
+        "level": 80,
+        "count": 1,
+        "cost": 80
+      },
+      {
+        "id": "offer_unique",
+        "name": "Item único do Sineiro para a sua classe",
+        "kind": "unique",
+        "target": "",
+        "level": 80,
+        "count": 1,
+        "cost": 120
+      }
+    ],
+    "dew_shop": [
+      {
+        "id": "dew_soul",
+        "name": "Quatro Joias da Alma",
+        "kind": "material",
+        "target": "gem_soul",
+        "count": 4,
+        "cost": 6
+      },
+      {
+        "id": "dew_chaos",
+        "name": "Três Joias do Caos",
+        "kind": "material",
+        "target": "gem_chaos",
+        "count": 3,
+        "cost": 8
+      },
+      {
+        "id": "dew_protection",
+        "name": "Amuleto de Proteção",
+        "kind": "material",
+        "target": "mat_protection",
+        "count": 1,
+        "cost": 7
+      },
+      {
+        "id": "dew_core",
+        "name": "Núcleo do Rei Cinza",
+        "kind": "material",
+        "target": "mat_cinder_core",
+        "count": 1,
+        "cost": 9
+      },
+      {
+        "id": "dew_set",
+        "name": "Peça do conjunto de Altacopa da sua classe",
+        "kind": "set",
+        "target": "",
+        "level": 100,
+        "count": 1,
+        "cost": 40
+      },
+      {
+        "id": "dew_weapon",
+        "name": "Arma de Altacopa da sua classe",
+        "kind": "weapon",
+        "target": "",
+        "level": 100,
+        "count": 1,
+        "cost": 70
+      },
+      {
+        "id": "dew_wings",
+        "name": "Asas de Altacopa da sua classe",
+        "kind": "wings",
+        "target": "",
+        "level": 100,
+        "count": 1,
+        "cost": 110
+      },
+      {
+        "id": "dew_mount",
+        "name": "Cervo Branco",
+        "kind": "mount",
+        "target": "mnt_white_stag",
+        "level": 95,
+        "count": 1,
+        "cost": 90
+      }
+    ],
+    "coin_drops": {
+      "normal": [
+        0.3,
+        1,
+        1
+      ],
+      "elite": [
+        1.0,
+        1,
+        2
+      ],
+      "boss": [
+        1.0,
+        8,
+        12
+      ]
+    }
   }
 }

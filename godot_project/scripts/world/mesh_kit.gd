@@ -2,6 +2,14 @@ class_name MeshKit
 extends RefCounted
 ## Formas montadas por código, usadas pelas plantas, ruínas e criaturas que não vêm de modelos prontos.
 
+## Malhas prontas, por espécie. As espécies com corpo de personagem as guardam aqui: uma variável estática no
+## arquivo delas prende todos os scripts na memória, e o Godot enche o terminal de avisos ao fechar.
+static var _shelves: Dictionary[String, Dictionary] = {}
+
+
+static func shelf(id: String) -> Dictionary:
+	return _shelves.get_or_add(id, {})
+
 
 static func begin() -> SurfaceTool:
 	var tool := SurfaceTool.new()

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ysm_loom_mesh.res" id="1_vtri7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_la0we"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3i6bb"]
+size = Vector3(0.9, 4, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_t6ayj"]
+size = Vector3(4.6, 1.8, 1.2)
+
+[node name="YsmLoom" type="Node3D" unique_id=981929353]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=112384654]
+mesh = ExtResource("1_vtri7")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1617179076]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=704031005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.7, 2, 0)
+shape = SubResource("BoxShape3D_la0we")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=303425771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7, 2, 0)
+shape = SubResource("BoxShape3D_3i6bb")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=99261430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.2)
+shape = SubResource("BoxShape3D_t6ayj")

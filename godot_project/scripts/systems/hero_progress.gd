@@ -6,6 +6,8 @@ extends Node
 signal changed
 ## Algo foi conquistado. "is_big" pede também o aviso grande.
 signal announced(text: String, is_big: bool)
+## Contratos altos também pagam experiência; o mapa a entrega.
+signal experience_paid(amount: int)
 
 ## Atributo -> pontos postos pelo jogador.
 var attributes: Dictionary[String, int] = {}
@@ -18,7 +20,8 @@ var mastery: Dictionary[String, int] = {}
 var best_refine := 0
 var visited: Array[String] = []
 var titles: Array[String] = []
-var active_title := ""
+## Títulos em uso, na ordem dos espaços. Todos valem ao mesmo tempo; o primeiro aparece sobre o herói.
+var worn_titles: Array[String] = []
 var oath := ""
 ## {"monster_id", "count", "done", "gold"}, ou vazio.
 var contract := {}
@@ -36,7 +39,7 @@ func reset() -> void:
 	best_refine = 0
 	visited.clear()
 	titles.clear()
-	active_title = ""
+	worn_titles.clear()
 	oath = ""
 	contract = {}
 	contract_offer = {}
@@ -47,7 +50,7 @@ func reset() -> void:
 func to_data() -> Dictionary:
 	return {
 		"attributes": attributes, "ranks": ranks, "kills": kills, "counters": counters, "mastery": mastery,
-		"best_refine": best_refine, "visited": visited, "titles": titles, "active_title": active_title, "oath": oath, "contract": contract,
+		"best_refine": best_refine, "visited": visited, "titles": titles, "worn_titles": worn_titles, "oath": oath, "contract": contract,
 	}
 
 
@@ -61,7 +64,9 @@ func from_data(data: Dictionary) -> void:
 	best_refine = data.get("best_refine", 0)
 	visited.assign(data.get("visited", []))
 	titles.assign(data.get("titles", []))
-	active_title = data.get("active_title", "")
+	# Partidas de antes dos cinco espaços guardavam um título só.
+	var single: String = data.get("active_title", "")
+	worn_titles.assign(data.get("worn_titles", [single] if single != "" else []))
 	oath = data.get("oath", "")
 	contract = data.get("contract", {})
 	changed.emit()
@@ -118,8 +123,15 @@ func free_skill_points(level: int) -> int:
 	return mini(level, max_level()) / int(_rules("skills")["levels_per_point"]) - used
 
 
+## Até onde uma skill pode subir neste nível do herói: dez, e mais um a cada dez níveis a partir do 60.
+func rank_cap(level: int) -> int:
+	var rules := _rules("skills")
+	var above := level - int(rules["high_rank_level"])
+	return mini(int(rules["final_rank"]) + (above / int(rules["levels_per_high_rank"]) + 1 if above >= 0 else 0), int(rules["max_rank"]))
+
+
 func raise_skill(skill_id: String, level: int) -> bool:
-	if free_skill_points(level) < 1 or rank(skill_id) >= int(_rules("skills")["max_rank"]):
+	if free_skill_points(level) < 1 or rank(skill_id) >= rank_cap(level):
 		return false
 	ranks[skill_id] = rank(skill_id) + 1
 	if ranks[skill_id] == int(_rules("skills")["milestone_rank"]):
@@ -138,7 +150,7 @@ func ranked_skill(base: Dictionary, bonuses: Dictionary) -> Dictionary:
 	var growth: Dictionary = rules["list"][base["id"]].get("per_rank", {})
 	skill["rank"] = above + 1
 	skill["power_ratio"] = base["power_ratio"] * (1.0 + rules["damage_per_rank"] * above) * (1.0 + bonuses.get("skill_damage", 0.0))
-	skill["cooldown"] = (base["cooldown"] + growth.get("cooldown", 0.0) * above) * (1.0 + (rules["final_cooldown"] if above + 1 >= int(rules["max_rank"]) else 0.0))
+	skill["cooldown"] = (base["cooldown"] + growth.get("cooldown", 0.0) * above) * (1.0 + (rules["final_cooldown"] if above + 1 >= int(rules["final_rank"]) else 0.0))
 	skill["more_time"] = growth.get("duration", 0.0) * above
 	skill["more_ratio"] = growth.get("ratio", 0.0) * above
 	skill["has_milestone"] = above + 1 >= int(rules["milestone_rank"])
@@ -161,11 +173,11 @@ func bonus(extra := {}) -> Dictionary:
 		if is_explored(map_id):
 			var reward: Dictionary = _rules("masteries")["exploration"][map_id]
 			_sum(result, reward["stat"], reward["value"])
-	var title := get_title(active_title)
-	if not title.is_empty():
-		_sum(result, title["stat"], title["value"])
-	var chosen := get_oath(oath)
-	if not chosen.is_empty():
+	for id in worn_titles:
+		var title := get_title(id)
+		if not title.is_empty():
+			_sum(result, title["stat"], title["value"])
+	for chosen in kept_oaths(PlayerSession.level):
 		_sum(result, chosen["stat"], chosen["value"])
 	for stat in Echoes.HERO_STATS:
 		_sum(result, stat, Echoes.value(stat))
@@ -272,7 +284,7 @@ func get_title(id: String) -> Dictionary:
 
 
 func title_name() -> String:
-	return get_title(active_title).get("name", "")
+	return get_title(worn_titles[0]).get("name", "") if not worn_titles.is_empty() else ""
 
 
 func title_progress(title: Dictionary) -> int:
@@ -286,24 +298,43 @@ func title_progress(title: Dictionary) -> int:
 		"pois":
 			return visited.size()
 		"chests":
-			return PlayerSession.opened.filter(func(id: String) -> bool: return id != "ember_altar").size()
+			return PlayerSession.opened.filter(func(id: String) -> bool: return id != "ember_altar" and not QuestLog.OPENED_KINDS.values().any(func(start: String) -> bool: return id.begins_with(start))).size()
 		"quests":
 			return QuestLog.completed.size()
 	return 0
 
 
-func use_title(id: String) -> void:
-	if id == "" or id in titles:
-		active_title = id
-		changed.emit()
+func levels_per_title() -> int:
+	return int(_rules("title_slots")["levels_per_slot"])
+
+
+func most_titles() -> int:
+	return int(_rules("title_slots")["most"])
+
+
+## Um espaço a cada dez níveis, até o limite do jogo.
+func title_slots(level: int) -> int:
+	return mini(level / levels_per_title(), most_titles())
+
+
+## Põe o título no próximo espaço livre, ou o tira se já estiver em uso. Falso se não couber.
+func toggle_title(id: String, level: int) -> bool:
+	if id in worn_titles:
+		worn_titles.erase(id)
+	elif id in titles and worn_titles.size() < title_slots(level):
+		worn_titles.append(id)
+	else:
+		return false
+	changed.emit()
+	return true
 
 
 func _check_titles() -> void:
 	for title: Dictionary in GameDatabase.progression["titles"]:
 		if not title["id"] in titles and title_progress(title) >= int(title["count"]):
 			titles.append(title["id"])
-			if active_title == "":
-				active_title = title["id"]
+			if worn_titles.size() < title_slots(PlayerSession.level):
+				worn_titles.append(title["id"])
 			announced.emit("Novo título: %s (%s)" % [title["name"], title["bonus"]], true)
 			changed.emit()
 
@@ -322,6 +353,15 @@ func get_oath(id: String) -> Dictionary:
 		if choice["id"] == id:
 			return choice
 	return {}
+
+
+## Juramentos que valem agora: o escolhido e, no nível alto, também o outro da classe.
+func kept_oaths(level: int) -> Array[Dictionary]:
+	var kept: Array[Dictionary] = []
+	for choice: Dictionary in oath_choices():
+		if oath != "" and (choice["id"] == oath or level >= int(_rules("oaths")["both_level"])):
+			kept.append(choice)
+	return kept
 
 
 func swear(id: String, level: int) -> bool:
@@ -365,7 +405,7 @@ func reset_group(group: String, level: int) -> bool:
 ## Oferta do momento: uma espécie de nível próximo ao do herói. Fica a mesma até ser aceita.
 func offer_contract(level: int, rng := RandomNumberGenerator.new()) -> Dictionary:
 	if contract_offer.is_empty():
-		var options := GameDatabase.monsters.filter(func(monster: Dictionary) -> bool: return monster["tier"] != "boss")
+		var options := GameDatabase.monsters.filter(func(monster: Dictionary) -> bool: return monster["tier"] != "boss" and GameDatabase.is_monster_found(monster["id"], QuestLog.completed))
 		options.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return absf(a["level"] - level) < absf(b["level"] - level))
 		var pick: Dictionary = options[rng.randi_range(0, 2)]
 		var limits: Array = _rules("contracts")["elite_count" if pick["tier"] == "elite" else "count"]
@@ -384,10 +424,18 @@ func contract_text(data: Dictionary) -> String:
 	return "Caçar %d: %s" % [data["count"], GameDatabase.get_monster_by_id(data["monster_id"])["name"]]
 
 
+## O que um contrato paga em experiência: nada até o nível 49; dali em diante, alguns monstros do nível do herói.
+func contract_experience(level: int) -> int:
+	return roundi(Monster.usual_xp(level) * _rules("contracts")["xp_kills"]) if level >= int(_rules("contracts")["xp_from_level"]) else 0
+
+
 func _finish_contract() -> void:
 	var gold: int = contract["gold"]
+	var xp := contract_experience(PlayerSession.level)
 	contract = {}
 	Inventory.gold += gold
 	Inventory.changed.emit()
-	announced.emit("Contrato de caça cumprido: +%d de ouro" % gold, true)
+	announced.emit("Contrato de caça cumprido: +%d de ouro%s" % [gold, " e +%d de experiência" % xp if xp > 0 else ""], true)
+	if xp > 0:
+		experience_paid.emit(xp)
 	count("contracts")

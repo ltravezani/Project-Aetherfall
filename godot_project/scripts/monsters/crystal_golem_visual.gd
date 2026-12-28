@@ -88,7 +88,7 @@ func die() -> float:
 
 
 static func _make_meshes() -> void:
-	_stone = MeshKit.matte(Color("#6f7888"))
+	_stone = Surface.stone(Color("#6f7888"), 1.6)
 	_ice = MeshKit.matte(Color("#8fd8ff"), 0.4)
 	_core_material = MeshKit.matte(ICE, 1.8)
 	var torso := MeshKit.begin()

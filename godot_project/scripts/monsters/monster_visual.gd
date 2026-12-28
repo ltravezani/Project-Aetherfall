@@ -26,6 +26,11 @@ func set_stunned(_stunned: bool) -> void:
 	pass
 
 
+## As estátuas param no meio do passo enquanto o herói está parado.
+func set_frozen(_frozen: bool) -> void:
+	pass
+
+
 func flash() -> void:
 	pass
 

@@ -41,7 +41,7 @@ func _ready() -> void:
 
 func _test_bar() -> void:
 	var bar: ActionBar = _world.hud.action_bar
-	_check(bar.slots.map(func(slot: HotbarSlot) -> String: return slot.action) == ["attack", "sk_twisting_slash", "sk_valen_leap", "sk_aether_bastion", "potion", "", "", "dash"], "barra padrão da Vanguarda")
+	_check(bar.slots.map(func(slot: HotbarSlot) -> String: return slot.action) == ["sk_twisting_slash", "sk_valen_leap", "sk_aether_bastion", "sk_valen_rift", "potion", "", "", "dash"], "barra padrão da Vanguarda")
 	_check(bar.health_text.text == "%d\nVida" % ceili(_world.player.health.current), "globo mostra a vida")
 	_world.player.health.current *= 0.5
 	await _seconds(0.8)
@@ -66,18 +66,18 @@ func _test_skills() -> void:
 	var panel: SkillPanel = _world.skill_panel
 	await _press(KEY_K)
 	_check(panel.is_open(), "K abre as habilidades")
-	_check(panel.slots[4]._can_drop_data(Vector2.ZERO, {"action": "sk_valen_leap"}) and not panel.slots[4]._can_drop_data(Vector2.ZERO, {"item": {}}), "espaço da barra aceita habilidade, não item")
-	panel.slots[4]._drop_data(Vector2.ZERO, {"action": "sk_valen_leap"})
+	_check(panel.slots[5]._can_drop_data(Vector2.ZERO, {"action": "sk_valen_leap"}) and not panel.slots[5]._can_drop_data(Vector2.ZERO, {"item": {}}), "espaço da barra aceita habilidade, não item")
+	panel.slots[5]._drop_data(Vector2.ZERO, {"action": "sk_valen_leap"})
 	await _frames(2)
-	_check(PlayerSession.hotbar == (["sk_twisting_slash", "", "sk_aether_bastion", "potion", "sk_valen_leap", ""] as Array[String]), "arrastar muda a habilidade de lugar")
-	await _drag(panel.slots[4], panel.slots[0])
-	_check(PlayerSession.hotbar[0] == "sk_valen_leap" and PlayerSession.hotbar[4] == "sk_twisting_slash", "soltar em um espaço ocupado troca os dois")
+	_check(PlayerSession.hotbar == (["sk_twisting_slash", "", "sk_aether_bastion", "sk_valen_rift", "potion", "sk_valen_leap", ""] as Array[String]), "arrastar muda a habilidade de lugar")
+	await _drag(panel.slots[5], panel.slots[0])
+	_check(PlayerSession.hotbar[0] == "sk_valen_leap" and PlayerSession.hotbar[5] == "sk_twisting_slash", "soltar em um espaço ocupado troca os dois")
 	await _press(KEY_K)
 	_check(not panel.is_open(), "K também fecha")
 	var combat := _world.player.combat
 	combat.add_fury(100.0)
-	await _press(KEY_5)
-	_check(combat.cooldowns[0] > 0.0 and combat.cooldowns[1] == 0.0, "a tecla 5 usa a habilidade que foi posta nela")
+	await _press(KEY_6)
+	_check(combat.cooldowns[0] > 0.0 and combat.cooldowns[1] == 0.0, "a tecla 6 usa a habilidade que foi posta nela")
 	_check(_world.hud.action_bar.slots[5].action == "sk_twisting_slash", "a barra acompanha")
 	PlayerSession.hotbar.clear()
 	PlayerSession.check_hotbar(combat.skills)

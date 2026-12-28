@@ -6,48 +6,71 @@ extends Node3D
 ## Lado da grade de ocupação, em metros.
 const CELL := 2.0
 const MAX_STEP := 1.1
+## Margens de rio e lago: quem diz onde há água é o has_floor do mapa, e não as caixas que barram o caminho.
+const SHORE_GROUP := "shores"
 ## Distância livre que cada peça grande deixa em volta para o caminho não se fechar.
 const PASSAGE := 2.2
 
 const THEMES := {
 	"valen_bastion": {
-		"id": "valen", "stone": Color("#8f8890"), "glow": Color("#ff9a45"), "cloth": Color("#7d3a34"), "snow": false, "moss": false,
+		"id": "valen", "stone": Color("#8a7f9e"), "glow": Color("#ff8a4d"), "cloth": Color("#8a2d50"), "snow": false, "moss": false,
 		"unique": ["airship", "colossus", "derrick"],
 		"large": ["ruin", "derrick", "graves", "camp", "crane", "sunken_gear", "pump", "gateway", "wagon", "column_fallen", "camp", "ruin"],
 		"large_count": 26, "small": ["rubble", "stump", "scrap", "mushroom", "rubble", "lantern"], "small_count": 150,
-		"scatter": {"pebble": 1500, "tuft": 2600, "bolt": 260, "leaf": 1300}, "leaf": Color("#a85a2c"), "tuft": Color("#6d6a34"),
+		"scatter": {"pebble": 1500, "tuft": 2600, "bolt": 260, "leaf": 1300}, "leaf": Color("#b8325a"), "tuft": Color("#5b4a86"),
 	},
 	"sylvara_canopy": {
-		"id": "sylvara", "stone": Color("#7b8a96"), "glow": Color("#5affd8"), "cloth": Color("#3f6b5a"), "snow": false, "moss": true,
+		"id": "sylvara", "stone": Color("#7b7fa6"), "glow": Color("#5affd8"), "cloth": Color("#5a3f86"), "snow": false, "moss": true,
 		"unique": ["colossus", "airship", "rune_ring"],
 		"large": ["hollow_log", "rune_ring", "ruin", "hollow_log", "gateway", "graves", "camp", "sunken_gear", "column_fallen", "hollow_log", "pump"],
 		"large_count": 34, "small": ["mushroom", "stump", "mushroom", "rubble", "scrap", "lantern"], "small_count": 210,
-		"scatter": {"pebble": 1300, "tuft": 3200, "bolt": 160, "leaf": 1500}, "leaf": Color("#4f7a86"), "tuft": Color("#2f6a58"),
+		"scatter": {"pebble": 1300, "tuft": 3200, "bolt": 160, "leaf": 1500}, "leaf": Color("#a04a9e"), "tuft": Color("#3a5a8a"),
 	},
 	"frostspire_citadel": {
-		"id": "frost", "stone": Color("#93a4bf"), "glow": Color("#7fd4ff"), "cloth": Color("#3f5a8a"), "snow": true, "moss": false,
+		"id": "frost", "stone": Color("#9c9cc4"), "glow": Color("#7fd4ff"), "cloth": Color("#5a478f"), "snow": true, "moss": false,
 		"unique": ["airship", "colossus", "ice_spikes"],
 		"large": ["ice_spikes", "ruin", "wagon", "graves", "sunken_gear", "ice_spikes", "gateway", "camp", "column_fallen", "derrick", "crane"],
 		"large_count": 34, "small": ["shard", "rubble", "shard", "stump", "scrap", "lantern"], "small_count": 200,
 		"scatter": {"pebble": 1700, "bolt": 220, "tuft": 1500, "shardlet": 1100}, "leaf": Color("#8fa6c4"), "tuft": Color("#8296ab"),
 	},
 	"crypt_of_embers": {
-		"id": "crypt", "stone": Color("#7d7078"), "glow": Color("#ff7a35"), "cloth": Color("#6b231c"), "snow": false, "moss": false,
+		"id": "crypt", "stone": Color("#7a6c8c"), "glow": Color("#ff7a35"), "cloth": Color("#7a1c3e"), "snow": false, "moss": false,
 		"unique": ["foundry"],
 		"large": ["sarcophagi", "cage", "bone_heap", "foundry", "column_fallen", "cage", "sarcophagi", "bone_heap"],
 		"large_count": 17, "small": ["bones", "rubble", "scrap", "bones"], "small_count": 34,
 		"scatter": {"pebble": 260, "bolt": 60, "ash": 260}, "leaf": Color("#3a3034"), "tuft": Color("#3a3034"),
 	},
 	"lost_tower": {
-		"id": "tower", "stone": Color("#8593b4"), "glow": Color("#7fd4ff"), "cloth": Color("#3c4f86"), "snow": true, "moss": false,
+		"id": "tower", "stone": Color("#8a8cbc"), "glow": Color("#7fd4ff"), "cloth": Color("#4c4294"), "snow": true, "moss": false,
 		"unique": ["sunken_gear"],
 		"large": ["ice_spikes", "sunken_gear", "column_fallen", "cage", "ice_spikes", "foundry", "column_fallen", "ice_spikes"],
 		"large_count": 16, "small": ["shard", "scrap", "shard", "rubble"], "small_count": 40,
 		"scatter": {"pebble": 220, "bolt": 160, "shardlet": 240}, "leaf": Color("#8fa6c4"), "tuft": Color("#8296ab"),
 	},
+	"tomorrow_ruins": {
+		"id": "tomorrow", "stone": Color("#6a6480"), "glow": Color("#a96bff"), "cloth": Color("#8a5a2c"), "snow": false, "moss": false,
+		"unique": ["airship", "colossus", "foundry"],
+		"large": ["sunken_gear", "ruin", "crane", "graves", "column_fallen", "colossus", "derrick", "camp", "gateway", "cage", "pump", "ruin"],
+		"large_count": 34, "small": ["scrap", "rubble", "scrap", "shard", "stump", "rubble"], "small_count": 230,
+		"scatter": {"pebble": 2600, "bolt": 900, "ash": 1300, "shardlet": 500}, "leaf": Color("#4a4454"), "tuft": Color("#4a4e6a"),
+	},
+	"ysmerel_realm": {
+		"id": "ysmerel", "stone": Color("#8d8aa6"), "glow": Color("#9a7cff"), "cloth": Color("#4a3c62"), "snow": false, "moss": true,
+		"unique": ["rune_ring", "hollow_log", "colossus"],
+		"large": ["hollow_log", "ruin", "rune_ring", "graves", "column_fallen", "hollow_log", "camp", "rune_ring", "cage", "column_fallen", "hollow_log", "bone_heap"],
+		"large_count": 38, "small": ["mushroom", "shard", "stump", "mushroom", "rubble", "lantern"], "small_count": 260,
+		"scatter": {"pebble": 1900, "tuft": 8400, "leaf": 4600, "shardlet": 700}, "leaf": Color("#ffffff"), "tuft": Color("#ffffff"),
+	},
+	"ithravel_castle": {
+		"id": "ithravel", "stone": Color("#7f7aa4"), "glow": Color("#8a6cff"), "cloth": Color("#3f3a78"), "snow": false, "moss": true,
+		"unique": ["cage"],
+		"large": ["column_fallen", "hollow_log", "cage", "graves", "bone_heap", "sarcophagi"], "gaps": [12.0, 6.0, 1.5], "chest_gap": 16.0,
+		"large_count": 24, "small": ["rubble", "shard", "mushroom", "rubble"], "small_count": 90,
+		"scatter": {"pebble": 420, "shardlet": 320, "leaf": 520}, "leaf": Color("#5a6a9a"), "tuft": Color("#4a4e7a"),
+	},
 }
 ## Quantos baús escondidos cada mapa tem e o nível do que guardam.
-const TREASURES := {"valen_bastion": [4, 5], "sylvara_canopy": [5, 14], "frostspire_citadel": [5, 25], "crypt_of_embers": [2, 10], "lost_tower": [2, 28]}
+const TREASURES := {"valen_bastion": [4, 5], "sylvara_canopy": [5, 14], "frostspire_citadel": [5, 25], "crypt_of_embers": [2, 10], "lost_tower": [2, 28], "tomorrow_ruins": [7, 80], "ysmerel_realm": [7, 95], "ithravel_castle": [3, 100]}
 const TILE := 32.0
 const AROUND: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]
 
@@ -58,6 +81,7 @@ var chests: Array[CryptObject] = []
 
 var _map: GameMap
 var _look := {}
+var _origin := Vector3.ZERO
 var _rng := RandomNumberGenerator.new()
 ## Células a que o herói chega -> altura do chão.
 var _open: Dictionary[Vector2i, float] = {}
@@ -75,6 +99,7 @@ func setup(map: GameMap) -> void:
 	_map = map
 	_look = THEMES[map.map_id]
 	_rng.seed = hash(map.map_id)
+	_origin = map.detail_origin()
 	_mark_obstacles()
 	_flood()
 	_measure_room()
@@ -120,7 +145,7 @@ func _block(x: float, z: float, reach: float) -> void:
 func _mark_obstacles() -> void:
 	for shape: CollisionShape3D in _map.find_children("*", "CollisionShape3D", true, false):
 		var body := shape.get_parent() as StaticBody3D
-		if body == null or body.collision_layer & 17 == 0 or shape.shape is HeightMapShape3D:
+		if body == null or body.collision_layer & 17 == 0 or shape.shape is HeightMapShape3D or body.is_in_group(SHORE_GROUP):
 			continue
 		var place := shape.global_transform
 		var box := shape.shape as BoxShape3D
@@ -142,7 +167,7 @@ func _mark_obstacles() -> void:
 
 ## Parte da chegada e marca tudo a que se chega a pé.
 func _flood() -> void:
-	var start := _cell_of(_map.spawn_point.x, _map.spawn_point.z)
+	var start := _cell_of(_origin.x, _origin.z)
 	var queue: Array[Vector2i] = [start]
 	_open[start] = _height(start)
 	bounds = Rect2(Vector2(start) * CELL, Vector2.ZERO)
@@ -215,7 +240,7 @@ func _is_flat(cell: Vector2i, reach: float) -> bool:
 
 ## Longe de quem conversa, dos portais, da chegada e do centro dos lugares importantes.
 func _is_quiet(at: Vector2, reach: float) -> bool:
-	if at.distance_to(Vector2(_map.spawn_point.x, _map.spawn_point.z)) < reach + 7.0:
+	if at.distance_to(Vector2(_origin.x, _origin.z)) < reach + 7.0:
 		return false
 	for list: String in ["npcs", "portals", "pois"]:
 		for entry: Dictionary in _map.map[list]:
@@ -237,11 +262,11 @@ func _place_large() -> void:
 		var reach: float = SetPiece.REACH[kind]
 		# As peças grandes ficam espalhadas: primeiro com folga, depois onde couber.
 		var found := Vector2i.MAX
-		for gap: float in ([24.0, 15.0, 9.0, 4.0] if _map.terrain != null else [12.0, 6.0]):
+		for gap: float in _look.get("gaps", [24.0, 15.0, 9.0, 4.0] if _map.terrain != null else [12.0, 6.0]):
 			for i in _spots.size():
 				var cell := _spots[(from + i) % _spots.size()]
 				var at := Vector2(cell) * CELL
-				if _room[cell] * CELL > reach * (1.0 if gap > 9.0 else 0.75) + PASSAGE and _is_spaced(at, reach, gap) and _is_flat(cell, reach) and _is_quiet(at, reach):
+				if _map.accepts_detail(kind, at) and _room[cell] * CELL > reach * (1.0 if gap > 9.0 else 0.75) + PASSAGE and _is_spaced(at, reach, gap) and _is_flat(cell, reach) and _is_quiet(at, reach):
 					found = cell
 					from += i + 1
 					break
@@ -289,13 +314,13 @@ func _lowest(cell: Vector2i, reach: float) -> float:
 ## Os baús ficam atrás das peças mais distantes da chegada.
 func _place_chests() -> void:
 	var info: Array = TREASURES[_map.map_id]
-	var start := Vector3(_map.spawn_point.x, 0, _map.spawn_point.z)
+	var start := Vector3(_origin.x, 0, _origin.z)
 	var hosts := pieces.duplicate()
 	hosts.sort_custom(func(a: SetPiece, b: SetPiece) -> bool: return a.position.distance_to(start) > b.position.distance_to(start))
 	for host: SetPiece in hosts:
 		if chests.size() >= info[0]:
 			return
-		var is_near := chests.any(func(chest: CryptObject) -> bool: return chest.position.distance_to(host.position) < 28.0)
+		var is_near := chests.any(func(chest: CryptObject) -> bool: return chest.position.distance_to(host.position) < _look.get("chest_gap", 28.0))
 		if is_near:
 			continue
 		for i in 12:
@@ -308,7 +333,6 @@ func _place_chests() -> void:
 			var level: int = info[1]
 			var spot := _map.ground_point([cell.x * CELL, 0.0, cell.y * CELL])
 			chests.append(_map.add_chest("tesouro_%s_%d" % [_map.map_id, number], spot, 0.0, func() -> Array[Dictionary]: return _treasure(level)))
-			Steampunk.add_halo(chests[-1], Vector3(0, 0.9, 0), Color("#ffc65c"), 2.4)
 			_block(spot.x, spot.z, 1.0)
 			break
 
@@ -340,7 +364,10 @@ func _place_small() -> void:
 		if _room[cell] < 2 or _taken.has(cell) or not _is_quiet(Vector2(cell) * CELL, 0.0):
 			continue
 		var at := Vector3(cell.x * CELL, _open[cell] - 0.03, cell.y * CELL)
-		_add_small(kinds[left % kinds.size()], at)
+		var fitting := kinds.filter(func(one: String) -> bool: return _map.accepts_detail(one, Vector2(at.x, at.z)))
+		if fitting.is_empty():
+			continue
+		_add_small(fitting[left % fitting.size()], at)
 		_taken[cell] = true
 		left -= 1
 
@@ -419,7 +446,7 @@ func _build_small(kind: String) -> Mesh:
 			MeshKit.lathe(body, [Vector2(0.0, 0.0), Vector2(0.13, 0.05), Vector2(0.17, 0.18), Vector2(0.1, 0.3), Vector2(0.0, 0.33)], 8, Color("#cdbf9f"), Vector3(0.2, 0, 0.1))
 	var mesh := ArrayMesh.new()
 	if used["body"]:
-		body.set_material(MeshKit.matte(Color.WHITE))
+		body.set_material(Surface.wood(Color.WHITE))
 		body.commit(mesh)
 	if used["glow"]:
 		glow.set_material(MeshKit.matte(_look["glow"], 1.5))
@@ -445,6 +472,8 @@ func _scatter() -> void:
 			var center := Vector2(cell) * CELL + Vector2(_rng.randf_range(-1, 1), _rng.randf_range(-1, 1))
 			if _map.terrain != null and _room[cell] == 0 and (kind != "leaf" or _rng.randf() < 0.7):
 				continue
+			if not _map.accepts_detail(kind, center):
+				continue
 			# Em grupinhos, como o vento e a chuva deixam.
 			for k in 3:
 				var at := center + Vector2(_rng.randf_range(-0.7, 0.7), _rng.randf_range(-0.7, 0.7))
@@ -469,7 +498,8 @@ func _scatter() -> void:
 				var place: Transform3D = tiles[tile][i]
 				place.origin -= middle
 				batch.set_instance_transform(i, place)
-				batch.set_instance_color(i, Color.WHITE.darkened(_rng.randf() * 0.45))
+				var spot := place.origin + middle
+				batch.set_instance_color(i, _map.detail_tint(kind, Vector2(spot.x, spot.z)).darkened(_rng.randf() * 0.45))
 			var node := MultiMeshInstance3D.new()
 			node.multimesh = batch
 			node.position = middle

@@ -85,10 +85,10 @@ func _dummy(offset: Vector3, power := "", id := "goblin_scavenger", frozen := tr
 	return monster
 
 
-func _wear(id: String) -> void:
+func _wear(id: String, level := 30) -> void:
 	var item := Inventory.make_item(GameDatabase.get_item_by_id(id), "ancient", [])
 	Inventory.items.append(item)
-	_check(Inventory.equip(item, 30), "veste %s" % item["name"])
+	_check(Inventory.equip(item, level), "veste %s" % item["name"])
 
 
 func _cast(kind: String, aim: Vector3) -> int:
@@ -124,7 +124,7 @@ func _test_data() -> void:
 	for item: Dictionary in uniques:
 		by_class[item["class_id"]] = by_class.get(item["class_id"], 0) + 1
 		effects[item["unique"]["effect"]] = true
-	_check(uniques.size() == 12 and by_class.values() == [3, 3, 3, 3] and effects.size() == 12, "doze itens únicos, três por classe, cada um com o seu efeito")
+	_check(uniques.size() == 16 and by_class.values() == [4, 4, 4, 4] and effects.size() == 16, "dezesseis itens únicos, quatro por classe, cada um com o seu efeito")
 	_check(GameDatabase.sets.all(func(entry: Dictionary) -> bool: return ItemStats.parse_bonus(entry["two"]).size() == 1 and entry["four"]["power"] > 0.0), "todo conjunto tem bônus de duas e de quatro peças")
 	Inventory.reset()
 	PlayerSession.class_id = "blade_vanguard"
@@ -260,7 +260,7 @@ func _test_potions() -> void:
 	Inventory.kills_for_potion = 0
 	player.health.current = 100.0
 	_check(player.combat.drink_potion() and not player.combat.drink_potion() and Inventory.potions == 1, "beber tem uma espera")
-	await _frames(int(PlayerCombat.POTION_WAIT * 60) + 5)
+	await _frames(int(PlayerCombat.POTION_WAIT * 60) + 60)
 	player.health.current = 100.0
 	_check(player.combat.drink_potion() and Inventory.potions == 0, "e depois dela dá para beber de novo")
 	for i in Inventory.KILLS_PER_POTION - 1:

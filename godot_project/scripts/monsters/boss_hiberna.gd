@@ -12,6 +12,8 @@ const HANDS_TIME := 11.0
 const HAND_WIDTH := 2.2
 const HAND_HIT_INTERVAL := 0.9
 const TICK := 0.62
+## Antes de cada salto, uma sombra do ponteiro mostra onde ele vai parar.
+const PREVIEW := 0.36
 const MINUTE_STEP := TAU / 24.0
 const HOUR_STEP := -TAU / 36.0
 ## Até onde cada ponteiro chega, em metros a partir do centro do salão.
@@ -35,6 +37,8 @@ var _summon_left := 0.0
 var _dial := Node3D.new()
 ## Ponteiro -> [ângulo pedido, passo por tique, comprimento].
 var _hands: Dictionary[MeshInstance3D, Array] = {}
+## Ponteiro -> a sombra que mostra o próximo salto.
+var _previews: Dictionary[MeshInstance3D, MeshInstance3D] = {}
 var _hands_age := -1.0
 var _tick_left := 0.0
 var _hand_hit_left := 0.0
@@ -49,6 +53,8 @@ var _cold_left := 0.0
 func _ready() -> void:
 	super()
 	tone = FROST
+	element = "gelo"
+	blast_effect = "agua"
 	is_fire = false
 	_create_hands()
 	_create_storm()
@@ -160,6 +166,8 @@ func _update_hands(delta: float) -> void:
 		# Salta para a hora seguinte e para, como um relógio de verdade.
 		hand.rotation.y = lerpf(hand.rotation.y, _hands[hand][0], 1.0 - exp(-16.0 * delta))
 		hand.set_instance_shader_parameter("power", 1.0 if is_active else 0.2 + 0.25 * _hands_age / HANDS_WARNING)
+		_previews[hand].visible = _tick_left < PREVIEW
+		_previews[hand].rotation.y = _hands[hand][0] + _hands[hand][1]
 		var local := hand.global_transform.affine_inverse() * _player.global_position
 		is_hit = is_hit or absf(local.x) < HAND_WIDTH / 2.0 and local.z < 0.0 and local.z > -float(_hands[hand][2])
 	if is_active and is_hit and _hand_hit_left <= 0.0 and _hurt(0.7):
@@ -274,26 +282,7 @@ func _clear_hazards() -> void:
 
 ## Feixe no chão que sai da origem para a frente (-Z).
 func _create_beam(width: float, length: float) -> MeshInstance3D:
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(width, length)
-	plane.center_offset = Vector3(0, 0, -length / 2.0)
-	var beam := MeshInstance3D.new()
-	beam.mesh = plane
-	beam.material_override = _beam_material()
-	beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	return beam
-
-
-static var _beam: ShaderMaterial
-
-
-static func _beam_material() -> ShaderMaterial:
-	if _beam == null:
-		_beam = ShaderMaterial.new()
-		_beam.shader = preload("res://assets/shaders/fire_beam.gdshader")
-		_beam.set_shader_parameter("low", Color("#3f9dff"))
-		_beam.set_shader_parameter("high", Color("#e2f8ff"))
-	return _beam
+	return beam(width, length, Color("#3f9dff"), Color("#e2f8ff"))
 
 
 func _create_hands() -> void:
@@ -305,6 +294,12 @@ func _create_hands() -> void:
 		hand.position.y = 0.015 * _hands.size()
 		_dial.add_child(hand)
 		_hands[hand] = [0.0, info[0], info[1]]
+		var preview := _create_beam(HAND_WIDTH, info[1])
+		preview.position.y = hand.position.y - 0.03
+		preview.set_instance_shader_parameter("power", 0.1)
+		preview.hide()
+		_dial.add_child(preview)
+		_previews[hand] = preview
 	_dial.hide()
 
 

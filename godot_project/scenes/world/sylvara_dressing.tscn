@@ -157,27 +157,11 @@ transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9
 
 [node name="Signpost" type="Node3D" parent="Ponte" unique_id=1678465915 instance=ExtResource("13_7axog")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 53, 0.088612214, -34.6)
-
-[node name="Text" type="Label3D" parent="Ponte" unique_id=1162828167]
-transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 53.041374, 2.0886123, -34.46625)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Ponte das Lanternas  →"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost2" type="Node3D" parent="Ponte" unique_id=1943786433 instance=ExtResource("13_7axog")]
 transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 97, -0.0045807, -28.4)
-
-[node name="Text2" type="Label3D" parent="Ponte" unique_id=1498653362]
-transform = Transform3D(0.9800666, 0, 0.19866933, 0, 1, 0, -0.19866933, 0, 0.9800666, 97.02782, 1.9954193, -28.26279)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Covil das Teias  ↓"
-font_size = 55
-outline_size = 8
 
 [node name="Santuario" type="Node3D" parent="." unique_id=221627386]
 
@@ -608,27 +592,11 @@ transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.3420
 
 [node name="Signpost" type="Node3D" parent="Acampamento" unique_id=1697472284 instance=ExtResource("13_7axog")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 3.6, 0.8164981, 121.6)
-
-[node name="Text" type="Label3D" parent="Acampamento" unique_id=1100398632]
-transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, 3.6413727, 2.816498, 121.73375)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Árvore-Mãe  ↑"
-font_size = 55
-outline_size = 8
 
 [node name="Signpost2" type="Node3D" parent="Acampamento" unique_id=254421710 instance=ExtResource("13_7axog")]
 transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, 16.8, 0.8874638, 118.8)
-
-[node name="Text2" type="Label3D" parent="Acampamento" unique_id=1587418674]
-transform = Transform3D(0.9553365, 0, -0.29552022, 0, 1, 0, 0.29552022, 0, 0.9553365, 16.758627, 2.8874638, 118.933754)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Covil das Teias  →"
-font_size = 55
-outline_size = 8
 
 [node name="ArvoreMae" type="Node3D" parent="." unique_id=949649055]
 
@@ -1078,15 +1046,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.2,
 
 [node name="Signpost" type="Node3D" parent="Portais" unique_id=602249249 instance=ExtResource("13_7axog")]
 transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -5.4, 3.1212814, 277)
-
-[node name="Text" type="Label3D" parent="Portais" unique_id=1043408576]
-transform = Transform3D(0.9553365, 0, 0.29552022, 0, 1, 0, -0.29552022, 0, 0.9553365, -5.3586273, 5.1212816, 277.13376)
-visibility_range_end = 30.0
-pixel_size = 0.0042
-modulate = Color(1, 0.94509804, 0.8117647, 1)
 text = "Acampamento  ↑"
-font_size = 55
-outline_size = 8
 
 [node name="CrystalTeal" type="Node3D" parent="Portais" unique_id=164866038 instance=ExtResource("19_lcnmf")]
 transform = Transform3D(-0.54608446, 0, -0.38978618, 0, 0.67092586, 0, 0.38978618, 0, -0.54608446, 8.961235, 6.0757103, -290)

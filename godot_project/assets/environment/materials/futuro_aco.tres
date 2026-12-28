@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/environment/future/aco.jpg" id="1_u6mpe"]
+[ext_resource type="Texture2D" path="res://assets/environment/future/aco_luz.jpg" id="2_ylpse"]
+[ext_resource type="Texture2D" path="res://assets/environment/future/aco_relevo.jpg" id="3_kuwhw"]
+
+[resource]
+resource_name = "MI_Futuro_aco"
+cull_mode = 2
+albedo_color = Color(0.5882353, 0.5647059, 0.68235296, 1)
+albedo_texture = ExtResource("1_u6mpe")
+metallic = 0.15
+metallic_specular = 0.4
+roughness = 0.55
+emission_enabled = true
+emission = Color(1, 0.69803923, 0.34117648, 1)
+emission_energy_multiplier = 1.8
+emission_operator = 1
+emission_texture = ExtResource("2_ylpse")
+normal_enabled = true
+normal_texture = ExtResource("3_kuwhw")

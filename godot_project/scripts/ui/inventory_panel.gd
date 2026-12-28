@@ -219,7 +219,7 @@ func _build() -> void:
 	var body := UiStyle.column(sides, 8)
 	var top := UiStyle.row(body, 14)
 	var sheet := PanelContainer.new()
-	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.13, 0.1, 0.085), SteamFrame.BRASS_DARK, 3, 8.0))
+	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.105, 0.072, 0.2), SteamFrame.BRASS_DARK, 3, 8.0))
 	sheet.custom_minimum_size.x = 214.0
 	top.add_child(sheet)
 	_stats = UiStyle.column(sheet, -5)
@@ -228,8 +228,8 @@ func _build() -> void:
 	top.add_child(_doll)
 	_doll.draw.connect(func() -> void:
 		var back := Rect2(130, 0, 168, DOLL_SIZE.y)
-		_doll.draw_rect(back, Color("#120e0d"))
-		_doll.draw_texture_rect(HotbarSlot.glow_texture(), back, false, Color(0.75, 0.42, 0.16, 0.4))
+		_doll.draw_rect(back, Color("#0e091d"))
+		_doll.draw_texture_rect(HotbarSlot.glow_texture(), back, false, Color(0.62, 0.22, 0.55, 0.45))
 		SteamFrame.bevel(_doll, back, 1.5))
 	_hero = HeroView.create(Vector2(164, DOLL_SIZE.y - 4.0))
 	_hero.position = Vector2(132, 2)

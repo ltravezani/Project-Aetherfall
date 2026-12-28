@@ -14,30 +14,30 @@ var _view: HeroView
 var _name_label: Label
 var _role_label: Label
 var _text_label: Label
-var _skills: VBoxContainer
+var _skills: GridContainer
 
 
 func _ready() -> void:
 	emblem = "character"
 	var body := UiStyle.column(self, 12)
 	UiStyle.label(body, "Escolha sua classe", UiStyle.GOLD, 26).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var choices := UiStyle.grid(body, 2)
+	var choices := UiStyle.grid(body, 4)
 	for entry: Dictionary in GameDatabase.classes:
 		var button := UiStyle.button(choices, entry["name"], select.bind(entry["id"]))
 		button.toggle_mode = true
 		button.add_theme_color_override("font_pressed_color", UiStyle.GOLD)
-		button.custom_minimum_size = Vector2(290, 40)
+		button.custom_minimum_size = Vector2(212, 40)
 		UiStyle.add_icon(button, entry["id"])
 		_buttons[entry["id"]] = button
 	var row := UiStyle.row(body, 18)
 	_view = HeroView.create(Vector2(230, 310))
 	row.add_child(_view)
 	var side := UiStyle.column(row, 5)
-	side.custom_minimum_size = Vector2(350, 310)
+	side.custom_minimum_size = Vector2(616, 310)
 	_name_label = UiStyle.label(side, "", UiStyle.GOLD, 21)
 	_role_label = UiStyle.label(side, "", UiStyle.GOOD, 15)
 	_text_label = UiStyle.label(side, "", UiStyle.TEXT, 15, true)
-	_skills = UiStyle.column(side, 5)
+	_skills = UiStyle.grid(side, 2)
 	var naming := UiStyle.row(body, 12)
 	naming.alignment = BoxContainer.ALIGNMENT_CENTER
 	UiStyle.label(naming, "Nome", UiStyle.TEXT, 16)
@@ -75,11 +75,19 @@ func select(class_id: String) -> void:
 		if skill["class_id"] != class_id:
 			continue
 		var row := UiStyle.row(_skills, 10)
+		row.custom_minimum_size.x = 305.0
 		row.add_child(HotbarSlot.create(skill["kind"], str(index + 1), HotbarSlot.SKILL_COLORS[index], skill["note"]))
 		var words := UiStyle.column(row, 0)
 		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UiStyle.label(words, skill["name"], UiStyle.TEXT, 15)
 		UiStyle.label(words, skill["note"], UiStyle.DIM, 13, true)
 		index += 1
+	var passive := ClassPassive.of_class(class_id)
+	var line := UiStyle.row(_skills, 10)
+	line.add_child(HotbarSlot.create(passive["kind"], "", PassiveBadge.COLOR, passive["notes"][0]))
+	var about := UiStyle.column(line, 0)
+	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	UiStyle.label(about, "%s (passiva, nível %d)" % [passive["name"], int(passive["levels"][0])], UiStyle.TEXT, 15)
+	UiStyle.label(about, passive["notes"][0], UiStyle.DIM, 13, true)
 	_view.show_hero(class_id, {"weapon": {"item_id": entry["starting_weapon"], "level": 0}})
 

@@ -44,6 +44,8 @@ func _ready() -> void:
 	var life: Dictionary = GameDatabase.village_life.get(_map.map_id, {})
 	var by_name := {}
 	for data: Dictionary in life.get("villagers", []):
+		if data.get("needs_quest", "") != "" and not data["needs_quest"] in QuestLog.completed or data.has("follows") and not by_name.has(data["follows"]):
+			continue
 		var villager: Villager = VILLAGER_SCENE.instantiate()
 		villager.leader = by_name.get(data.get("follows", ""))
 		villager.setup(self, data)
@@ -186,7 +188,9 @@ func sit_down(villager: Villager) -> bool:
 		return false
 	_taken_seats[bench] = villager
 	var side := bench.global_basis.z.normalized()
-	if side.dot(villager.global_position - bench.global_position) < 0.0:
+	# Banco com encosto tem um lado só.
+	var has_back := bench.scene_file_path.contains("ysm_bench")
+	if not has_back and side.dot(villager.global_position - bench.global_position) < 0.0:
 		side = -side
 	villager.sit_at(bench.global_position + side * 0.12, atan2(side.x, side.z))
 	return true

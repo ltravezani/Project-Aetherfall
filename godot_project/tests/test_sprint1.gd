@@ -15,7 +15,7 @@ func _ready() -> void:
 	var player: Player = world.get_node("Player")
 	await _frames(30)
 
-	_check(GameDatabase.maps.size() == 5, "GameDatabase carrega os 5 mapas")
+	_check(GameDatabase.maps.size() == 8, "GameDatabase carrega os 8 mapas")
 	_check(player.is_on_floor(), "jogador apoiado no chão")
 
 	var character := player.character

@@ -3,6 +3,9 @@ extends "res://tests/test_unicos.gd"
 ##   godot --headless --path godot_project res://tests/test_aventuras.tscn -- montaria
 
 
+const CRYPT := "crypt_of_embers"
+
+
 func _ready() -> void:
 	MonsterSpawner.elite_chance = 0.0
 	OS.add_logger(_errors)
@@ -29,7 +32,7 @@ func _ready() -> void:
 
 
 func _test_montaria() -> void:
-	_check(GameDatabase.economy["mounts"].size() == 3 and GameDatabase.economy["mounts"].all(func(entry: Dictionary) -> bool: return Mount.LOOKS.has(entry["id"])), "três montarias, todas com visual")
+	_check(GameDatabase.economy["mounts"].size() == 6 and GameDatabase.economy["mounts"].all(func(entry: Dictionary) -> bool: return Mount.LOOKS.has(entry["id"])), "seis montarias, todas com visual")
 	await _enter("blade_vanguard")
 	var player := _world.player
 	var notices: Array[String] = []
@@ -42,9 +45,17 @@ func _test_montaria() -> void:
 	_world._on_service_requested("mounts")
 	await _frames(5)
 	var panel := _world.mount_panel
-	_check(panel.visible and panel._parts.size() == 3, "o Toren abre o estábulo com três montarias")
+	_check(panel.visible and panel._parts.size() == 6, "o Toren abre o estábulo com seis montarias")
 	var area := panel._frame.get_global_rect()
 	_check(Rect2(Vector2.ZERO, panel._frame.get_viewport_rect().size).encloses(area), "o estábulo cabe na tela de 1152 x 648 (%s)" % area)
+	get_window().size = Vector2i(949, 1149)
+	panel.open()
+	await _frames(5)
+	area = panel._frame.get_global_rect()
+	_check(Rect2(Vector2.ZERO, panel._frame.get_viewport_rect().size).encloses(area), "e cabe na janela em pé (%s)" % area)
+	get_window().size = Vector2i(1152, 648)
+	panel.open()
+	await _frames(5)
 	_check(panel._parts["mnt_winter_courser"]["button"].disabled, "a montaria da Torre não está à venda")
 	_check(panel._parts["mnt_steam_stag"]["button"].disabled, "falta ouro para o Cervo a Vapor")
 	panel._parts["mnt_brass_steed"]["button"].pressed.emit()
@@ -60,7 +71,7 @@ func _test_montaria() -> void:
 	var walk := await _pace(player)
 	player.dismount()
 	var foot := await _pace(player)
-	_check(absf(walk / foot - 1.45) < 0.08, "a montaria anda 45%% mais rápido (%.2f contra %.2f)" % [walk, foot])
+	_check(absf(walk / foot - 1.2) < 0.05, "a montaria anda 20%% mais rápido (%.2f contra %.2f)" % [walk, foot])
 	_check(player.ride() and player.ride(), "monta de novo")
 	_check(player.character._player.current_animation.contains("Driving") if player.character.get("_player") != null else true, "montado, usa a pose de quem conduz")
 	player.try_dash(Vector3.RIGHT)
@@ -98,7 +109,7 @@ func _test_montaria() -> void:
 	_check(Inventory.mount == "mnt_brass_steed", "a montaria nova não troca a escolhida")
 	Inventory.choose_mount("mnt_winter_courser")
 	player.ride()
-	_check(player.mount.mount_id == "mnt_winter_courser" and player.ride_speed() > player.move_speed * 1.7, "a do Inverno é a mais rápida")
+	_check(player.mount.mount_id == "mnt_winter_courser" and player.ride_speed() > player.move_speed * 1.33, "a do Inverno é a mais rápida")
 	player.dismount()
 	await _test_looks()
 	# Tudo isso fica salvo.
@@ -210,7 +221,7 @@ func _test_waves() -> void:
 	var event := _world.events[0]
 	var player := _world.player
 	_check(event.data["kind"] == "waves" and event.state == MapEvent.State.READY, "a Torre de Vigia espera o desafio")
-	_check(_world.hud.minimap.markers().any(func(marker: Array) -> bool: return marker[1] == "event" and marker[3] == "!"), "o evento aparece no mapa")
+	_check(_world.hud.minimap.markers().any(func(marker: Array) -> bool: return marker[1] == "event" and marker[3] == [["!", QuestLog.SIDE_COLOR]]), "o evento aparece no mapa")
 	_stand_by(event, Vector3(0, 0, 2.2))
 	await _frames(20)
 	_check(player.interaction_target == event.trigger, "a sirene responde ao E")
@@ -236,6 +247,7 @@ func _test_waves() -> void:
 	var chest := event.chest
 	var before := _drops()
 	_check(chest != null and _world.detail.is_open(Vector2(chest.global_position.x, chest.global_position.z)), "o baú aparece em lugar livre")
+	_check(chest.has_node("Aura"), "e já aparece com a aura em volta")
 	chest.interact(player)
 	await _frames(5)
 	_check(_drops() - before == 5, "a primeira vitória solta cinco prêmios (%d)" % (_drops() - before))
@@ -329,11 +341,11 @@ func _test_ecos() -> void:
 	_check(player.interaction_target == orb, "o orbe responde ao E")
 	orb.interact(player)
 	await _frames(5)
-	_check(_world.echo_panel.visible and _world.echo_panel.buttons.is_empty() and "Vey" in _world.echo_panel._note.text, "antes de terminar a missão da Cripta, o orbe explica o que falta")
+	_check(_world.echo_panel.visible and _world.echo_panel.buttons.is_empty() and "Kael" in _world.echo_panel._note.text, "antes de terminar a missão da Cripta, o orbe explica o que falta")
 	_world.echo_panel.close()
 	QuestLog.completed.append("q_main_03_ember_seal")
 	player.combat.level = 19
-	_check("20" in Echoes.problem(19) and Echoes.problem(20) == "", "e pede o nível 20")
+	_check("20" in Echoes.problem(19, CRYPT) and Echoes.problem(20, CRYPT) == "", "e pede o nível 20")
 	player.combat.level = 24
 	PlayerSession.level = 24
 	_world.echo_panel.open()
@@ -342,15 +354,15 @@ func _test_ecos() -> void:
 	_check(panel.buttons.size() == 3, "três ecos para escolher")
 	_check(Rect2(Vector2.ZERO, panel._frame.get_viewport_rect().size).encloses(panel._frame.get_global_rect()), "o painel cabe na tela de 1152 x 648 (%s)" % panel._frame.get_global_rect())
 	var seen := {}
-	for offer in Echoes.offers():
+	for offer in Echoes.offers(CRYPT):
 		seen[offer["good"]["id"]] = true
 		seen[offer["bad"]["id"]] = true
 	_check(seen.size() == 6, "os seis efeitos oferecidos são diferentes")
 	panel.close()
 	panel.open()
-	_check(Echoes.offers().all(func(offer: Dictionary) -> bool: return seen.has(offer["good"]["id"])), "fechar e abrir não troca as ofertas")
+	_check(Echoes.offers(CRYPT).all(func(offer: Dictionary) -> bool: return seen.has(offer["good"]["id"])), "fechar e abrir não troca as ofertas")
 	# Escolhe um par conhecido, para conferir os números.
-	PlayerSession.echo_offers.assign([{"good": _echo("good", "fist"), "bad": _echo("bad", "hide")}, {"good": _echo("good", "spring"), "bad": _echo("bad", "drought")}, {"good": _echo("good", "vault"), "bad": _echo("bad", "ceiling")}])
+	PlayerSession.echo_offers[CRYPT] = [{"good": _echo("good", "fist"), "bad": _echo("bad", "hide")}, {"good": _echo("good", "spring"), "bad": _echo("bad", "drought")}, {"good": _echo("good", "vault"), "bad": _echo("bad", "ceiling")}]
 	var damage := HeroProgress.bonus_of("damage")
 	panel.buttons[0].pressed.emit()
 	await get_tree().scene_changed
@@ -385,13 +397,14 @@ func _test_ecos() -> void:
 	_check(HeroProgress.counters["echo"] == 1 and _world.echo_orbs.size() == 2, "a vitória conta, e outro orbe aparece na arena")
 	var chest: CryptObject = _world.get_node("echo_chest")
 	var before := _drops()
+	_check(chest.has_node("Aura"), "o baú do eco tem aura")
 	chest.interact(player)
 	await _frames(5)
 	_check(_drops() - before >= 8, "o baú do eco solta %d prêmios" % (_drops() - before))
 	await get_tree().create_timer(2.0).timeout
 	# Emenda outra visita, agora com brasas no teto e o cofre a mais.
-	PlayerSession.echo_offers.assign([{"good": _echo("good", "spring"), "bad": _echo("bad", "ceiling")}])
-	Echoes.enter(0, 24)
+	PlayerSession.echo_offers[CRYPT] = [{"good": _echo("good", "spring"), "bad": _echo("bad", "ceiling")}]
+	Echoes.enter(0, 24, CRYPT)
 	await get_tree().scene_changed
 	await _wait_map("crypt_of_embers")
 	player = _world.player

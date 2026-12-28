@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/arq_arch_mesh.res" id="1_uxq6g"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5g030"]
+size = Vector3(2, 6, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hpoyq"]
+size = Vector3(2, 6, 2)
+
+[node name="ArqArch" type="Node3D" unique_id=285335843]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=979061546]
+mesh = ExtResource("1_uxq6g")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1086940854]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=960043846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 3, 0)
+shape = SubResource("BoxShape3D_5g030")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=897787298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 3, 0)
+shape = SubResource("BoxShape3D_hpoyq")

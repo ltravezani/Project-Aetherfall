@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/arq_clock_mesh.res" id="1_rptu5"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ecfo7"]
+size = Vector3(6.6, 3, 4)
+
+[node name="ArqClock" type="Node3D" unique_id=1871218803]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1378501749]
+mesh = ExtResource("1_rptu5")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=166632432]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=1030039301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -0.2)
+shape = SubResource("BoxShape3D_ecfo7")

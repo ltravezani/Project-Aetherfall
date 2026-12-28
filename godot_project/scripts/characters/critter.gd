@@ -1,7 +1,7 @@
 class_name Critter
 extends Node3D
 ## Bichos das vilas e dos campos, montados por código: galinhas, gatos, cachorros, ovelhas, coelhos, cervos, ratos,
-## corvos e os cavalos mecânicos do estábulo. Passeiam, param, comem e fogem quando o herói chega perto.
+## corvos, pombas, cisnes e os cavalos mecânicos do estábulo. Passeiam, param, comem e fogem quando o herói chega perto.
 
 ## tamanho, passo, corrida, distância em que foge (0 não foge), quanto fica parado, altura do salto do passo.
 const KINDS := {
@@ -14,8 +14,13 @@ const KINDS := {
 	"deer": {"walk": 1.0, "run": 6.5, "shy": 7.5, "rest": [3.0, 9.0], "bob": 0.05, "eats": true},
 	"rat": {"walk": 1.4, "run": 4.8, "shy": 4.0, "rest": [0.6, 3.0], "bob": 0.0, "eats": false},
 	"horse": {"walk": 0.8, "run": 2.0, "shy": 0.0, "rest": [4.0, 12.0], "bob": 0.03, "eats": true},
+	"stag": {"walk": 0.8, "run": 5.0, "shy": 2.4, "rest": [4.0, 12.0], "bob": 0.05, "eats": true},
+	"fawn": {"walk": 1.1, "run": 5.5, "shy": 3.0, "rest": [1.0, 5.0], "bob": 0.1, "eats": true},
+	"dove": {"walk": 0.4, "run": 0.4, "shy": 2.6, "rest": [1.0, 3.5], "bob": 0.02, "eats": true},
+	"swan": {"walk": 0.6, "run": 1.6, "shy": 0.0, "rest": [2.0, 7.0], "bob": 0.0, "eats": false},
 	"crow": {"walk": 0.4, "run": 0.4, "shy": 4.5, "rest": [1.0, 3.5], "bob": 0.02, "eats": true},
 }
+const FLYERS: PackedStringArray = ["crow", "dove"]
 const FOLLOW_DISTANCE := 2.0
 const FLY_HEIGHT := 4.6
 const FLY_SPEED := 7.0
@@ -58,11 +63,23 @@ static func create(life: VillageLife, new_kind: String, at: Vector2, new_reach: 
 	return critter
 
 
+## Bicho parado, só a forma: o cervo que recebe maçã e as fotos.
+static func stand_in(new_kind: String) -> Critter:
+	var critter := Critter.new()
+	critter.kind = new_kind
+	critter._rules = KINDS[new_kind]
+	critter.set_physics_process(false)
+	return critter
+
+
 func _ready() -> void:
 	add_to_group("critters")
 	if not _meshes.has(kind):
 		_meshes[kind] = CritterShapes.build(kind)
 	_assemble(_meshes[kind])
+	if _life == null:
+		set_physics_process(false)
+		return
 	_rest = randf() * 3.0
 	_phase = randf() * TAU
 	_yaw = randf() * TAU
@@ -154,7 +171,7 @@ func _random_step(length: float) -> Vector2:
 
 func _flee(here: Vector2, hero: Vector2) -> void:
 	_scared = 1.6
-	if kind == "crow":
+	if kind in FLYERS:
 		_take_off()
 		return
 	var away := (here - hero).normalized().rotated(randf_range(-0.7, 0.7))
@@ -166,7 +183,10 @@ func _flee(here: Vector2, hero: Vector2) -> void:
 
 func _animate(delta: float) -> void:
 	var stride: float = clampf(_speed / 1.4, 0.0, 1.0)
-	_phase += delta * (2.0 + _speed * (9.0 if _legs.size() == 2 else 6.0) / maxf(_legs[0].position.y * 2.4, 0.5))
+	_phase += delta * (2.0 + _speed * (9.0 if _legs.size() == 2 else 6.0) / maxf(_legs[0].position.y * 2.4 if not _legs.is_empty() else 0.5, 0.5))
+	if kind == "swan":
+		_float(stride)
+		return
 	for i in _legs.size():
 		_legs[i].rotation.x = sin(_phase + (PI if i in [1, 2] else 0.0)) * 0.65 * stride
 	_body.position.y = absf(sin(_phase * 0.5)) * _rules["bob"] * stride
@@ -177,6 +197,14 @@ func _animate(delta: float) -> void:
 	_head.rotation.y = sin(_phase * 0.23) * 0.45 * (1.0 - _graze) * (1.0 - stride)
 	if _tail != null:
 		_tail.rotation.y = sin(_phase * (5.0 if kind in ["dog", "wolfhound"] else 0.9)) * (0.5 if kind in ["dog", "wolfhound", "cat"] else 0.15)
+
+
+## O cisne desliza na água, com o corpo balançando e o pescoço que se curva de vez em quando.
+func _float(stride: float) -> void:
+	_body.position.y = sin(_phase * 0.6) * 0.02
+	_body.rotation.z = sin(_phase * 0.45) * 0.03
+	_head.rotation.x = maxf(0.0, sin(_phase * 0.12 + get_index())) * 0.35 * (1.0 - stride)
+	_head.rotation.y = sin(_phase * 0.2) * 0.4
 
 
 # --- Voo dos corvos --------------------------------------------------------------------------

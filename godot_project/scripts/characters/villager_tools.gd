@@ -16,14 +16,14 @@ static func equip(villager: Villager, tool: String) -> void:
 			Steampunk.add_halo(staff, Vector3(0, 0.92, 0.2), Color("#ff9a45"), 1.5)
 		"hammer":
 			var hammer := Node3D.new()
-			_part(hammer, "handle", MeshKit.matte(Color("#5a3c28")))
+			_part(hammer, "handle", Surface.wood(Color("#5a3c28")))
 			_part(hammer, "head", Steampunk.metal_material(Steampunk.IRON))
 			WeaponGrip.equip(villager.character, hammer)
 		"sword", "bow":
 			guard_weapon(villager.character, "wpn_iron_greatsword" if tool == "sword" else "wpn_windsong_bow", WeaponGrip.Style.SWORD if tool == "sword" else WeaponGrip.Style.BOW)
 		"cart":
 			var cart := Node3D.new()
-			_part(cart, "cart", MeshKit.matte(Color.WHITE))
+			_part(cart, "cart", Surface.wood(Color.WHITE))
 			_part(cart, "wheel", Steampunk.metal_material(Steampunk.BRASS))
 			cart.position.z = 0.95
 			villager.add_child(cart)

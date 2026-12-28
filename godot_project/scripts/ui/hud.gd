@@ -13,9 +13,13 @@ const BAR_HEIGHT := 92.0
 const BUTTONS_HEIGHT := 118.0
 ## Largura que os avisos do meio da tela pedem.
 const TEXT_ROOM := 620.0
+## Parte da vida que um golpe precisa tirar para a tela avisar.
+const HURT_FROM := 0.05
 const BUTTONS_REACH := {"left": 206.0, "right": 240.0}
 
 var _player: Player
+var _hurt := ColorRect.new()
+var _hurt_tween: Tween
 var _banner_tween: Tween
 var action_bar := ActionBar.new()
 var portrait := HeroPortrait.new()
@@ -47,6 +51,8 @@ func setup(player: Player, map_id: String) -> void:
 	chat.typing_changed.connect(func(typing: bool) -> void: player.is_typing = typing)
 	PlayerSession.hotbar_changed.connect(action_bar.rebuild)
 
+	_add_hurt_edge()
+	player.health.damaged.connect(_on_player_damaged)
 	player.health.changed.connect(_on_health_changed)
 	combat.fury_changed.connect(_on_fury_changed)
 	combat.experience_changed.connect(_on_experience_changed)
@@ -81,10 +87,45 @@ func setup(player: Player, map_id: String) -> void:
 			points.append("%d de maestria (C)" % HeroProgress.free_mastery_points(level))
 		if HeroProgress.free_skill_points(level) > 0:
 			points.append("%d de habilidade (K)" % HeroProgress.free_skill_points(level))
-		show_notice("Nível %d! Pontos para usar: %s" % [level, ", ".join(points)] if not points.is_empty() else "Nível %d!" % level, UiStyle.GOLD))
+		if HeroProgress.title_slots(level) > HeroProgress.title_slots(level - 1):
+			points.append("um espaço de título (C)")
+		show_notice("Nível %d! Pontos para usar: %s" % [level, ", ".join(points)] if not points.is_empty() else "Nível %d!" % level, UiStyle.GOLD)
+		var grade: int = combat.passive.data["levels"].find(float(level))
+		if grade >= 0:
+			show_banner("%s\n%s" % ["Passiva da classe: " + combat.passive.data["name"] if grade == 0 else "%s subiu para o grau %s" % [combat.passive.data["name"], HeroPanel.ROMAN[grade + 1]], ClassPassive.note_at(combat.passive.data, level)]))
 	QuestLog.quest_accepted.connect(func(quest: Dictionary) -> void: show_banner("Missão aceita\n%s" % quest["title"]))
 	QuestLog.quest_completed.connect(func(quest: Dictionary) -> void: show_banner("Missão concluída\n%s" % quest["title"]))
 	QuestLog.objective_completed.connect(func(_quest: Dictionary, description: String) -> void: show_notice("Feito: " + description, UiStyle.GOOD))
+
+
+## Bordas vermelhas, atrás de toda a interface.
+func _add_hurt_edge() -> void:
+	var material := ShaderMaterial.new()
+	material.shader = MapLook.VIGNETTE
+	material.set_shader_parameter("edge_color", Color(0.62, 0.03, 0.02, 1.0))
+	_hurt.material = material
+	_hurt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hurt.hide()
+	add_child(_hurt)
+	move_child(_hurt, 0)
+	_hurt.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+func _on_player_damaged(amount: int, _critical: bool, _source: Node3D) -> void:
+	var share := amount / _player.health.maximum
+	if share < HURT_FROM:
+		return
+	if _hurt_tween != null:
+		_hurt_tween.kill()
+	_hurt.show()
+	_set_hurt(clampf(share * 1.9, 0.22, 0.5))
+	_hurt_tween = _hurt.create_tween()
+	_hurt_tween.tween_method(_set_hurt, clampf(share * 1.9, 0.22, 0.5), 0.0, 0.45).set_ease(Tween.EASE_OUT)
+	_hurt_tween.tween_callback(_hurt.hide)
+
+
+func _set_hurt(strength: float) -> void:
+	(_hurt.material as ShaderMaterial).set_shader_parameter("edge_color", Color(0.62, 0.03, 0.02, strength))
 
 
 ## Põe cada parte no lugar para o tamanho da janela e os lados escolhidos.

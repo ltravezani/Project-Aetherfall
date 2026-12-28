@@ -1,6 +1,6 @@
 class_name QuestJournal
 extends MenuPanel
-## Diário (tecla Q): missões em andamento, disponíveis neste mapa e concluídas.
+## Diário (tecla Q): missões em andamento, disponíveis, o que fazer agora e concluídas.
 
 var _map_id := ""
 var _list: VBoxContainer
@@ -11,16 +11,20 @@ func setup(map_id: String) -> void:
 	toggle_action = "journal"
 
 
-func open() -> void:
+## "activities" é o que a lista da tela sugere além das missões.
+func open(activities: Array[Dictionary] = []) -> void:
 	_title.text = "Diário de missões"
 	_frame.emblem = "journal"
 	UiStyle.clear(_list)
 	for quest: Dictionary in QuestLog.active_quests():
 		var ready: bool = QuestLog.state(quest) == QuestLog.State.READY
 		var hint: String = "Pronta: fale com %s." % QuestLog.npc_name(quest["turnin_npc_id"]) if ready else quest.get("progress", "")
-		_add(quest["title"], UiStyle.GOLD, "%s\nRecompensa: %s\n%s" % [QuestLog.objectives_text(quest), QuestLog.rewards_text(quest), hint], quest["rewards"].get("items", []))
-	for quest: Dictionary in QuestLog.available_quests(_map_id):
-		_add(quest["title"], UiStyle.TEXT, "Disponível: fale com %s. Nível recomendado: %d." % [QuestLog.npc_name(quest["giver_npc_id"]), quest["recommended_level"]])
+		_add(quest["title"], QuestLog.color_of(quest), "%s\nRecompensa: %s\n%s" % [QuestLog.objectives_text(quest), QuestLog.rewards_text(quest), hint], quest["rewards"].get("items", []))
+	for quest: Dictionary in GameDatabase.quests.filter(func(other: Dictionary) -> bool: return QuestLog.state(other) == QuestLog.State.AVAILABLE):
+		var place := "" if quest["map_id"] == _map_id else ", em %s" % GameDatabase.get_map_by_id(quest["map_id"])["name"]
+		_add(quest["title"], QuestLog.color_of(quest), "Disponível: fale com %s%s. Nível recomendado: %d." % [QuestLog.npc_name(quest["giver_npc_id"]), place, quest["recommended_level"]])
+	for activity in activities:
+		_add(activity["title"], UiStyle.GOOD, "Para fazer agora: %s." % activity["text"])
 	for id in QuestLog.completed:
 		_add(GameDatabase.get_quest_by_id(id)["title"], UiStyle.DIM, "Concluída")
 	if _list.get_child_count() == 0:

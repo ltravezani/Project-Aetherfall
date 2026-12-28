@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/smb_tent_mesh.res" id="1_211c2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sj4lm"]
+size = Vector3(3.8, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e3prf"]
+size = Vector3(0.8, 2, 3.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4n2nt"]
+size = Vector3(0.8, 2, 3.6)
+
+[node name="SmbTent" type="Node3D" unique_id=1292578273]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=307188802]
+mesh = ExtResource("1_211c2")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=1510566984]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=623705384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.7)
+shape = SubResource("BoxShape3D_sj4lm")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=765099576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1, 0)
+shape = SubResource("BoxShape3D_e3prf")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=1154561232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1, 0)
+shape = SubResource("BoxShape3D_4n2nt")

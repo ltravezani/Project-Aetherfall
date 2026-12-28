@@ -13,9 +13,9 @@ const WIDTH := 400.0
 const TABS := [["Tudo", -1], ["Diálogos", Kind.DIALOGUE], ["Avisos", Kind.NOTICE], ["Itens", Kind.ITEM]]
 const TEXT_SIZES: Array[int] = [14, 16, 19]
 const BACKS: Array[float] = [0.35, 0.62, 0.86]
-const SPEAKER := "#7cc8ff"
-const HERO := "#f5bf4d"
-const NOTICE := "#f0913f"
+const SPEAKER := "#2fd6d2"
+const HERO := "#ffbe74"
+const NOTICE := "#ff7f41"
 const ITEM := "#9fd36b"
 const MAX_LINES := 150
 ## O mesmo aviso repetido neste intervalo aparece uma vez só, em milissegundos.
@@ -40,7 +40,7 @@ func _init() -> void:
 	theme = UiStyle.theme()
 	custom_minimum_size.x = WIDTH
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	_back = UiStyle.box(Color(0.045, 0.04, 0.05, 0.62), Color(SteamFrame.BRASS, 0.75), 4, 8.0)
+	_back = UiStyle.box(Color(0.05, 0.03, 0.11, 0.62), Color(SteamFrame.BRASS, 0.75), 4, 8.0)
 	_back.set_border_width_all(1)
 	add_theme_stylebox_override("panel", _back)
 	var column := UiStyle.column(self, 5)
@@ -59,7 +59,7 @@ func _init() -> void:
 	gear.draw.connect(func() -> void:
 		var color := SteamFrame.BRASS_LIGHT if gear.is_hovered() or _settings.visible else SteamFrame.BRASS
 		SteamFrame.gear(gear, gear.size / 2.0, 9.0, 9, color)
-		gear.draw_circle(gear.size / 2.0, 3.2, Color("#1a1413"), true, -1.0, true))
+		gear.draw_circle(gear.size / 2.0, 3.2, Color("#150e2a"), true, -1.0, true))
 	_toggle = _flat_button(header, "–", func() -> void: GraphicsQuality.set_option("chat_open", not GraphicsQuality.options["chat_open"]))
 	_toggle.custom_minimum_size.x = 26.0
 	_body = UiStyle.column(column, 5)
@@ -102,7 +102,7 @@ func _init() -> void:
 	send_button.focus_mode = Control.FOCUS_NONE
 	send_button.add_theme_font_size_override("font_size", UiStyle.font_size(14))
 	for state: String in ["normal", "hover", "pressed"]:
-		var plate := UiStyle.box(Color({"normal": "#1f5c86", "hover": "#2a78ad", "pressed": "#174563"}[state]), Color("#7cc8ff", 0.7), 3, 2.0)
+		var plate := UiStyle.box(Color({"normal": "#0f6a70", "hover": "#14918f", "pressed": "#0c4a52"}[state]), Color("#2fd6d2", 0.7), 3, 2.0)
 		plate.set_border_width_all(1)
 		plate.content_margin_left = 12.0
 		plate.content_margin_right = 12.0

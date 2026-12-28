@@ -77,6 +77,11 @@ func add_drop(drop: Dictionary) -> void:
 	changed.emit()
 
 
+func spend_material(id: String, amount: int) -> void:
+	materials[id] = maxi(material_count(id) - amount, 0)
+	changed.emit()
+
+
 func use_potion() -> bool:
 	if potions <= 0:
 		return false
@@ -164,10 +169,10 @@ func add_pet(pet: Dictionary) -> void:
 	_equipment_updated()
 
 
-## Vende um item da mochila e devolve o ouro recebido.
+## Vende um item da mochila e devolve o ouro recebido; zero se ele estiver protegido.
 func sell(item: Dictionary) -> int:
 	var index := _find(item)
-	if index < 0:
+	if index < 0 or item.get("locked", false):
 		return 0
 	var price := ItemStats.sell_price(item)
 	items.remove_at(index)

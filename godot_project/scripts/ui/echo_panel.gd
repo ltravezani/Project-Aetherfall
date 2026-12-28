@@ -1,29 +1,32 @@
 class_name EchoPanel
 extends MenuPanel
-## Escolha da visita aos ecos da Cripta: três pares de um efeito bom e um ruim.
+## Escolha da visita aos ecos de uma masmorra: três pares de um efeito bom e um ruim.
 
 const CARD_WIDTH := 232.0
 
 var _combat: PlayerCombat
+var _map_id := ""
 var _note: Label
 var _cards: HBoxContainer
 var buttons: Array[Button] = []
 
 
-func setup(combat: PlayerCombat) -> void:
+func setup(combat: PlayerCombat, map_id: String) -> void:
 	_combat = combat
+	_map_id = map_id
 
 
 func open() -> void:
-	_title.text = "Ecos da Cripta"
+	var place: Dictionary = Echoes.places()[_map_id]
+	_title.text = place["name"]
 	_frame.emblem = "echo"
 	for old in _cards.get_children():
 		old.queue_free()
 	buttons.clear()
-	var problem := Echoes.problem(_combat.level)
-	_note.text = problem if problem != "" else "A Cripta se lembra de cada batalha. Os monstros vêm no nível %d, e o selo só abre depois de %d derrotas." % [maxi(_combat.level, int(Echoes.rules()["min_level"])), Echoes.rules()["kills"]]
+	var problem := Echoes.problem(_combat.level, _map_id)
+	_note.text = problem if problem != "" else "%s Os monstros vêm no nível %d, e o selo só abre depois de %d derrotas." % [place["memory"], maxi(_combat.level, int(place["min_level"])), place["kills"]]
 	if problem == "":
-		var offers := Echoes.offers()
+		var offers := Echoes.offers(_map_id)
 		for i in offers.size():
 			_add_card(i, offers[i])
 	_show_menu()
@@ -37,7 +40,7 @@ func _build() -> void:
 
 func _add_card(index: int, offer: Dictionary) -> void:
 	var sheet := PanelContainer.new()
-	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.13, 0.1, 0.085), SteamFrame.BRASS_DARK, 3, 12.0))
+	sheet.add_theme_stylebox_override("panel", UiStyle.box(Color(0.105, 0.072, 0.2), SteamFrame.BRASS_DARK, 3, 12.0))
 	_cards.add_child(sheet)
 	var box := UiStyle.column(sheet, 6)
 	box.custom_minimum_size.x = CARD_WIDTH
@@ -53,4 +56,4 @@ func _add_card(index: int, offer: Dictionary) -> void:
 func _enter(index: int) -> void:
 	close()
 	Sfx.play_ui("roar", self, -12.0)
-	Echoes.enter(index, _combat.level)
+	Echoes.enter(index, _combat.level, _map_id)

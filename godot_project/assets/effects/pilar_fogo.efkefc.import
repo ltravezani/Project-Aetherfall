@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://d08f4ncxabnb1"
+path="res://.godot/imported/pilar_fogo.efkefc-196658b668048895caceba87254547a6.res"
+
+[deps]
+
+source_file="res://assets/effects/pilar_fogo.efkefc"
+dest_files=["res://.godot/imported/pilar_fogo.efkefc-196658b668048895caceba87254547a6.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

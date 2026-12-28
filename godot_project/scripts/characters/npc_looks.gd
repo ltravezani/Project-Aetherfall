@@ -93,6 +93,137 @@ const LOOKS := {
 		"outfit": "male_ranger", "parts": ["male_head_hood"],
 		"tint": Color("#e0a860"), "hair": Color("#c98a3c"), "glow": Color("#ffb45a"),
 	},
+	"npc_commander_vera": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#dc6a5c"), "faded": 0.85, "hair": Color("#c9c4cc"), "gear": ["scarf", "plate"],
+	},
+	"npc_smith_brasa": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#ec8a4c"), "faded": 0.85, "hair": Color("#d8552a"), "gear": ["goggles", "plate"],
+	},
+	"npc_quartermaster_otto": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_beard"],
+		"tint": Color("#6f86c0"), "faded": 0.85, "hair": Color("#8a8078"), "gear": ["goggles", "scarf"], "idle": "Idle_Talking",
+	},
+	"npc_healer_lumen": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#f0dcc0"), "hair": Color("#f2ead8"), "glow": Color("#ffcf8a"), "gear": ["scarf"],
+	},
+	"npc_scrapper_zeca": {
+		"outfit": "male_ranger", "parts": ["male_head", "hair_simpleparted"],
+		"tint": Color("#b8924e"), "faded": 0.85, "hair": Color("#5a3a22"), "gear": ["goggles"], "idle": "Idle_Talking",
+	},
+	"npc_vault_dona_cida": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#a468b8"), "faded": 0.85, "hair": Color("#e8e4ea"),
+	},
+	"npc_child_nina": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_simpleparted"],
+		"tint": Color("#e0a04a"), "faded": 0.85, "hair": Color("#3a2620"), "gear": ["scarf"], "size": 0.68,
+	},
+	"npc_copyist_abilio": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_beard"],
+		"tint": Color("#7a68c8"), "faded": 0.85, "hair": Color("#dcd8e0"),
+	},
+	"npc_beacon_iris": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_simpleparted"],
+		"tint": Color("#f0a452"), "faded": 0.85, "hair": Color("#2a2440"), "gear": ["goggles", "scarf", "plate"],
+	},
+	"npc_scout_baltazar": {
+		"outfit": "male_ranger", "parts": ["male_head_hood", "hair_beard"],
+		"tint": Color("#b05a48"), "faded": 0.85, "hair": Color("#4a4048"), "gear": ["scarf", "plate"],
+	},
+	"npc_gardener_olivia": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#4eb08a"), "faded": 0.85, "hair": Color("#6a4030"), "gear": ["goggles"],
+	},
+	# Uma sentinela de ferro negro que desistiu da guerra: o corpo é o do monstro.
+	"npc_sentinel_sete": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_buzzed"],
+		"visual": "res://scenes/monsters/black_sentinel_visual.tscn", "gear": [],
+	},
+	# Ysmerel. "elf" são os enfeites de ElfGear; todo elfo de lá traz a própria luz no peito ("heart").
+	"npc_ilvane_vesper": {
+		"outfit": "female_ranger", "parts": ["female_head_hood"],
+		"tint": Color("#9ad8c4"), "faded": 0.7, "hair": Color("#e8c890"), "skin": Color("#fff0e4"), "elf": ["heart", "leaves"],
+	},
+	"npc_ilvane_home": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_long"],
+		"tint": Color("#9ad8c4"), "faded": 0.7, "hair": Color("#e8c890"), "skin": Color("#fff0e4"), "elf": ["ears", "heart", "leaves", "circlet"],
+	},
+	"npc_archkeeper_tamiel": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_simpleparted"],
+		"tint": Color("#d8c89a"), "faded": 0.8, "hair": Color("#8a5a34"), "skin": Color("#fff0e4"), "elf": ["ears", "heart", "leaves"], "idle": "Idle_Talking",
+	},
+	"npc_oriel": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#e8f4e4"), "faded": 0.92, "hair": Color("#c8d4d0"), "skin": Color("#fff2e8"), "elf": ["ears", "heart", "crown", "petals", "cape"], "cape": Color("#8fd8bc"), "size": 1.06,
+	},
+	"npc_smith_ferune": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_beard", "hair_simpleparted"],
+		"tint": Color("#c88a58"), "faded": 0.8, "hair": Color("#b8562c"), "skin": Color("#f0c8a8"), "elf": ["ears", "heart", "leaves"],
+	},
+	"npc_perfumer_mirsa": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#f0b0c8"), "faded": 0.85, "hair": Color("#7a3a52"), "skin": Color("#e8c0a0"), "elf": ["ears", "heart", "flowers"], "idle": "Idle_Talking",
+	},
+	"npc_rootkeeper_eloen": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_beard"],
+		"tint": Color("#8a9a68"), "faded": 0.8, "hair": Color("#a8b08c"), "skin": Color("#d8b090"), "elf": ["ears", "heart", "leaves", "cape"], "cape": Color("#6a7a48"),
+	},
+	"npc_moonweaver_savra": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#a8bcf0"), "faded": 0.9, "hair": Color("#3a4470"), "skin": Color("#fbeee8"), "elf": ["ears", "heart", "circlet", "cape"], "cape": Color("#b8c8ff"),
+	},
+	"npc_archivist_ondriel": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_simpleparted"],
+		"tint": Color("#7a94b8"), "faded": 0.85, "hair": Color("#e4e0d4"), "skin": Color("#fff0e4"), "elf": ["ears", "heart", "circlet"], "idle": "Idle_Talking",
+	},
+	"npc_bard_lirio": {
+		"outfit": "male_ranger", "parts": ["male_head", "hair_simpleparted"],
+		"tint": Color("#e0a04a"), "faded": 0.85, "hair": Color("#d89a4a"), "skin": Color("#f4d4b8"), "elf": ["ears", "heart", "flowers"], "idle": "Idle_Talking",
+	},
+	"npc_child_pim": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_buzzed"],
+		"tint": Color("#8cd0e0"), "faded": 0.85, "hair": Color("#d8a860"), "skin": Color("#fff0e4"), "elf": ["ears", "heart"], "size": 0.68,
+	},
+	"npc_wellkeeper_nive": {
+		"outfit": "female_ranger", "parts": ["female_head_hood"],
+		"tint": Color("#c4d4ff"), "faded": 0.92, "hair": Color("#e8ecff"), "skin": Color("#f4ecff"), "glow": Color("#a9c4ff"), "elf": ["heart", "petals"],
+	},
+	"npc_clockmaker_tamsin": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#c89a50"), "faded": 0.85, "hair": Color("#5a3a6a"), "skin": Color("#d8a888"), "elf": ["ears", "heart"], "gear": ["goggles"],
+	},
+	"npc_marksman_calis": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_simpleparted"],
+		"tint": Color("#6fae6c"), "faded": 0.8, "hair": Color("#33241c"), "skin": Color("#c89070"), "elf": ["ears", "heart", "leaves"],
+	},
+	"npc_stagkeeper_thandor": {
+		"outfit": "male_ranger", "parts": ["male_head", "hair_beard"],
+		"tint": Color("#c8a878"), "faded": 0.8, "hair": Color("#7a4a28"), "skin": Color("#f0cca8"), "elf": ["ears", "heart", "leaves", "flowers"],
+	},
+	"npc_captain_seren": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#a8c8d8"), "faded": 0.85, "hair": Color("#b0482c"), "skin": Color("#fbe4d4"), "elf": ["ears", "heart", "circlet", "leaves", "cape"], "cape": Color("#3a7a68"),
+	},
+	"npc_healer_bruma": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#d8e4dc"), "faded": 0.9, "hair": Color("#8c94a4"), "skin": Color("#f4e4d8"), "elf": ["ears", "heart", "petals"],
+	},
+	# Semluz: a pele cinza-lilás de quem vive sem a luz, seiva escura e cacos de vidro no lugar das folhas.
+	"npc_exile_corvane": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_long"],
+		"tint": Color("#6a5a86"), "faded": 0.85, "hair": Color("#4a2438"), "skin": Color("#b4a2c4"), "elf": ["ears_dusk", "hollow", "shards", "cape"], "cape": Color("#3c3054"),
+	},
+	"npc_mirror_maelis": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_long"],
+		"tint": Color("#b8d4f4"), "hair": Color("#cfe4ff"), "skin": Color("#c8dcff"), "glow": Color("#8fc0ff"), "elf": ["ears_dusk", "circlet"], "idle": "Idle_Talking",
+	},
+	"npc_page_orin": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_simpleparted"],
+		"tint": Color("#8c80b0"), "faded": 0.85, "hair": Color("#6a5a50"), "skin": Color("#cabcd4"), "elf": ["ears_dusk", "hollow"], "size": 0.84,
+	},
 	# Guardas da ronda (não vêm de maps.json).
 	"guard": {
 		"outfit": "male_ranger", "parts": ["male_head_hood"],
@@ -100,26 +231,64 @@ const LOOKS := {
 	},
 }
 
+## Quem está nas gaiolas de Ithravel: três Semluz que voltaram para buscar a rainha.
+const CAPTIVES := {
+	"captive_isaura": {
+		"outfit": "female_ranger", "parts": ["female_head", "hair_long"],
+		"tint": Color("#a898d0"), "faded": 0.85, "hair": Color("#5a2c3c"), "skin": Color("#c8b8d4"), "elf": ["ears_dusk", "hollow", "cape"], "cape": Color("#4a3c70"),
+	},
+	"captive_davin": {
+		"outfit": "male_peasant", "parts": ["male_head", "hair_simpleparted", "hair_beard"],
+		"tint": Color("#8fa0c8"), "faded": 0.85, "hair": Color("#8a7a70"), "skin": Color("#bcb0cc"), "elf": ["ears_dusk", "hollow"],
+	},
+	"captive_lume": {
+		"outfit": "female_peasant", "parts": ["female_head", "hair_buns"],
+		"tint": Color("#c0a0d8"), "faded": 0.85, "hair": Color("#6a3c5a"), "skin": Color("#d0c0d8"), "elf": ["ears_dusk", "hollow"], "size": 0.8,
+	},
+}
 const DEFAULT := {"outfit": "male_peasant", "parts": ["male_head", "hair_buzzed"]}
 
 
+static func _look(id: String) -> Dictionary:
+	return CAPTIVES[id] if CAPTIVES.has(id) else LOOKS.get(id, DEFAULT)
+
+
 static func apply(npc_id: String, model: CharacterModel) -> void:
-	var look: Dictionary = LOOKS.get(npc_id, DEFAULT)
+	var look: Dictionary = _look(npc_id)
 	model.outfit = _scene(look["outfit"])
 	var parts: Array[PackedScene] = []
 	for part: String in look["parts"]:
 		parts.append(_scene(part))
 	model.parts = parts
 	model.outfit_tint = look.get("tint", Color.WHITE)
+	# Tecido desbotado: toma a cor de "tint" e aparece melhor na noite das Ruínas.
+	model.outfit_frost = look.get("faded", 0.0)
 	if look.has("glow"):
 		model.glow_color = look["glow"]
 		model.glow = 0.28
 		model.parts_tint = look["tint"]
+	if look.has("skin"):
+		model.parts_tint = look["skin"]
 	model.hair_color = look.get("hair", model.hair_color)
+	model.scale = Vector3.ONE * float(look.get("size", 1.0))
+
+
+## Enfeites e corpos especiais; só depois de o modelo estar montado.
+static func finish(npc_id: String, model: CharacterModel) -> void:
+	var look: Dictionary = _look(npc_id)
+	ResistanceGear.dress(model, look.get("gear", []))
+	ElfGear.dress(model, look.get("elf", []), look.get("cape", Color.WHITE))
+	if look.has("visual"):
+		model.hide()
+		var visual: HumanoidVisual = load(look["visual"]).instantiate()
+		model.get_parent().add_child(visual)
+		visual.rotation.y = PI
+		visual.set_motion(0.0)
+		Outline.dress(visual)
 
 
 static func idle_animation(npc_id: String) -> StringName:
-	return LOOKS.get(npc_id, DEFAULT).get("idle", "Idle")
+	return _look(npc_id).get("idle", "Idle")
 
 
 static func _scene(file_name: String) -> PackedScene:

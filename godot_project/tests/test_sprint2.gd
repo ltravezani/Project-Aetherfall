@@ -136,7 +136,7 @@ func _test_npcs(world: Node, map: Dictionary) -> void:
 		if not NpcLooks.LOOKS.has(data["id"]):
 			problems.append("%s sem aparência própria" % data["id"])
 	_check(problems.is_empty(), "NPCs no chão, animados e com aparência própria %s" % [problems])
-	_check(world.npcs["npc_guild_captain_kael"].get_node("Icon").text == Npc.QUEST_ICON, "Kael mostra ícone de missão")
+	_check(world.npcs["npc_guild_captain_kael"].get_node("Icon").text == "!", "Kael mostra ícone de missão")
 	_check(world.npcs["npc_blacksmith_garin"].get_node("Icon").text == Npc.TALK_ICON, "Garin mostra ícone de conversa")
 
 

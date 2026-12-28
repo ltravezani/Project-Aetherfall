@@ -14,6 +14,8 @@ const MINIMAP_RADIUS := 48.0
 const POI_REACH := 8.0
 ## Perto do ponto de chegada das vilas, os frascos de poção se enchem sozinhos.
 const REFILL_REACH := 26.0
+## Contador que marca as páginas da história já vistas.
+const STORY_SEEN := "story_%s"
 
 var map_id := ""
 ## Trilha do mapa: assets/audio/music_<tema>.wav.
@@ -38,6 +40,8 @@ var _travel_goal := {}
 ## Botão direito: último ponto pedido e tempo até poder pedir outro com o botão apertado.
 var _walk_point := Vector3.INF
 var _until_walk := 0.0
+## Páginas da história que esperam a conversa terminar.
+var _story := {}
 var _until_poi_check := 1.0
 ## Lugares por onde o herói já passou nesta visita ao mapa.
 var _visited: Array[String] = []
@@ -45,10 +49,20 @@ var _map_panel := MapPanel.new()
 var skill_panel := SkillPanel.new()
 var hero_panel := HeroPanel.new()
 var mount_panel := MountPanel.new()
+## Só existe nos mapas em que alguém troca Fragmentos de Hora ou Gotas do Orvalho.
+var hour_panel: HourShopPanel
+## Quem o herói acompanha neste mapa, e o que há para fazer sem lutar.
+var escorts: Array[Escort] = []
+var pastimes: Array[Pastime] = []
+## Combates com dificuldade: ver Skirmish.
+var skirmishes: Array[Skirmish] = []
+var skirmish_panel: SkirmishPanel
+var story_panel := StoryPanel.new()
 var life := VillageLife.new()
 ## Ruínas, máquinas, miudezas e baús que enchem os vazios.
 var detail := MapDetail.new()
 var weather := Weather.new()
+var lamps := LampKeeper.new()
 ## Baús de tesouro do mapa, abertos ou não.
 var chests: Array[CryptObject] = []
 var events: Array[MapEvent] = []
@@ -78,19 +92,29 @@ func _ready() -> void:
 	MapLook.add_hero_light(player)
 	_build_world()
 	SkillFx.warm(self)
-	for data: Dictionary in map["npcs"]:
-		_spawn_npc(data)
+	_update_npcs()
 	for poi: Dictionary in map["pois"]:
 		_add_poi_label(poi)
 	for portal: Dictionary in map["portals"]:
 		_add_portal(portal)
 	for zone: Dictionary in map["spawn_zones"]:
-		_add_spawner(zone)
+		if not zone.has("needs_quest") or zone["needs_quest"] in QuestLog.completed:
+			_open_zone(zone)
 	if stash_spot != Vector2.INF:
 		_add_stash()
+	for data: Dictionary in map.get("pastimes", []):
+		pastimes.append(Pastime.create(self, data))
+		add_child(pastimes[-1])
 	for event: Dictionary in map.get("events", []):
 		events.append(MapEvent.create(self, event))
 		add_child(events[-1])
+	if map.has("skirmishes"):
+		skirmish_panel = SkirmishPanel.new()
+		add_child(skirmish_panel)
+		skirmish_panel.setup(player.combat)
+		for site: Dictionary in map["skirmishes"]:
+			skirmishes.append(Skirmish.light(self, site, skirmish_panel))
+			add_child(skirmishes[-1])
 	detail.setup(self)
 	add_child(detail)
 	Steampunk.add_halos(self)
@@ -104,9 +128,16 @@ func _ready() -> void:
 	journal.setup(map_id)
 	add_child(hero_panel)
 	hero_panel.setup(player.combat)
+	hero_panel.closed.connect(_on_service_closed)
 	add_child(mount_panel)
 	mount_panel.setup(player.combat)
 	mount_panel.closed.connect(_on_service_closed)
+	if map["npcs"].any(func(npc: Dictionary) -> bool: return npc["role"] in HourShopPanel.SHOPS):
+		hour_panel = HourShopPanel.new()
+		hour_panel.shop = "dew_shop" if map["npcs"].any(func(npc: Dictionary) -> bool: return npc["role"] == "dew_shop") else "hour_shop"
+		add_child(hour_panel)
+		hour_panel.closed.connect(_on_service_closed)
+	add_child(story_panel)
 	add_child(skill_panel)
 	skill_panel.setup(player.combat)
 	hud.action_bar.menu_requested.connect(_open_menu)
@@ -118,6 +149,7 @@ func _ready() -> void:
 	_map_panel.setup(self)
 	_map_panel.place_chosen.connect(travel_to_point)
 	QuestLog.quest_completed.connect(_on_quest_completed)
+	HeroProgress.experience_paid.connect(player.combat.gain_experience)
 	Inventory.equipment_changed.connect(_update_pet)
 	player.interaction_target_changed.connect(_on_interaction_target_changed)
 	dialogue_panel.closed.connect(_on_dialogue_closed)
@@ -131,12 +163,21 @@ func _ready() -> void:
 	recall.setup(self)
 	_place_player()
 	_update_pet()
+	for data: Dictionary in map.get("escorts", []):
+		escorts.append(Escort.create(self, data))
+		add_child(escorts[-1])
+	QuestLog.changed.connect(_update_npcs)
+	player.combat.leveled_up.connect(_on_leveled_up)
 	auto_travel.setup(self)
 	auto_travel.arrived.connect(_on_auto_travel_arrived)
 	auto_travel.canceled.connect(_on_auto_travel_canceled)
 	player.combat.chase_requested.connect(_on_chase_requested)
 	add_child(auto_travel)
+	add_child(BellNotice.create(self))
+	add_child(lamps)
+	lamps.setup(self, player, terrain)
 	_resume_guided_quest.call_deferred()
+	_recall_story.call_deferred()
 	GameAudio.play_music(music)
 	SaveGame.save.call_deferred()
 
@@ -161,14 +202,49 @@ func _place_player() -> void:
 	player.camera_rig.snap()
 
 
+## Chão por onde a caminhada automática aceita passar.
+func is_path(_point: Vector2) -> bool:
+	return true
+
+
+## Falso enquanto a caminhada automática deve esperar para dar o próximo passo, como diante de um piso que some.
+func may_step(_here: Vector2, _ahead: Vector2) -> bool:
+	return true
+
+
 ## Verdadeiro se há chão em x, z. Mapas com beiradas respondem por conta própria.
 func has_floor(point: Vector2) -> bool:
 	return terrain == null or not is_nan(terrain.data.get_height(Vector3(point.x, 0.0, point.y)))
 
 
+## Rio ou lago que aparece no mapa mesmo sem dar para andar nele.
+func is_water(_point: Vector2) -> bool:
+	return false
+
+
 ## Mapas sem terreno dizem aqui onde não se pode pôr nada, como corredores.
 func is_passage(_point: Vector2) -> bool:
 	return false
+
+
+## De onde MapDetail começa a enchente: um ponto que nunca muda, para as peças ficarem sempre no mesmo lugar.
+func detail_origin() -> Vector3:
+	return spawn_point
+
+
+## Mapas com dois climas dizem aqui que peça de MapDetail combina com cada lado.
+func accepts_detail(_kind: String, _point: Vector2) -> bool:
+	return true
+
+
+## Quanto é dia onde o herói está, de 0 a 1. Só Ysmerel tem dia e noite ao mesmo tempo.
+func daylight() -> float:
+	return 0.0
+
+
+## Cor das miudezas do chão ("leaf", "tuft", "pebble") em um ponto; branco deixa a do tema.
+func detail_tint(_kind: String, _point: Vector2) -> Color:
+	return Color.WHITE
 
 
 ## Vai até um ponto escolhido no mapa.
@@ -207,6 +283,9 @@ func _check_pois() -> void:
 				for event in events:
 					if event.data["poi"] == poi["id"] and event.state == MapEvent.State.READY:
 						hud.show_notice("Evento: %s. Aperte E no mecanismo para começar" % event.data["name"], UiStyle.GOLD)
+				for site in skirmishes:
+					if site.data["poi"] == poi["id"] and site.state == MapEvent.State.READY:
+						hud.show_notice("Combate: %s. Aperte E no farol e escolha a dificuldade" % site.data["name"], UiStyle.GOLD)
 				_on_poi_visited(poi["id"])
 
 
@@ -238,7 +317,7 @@ func _process(delta: float) -> void:
 func travel_to_quest(quest: Dictionary) -> bool:
 	var goal := hud.tracker.goal_of(quest) if not quest.is_empty() else {}
 	if goal.is_empty():
-		hud.show_notice("Nenhuma missão com este número. Aceite um contrato de caça com o Capitão Kael" if quest.is_empty() else "Ainda não há caminho para esta missão")
+		hud.show_notice("Nenhuma missão com este número. Procure o ! amarelo no mapa (M) para um contrato de caça" if quest.is_empty() else "Ainda não há caminho para esta missão")
 		return false
 	_travel_goal = goal
 	PlayerSession.guided_quest = quest["id"] if goal["kind"] == "portal" else ""
@@ -253,6 +332,8 @@ func travel_to_quest(quest: Dictionary) -> bool:
 				target = Vector2(follow.global_position.x, follow.global_position.z)
 		"poi":
 			stop_distance = 4.0
+		"escort":
+			stop_distance = 2.5
 	if Vector2(player.global_position.x, player.global_position.z).distance_to(target) > stop_distance:
 		hud.show_notice("Indo até: %s" % goal["name"])
 	auto_travel.go_to(target, stop_distance, follow)
@@ -276,8 +357,10 @@ static func quest_key(event: InputEvent) -> int:
 func _nearest_monster(monster_id: String) -> Monster:
 	var nearest: Monster = null
 	var nearest_distance := INF
-	if spawners.has(monster_id):
-		for monster in spawners[monster_id].alive():
+	for spawner: MonsterSpawner in spawners.values():
+		if spawner.monster_id != monster_id:
+			continue
+		for monster in spawner.alive():
 			var distance := player.global_position.distance_to(monster.global_position)
 			if distance < nearest_distance:
 				nearest = monster
@@ -309,6 +392,12 @@ func _on_auto_travel_arrived() -> void:
 	if _travel_goal["kind"] == "npc" and npcs.has(_travel_goal["id"]) and auto_travel.has_reached():
 		player.dismount()
 		npcs[_travel_goal["id"]].interact(player)
+		return
+	if _travel_goal["kind"] == "pastime" and auto_travel.has_reached():
+		player.dismount()
+		for pastime in pastimes:
+			if pastime.data["id"] == _travel_goal["id"]:
+				pastime.use()
 		return
 	if not _travel_goal["kind"] in ["point", "portal", "interact"] and not auto_travel.has_reached():
 		hud.show_notice("Daqui em diante o caminho até %s está fechado" % _travel_goal["name"])
@@ -344,6 +433,24 @@ func ground_point(coords: Array) -> Vector3:
 	return point
 
 
+## Alguns NPCs só aparecem depois de uma missão ("needs_quest") ou vão embora com ela ("until_quest").
+func _update_npcs() -> void:
+	for data: Dictionary in map["npcs"]:
+		var id: String = data["id"]
+		var is_due: bool = (not data.has("needs_quest") or data["needs_quest"] in QuestLog.completed) and not data.get("until_quest", "") in QuestLog.completed
+		is_due = is_due and not escorts.any(func(escort: Escort) -> bool: return escort.replaces(id))
+		if is_due and not npcs.has(id):
+			_spawn_npc(data)
+		elif not is_due and npcs.has(id) and npcs[id] != _talking_to:
+			npcs[id].queue_free()
+			npcs.erase(id)
+
+
+## O nível novo pode liberar a próxima missão da história.
+func _on_leveled_up(_level: int) -> void:
+	QuestLog.changed.emit()
+
+
 func _spawn_npc(data: Dictionary) -> void:
 	var npc: Npc = NPC_SCENE.instantiate()
 	npc.setup(data)
@@ -357,14 +464,24 @@ func _spawn_npc(data: Dictionary) -> void:
 	npcs[npc.npc_id] = npc
 
 
-func _add_spawner(zone: Dictionary) -> void:
+## Zona de caça já liberada. As do Capítulo 2 só usam chão a que o herói chega.
+func _open_zone(zone: Dictionary) -> void:
+	var spawner := _add_spawner(zone)
+	if zone.has("needs_quest") and terrain != null:
+		var rule := spawner.accepts
+		spawner.accepts = func(point: Vector3) -> bool: return detail.is_open(Vector2(point.x, point.z)) and (not rule.is_valid() or rule.call(point))
+
+
+func _add_spawner(zone: Dictionary) -> MonsterSpawner:
 	var spawner := MonsterSpawner.new()
 	spawner.setup(zone, terrain)
 	spawner.position = ground_point(zone["pos"])
 	spawner.monster_died.connect(_on_monster_died)
 	spawner.monster_spawned.connect(_on_monster_spawned)
 	add_child(spawner)
-	spawners[spawner.monster_id] = spawner
+	# Uma espécie pode ter várias zonas: a primeira fica com o nome dela.
+	spawners[spawner.monster_id if not spawners.has(spawner.monster_id) else "%s_%d" % [spawner.monster_id, spawners.size()]] = spawner
+	return spawner
 
 
 func _on_monster_spawned(_monster: Monster) -> void:
@@ -481,7 +598,7 @@ func _open_menu(menu: String) -> void:
 		"skills":
 			skill_panel.open()
 		"journal":
-			journal.open()
+			journal.open(hud.tracker.activities())
 		"map":
 			_map_panel.open()
 		"quest":
@@ -520,7 +637,7 @@ func _add_stash() -> void:
 
 
 ## Baú de tesouro: abre uma vez por partida e solta o que "contents" devolver.
-## Com "is_kept" falso é um baú de prêmio: não entra na conta dos tesouros e some depois de aberto.
+## Com "is_kept" falso é um baú de prêmio: ganha a aura, não entra na conta dos tesouros e some depois de aberto.
 func add_chest(id: String, at: Vector3, yaw: float, contents: Callable, is_kept := true, is_rich := false) -> CryptObject:
 	var chest := CryptObject.create(id, "abrir o baú", at, Vector3(1.5, 1.2, 1.5))
 	if is_kept:
@@ -535,6 +652,8 @@ func add_chest(id: String, at: Vector3, yaw: float, contents: Callable, is_kept 
 		_open_lid(lid, 0.01)
 		chest.set_usable(false)
 		return chest
+	if not is_kept:
+		ChestAura.add_to(chest)
 	chest.used.connect(func() -> void:
 		if is_kept:
 			if id in PlayerSession.opened:
@@ -559,6 +678,33 @@ func _open_lid(lid: Node3D, seconds: float) -> void:
 func _on_quest_completed(quest: Dictionary) -> void:
 	HeroProgress.refresh_titles()
 	player.combat.gain_experience(int(quest["rewards"]["xp"]))
+	_story = quest.get("story", {})
+	if not _story.is_empty():
+		HeroProgress.counters[STORY_SEEN % quest["id"]] = 1
+	for zone: Dictionary in map["spawn_zones"]:
+		if zone.get("needs_quest", "") == quest["id"]:
+			_open_zone(zone)
+
+
+## Quem concluiu a missão antes de existirem as páginas da história as vê ao entrar no jogo.
+func _recall_story() -> void:
+	if not SaveGame.active:
+		return
+	for quest: Dictionary in GameDatabase.quests:
+		if quest.has("story") and quest["id"] in QuestLog.completed and not HeroProgress.counters.has(STORY_SEEN % quest["id"]):
+			HeroProgress.counters[STORY_SEEN % quest["id"]] = 1
+			_story = quest["story"]
+	if _story.is_empty():
+		return
+	await get_tree().create_timer(1.2).timeout
+	if is_inside_tree() and player.input_enabled:
+		_tell_story()
+
+
+func _tell_story() -> void:
+	if not _story.is_empty() and not get_tree().paused:
+		story_panel.tell(_story)
+		_story = {}
 
 
 func _update_pet() -> void:
@@ -584,7 +730,15 @@ func _on_service_requested(service: String) -> void:
 		"sell":
 			inventory_panel.open(true)
 		"mounts":
+			mount_panel.title = "Prado do Thandor" if map_id == "ysmerel_realm" else "Estábulo do Toren"
 			mount_panel.open()
+		"hours", "dew":
+			hour_panel.open()
+		"stash":
+			inventory_panel.open(false, true)
+		"bestiary":
+			hero_panel.page = "masteries"
+			hero_panel.open()
 
 
 ## O que o jogador escreve no chat: comandos com "/" ou uma fala do herói, que quem está perto responde.
@@ -605,7 +759,13 @@ func _on_chat_said(text: String) -> void:
 				listener.interact(player)
 				return
 			listener.face_towards(player.global_position)
-			hud.chat.add_dialogue(listener.display_name, GameDatabase.get_dialogue(listener.npc_id)["greeting"])
+			hud.chat.add_dialogue(listener.display_name, _greeting_of(listener.npc_id))
+
+
+func _greeting_of(npc_id: String) -> String:
+	var dialogue := GameDatabase.get_dialogue(npc_id)
+	var later := DialoguePanel.later_greeting(dialogue)
+	return later if later != "" else dialogue["greeting"]
 
 
 func _run_command(words: PackedStringArray) -> void:
@@ -643,4 +803,6 @@ func _on_dialogue_closed() -> void:
 	hud.set_combat_visible(true)
 	_talking_to.end_talk()
 	_talking_to = null
+	_update_npcs()
 	_on_interaction_target_changed(player.interaction_target)
+	_tell_story()

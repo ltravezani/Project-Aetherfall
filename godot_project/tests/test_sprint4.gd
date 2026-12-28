@@ -70,7 +70,8 @@ func _test_quests() -> void:
 	_check(panel._text_label.text.contains(main["briefing"]) and panel._text_label.text.contains("Luma"), "Kael explica a missão e a recompensa")
 	await _press(KEY_1)
 	_check(QuestLog.state(main) == QuestLog.State.ACTIVE, "aceitar a missão pelo diálogo")
-	_check(_icon(kael) == Npc.TALK_ICON and garin.get_node("Icon").modulate == Npc.QUEST_COLOR, "ícone do Garin fica dourado, porque a missão pede a conversa")
+	_check(garin.get_node("Icon").text == "!" and garin.get_node("Icon").modulate == QuestLog.MAIN_COLOR, "o Garin ganha um ! vermelho, porque a missão da história pede a conversa")
+	_check(QuestLog.signs_for_npc(kael.npc_id) == [["!", QuestLog.SIDE_COLOR]] and kael.get_node("Icon").modulate == QuestLog.SIDE_COLOR, "o Kael fica com o ! amarelo do contrato")
 	await _press(KEY_ESCAPE)
 
 	for i in 5:
@@ -81,7 +82,7 @@ func _test_quests() -> void:
 	await _talk(garin)
 	_check(QuestLog.state(main) == QuestLog.State.READY, "falar com Garin completa os objetivos")
 	await _press(KEY_ESCAPE)
-	_check(_icon(kael) == Npc.READY_ICON, "Kael mostra ? para a entrega")
+	_check(_icon(kael) == "?" and kael._second_icon.visible and kael._second_icon.modulate == QuestLog.SIDE_COLOR, "Kael mostra ? vermelho para a entrega e ! amarelo do contrato")
 
 	var gold := Inventory.gold
 	var total := _total_experience()
@@ -92,7 +93,7 @@ func _test_quests() -> void:
 	await _press(KEY_ESCAPE)
 	_check(is_instance_valid(_world.luma) and Inventory.equipped["pet"]["item_id"] == "pet_luma_fox", "Luma chega como recompensa")
 	_check(not QuestLog.turn_in(main) and Inventory.gold == gold + 180, "a recompensa só sai uma vez")
-	_check(_icon(garin) == Npc.QUEST_ICON, "a missão do Garin é liberada")
+	_check(_icon(garin) == "!" and garin.get_node("Icon").modulate == QuestLog.SIDE_COLOR, "a missão secundária do Garin é liberada, em amarelo")
 
 	await _talk(garin)
 	await _press(KEY_1)
@@ -123,7 +124,7 @@ func _test_quests() -> void:
 	_check(QuestLog.completed == [MAIN_QUEST, FORGE_QUEST] and Inventory.items.any(func(item: Dictionary) -> bool: return item["item_id"] == "acc_aether_pendant"), "cadeia completa, com o Amuleto de Cristal Etéreo na mochila")
 
 	await _press(KEY_Q)
-	_check(_world.journal.is_open() and _world.journal._list.get_child_count() == 4, "Q abre o diário com as duas missões concluídas")
+	_check(_world.journal.is_open() and _world.journal._list.get_child_count() == 2 * (QuestLog.completed.size() + GameDatabase.quests.filter(func(quest: Dictionary) -> bool: return QuestLog.state(quest) == QuestLog.State.AVAILABLE).size() + _world.hud.tracker.activities().size()), "Q abre o diário com as missões disponíveis e as duas concluídas")
 	await _press(KEY_Q)
 	_check(not _world.journal.is_open() and not get_tree().paused, "Q também fecha")
 

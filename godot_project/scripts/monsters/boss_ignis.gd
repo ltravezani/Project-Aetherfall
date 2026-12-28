@@ -83,9 +83,14 @@ func _update_meteors(delta: float) -> void:
 	var point := _player.global_position + Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU) * randf_range(0.0, 6.0)
 	point.y = global_position.y
 	_blast(point, 2.2, 1.2, 0.8)
-	var rock := MonsterVisual.blob(get_parent(), point + Vector3(3.0, 16.0, -2.0), Vector3.ONE * 1.1, MonsterVisual.ethereal(Color("#d9531e"), Color("#ffd27a"), 1.6))
+	var rock := MonsterVisual.blob(get_parent(), Vector3.ZERO, Vector3.ONE * 1.1, MonsterVisual.ethereal(Color("#d9531e"), Color("#ffd27a"), 1.6))
+	# Quem guarda o chefe não fica na origem do mapa.
+	rock.global_position = point + Vector3(3.0, 16.0, -2.0)
+	rock.reset_physics_interpolation()
+	FxRibbon.follow(rock, Color(1.0, 0.45, 0.12, 0.85), 0.9, 0.38)
+	SkillFx.burst(self, point + Vector3(3.0, 15.0, -2.0), "ember", Color("#ff9a4a"), 8)
 	var fall := rock.create_tween()
-	fall.tween_property(rock, "position", point, 1.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	fall.tween_property(rock, "global_position", point, 1.2).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	fall.tween_callback(rock.queue_free)
 
 
@@ -98,6 +103,9 @@ func _update_cross(delta: float) -> void:
 	_cross.global_position = global_position + Vector3.UP * 0.12
 	var active := _cross_age > CROSS_WARNING
 	for beam: MeshInstance3D in _cross.get_children():
+		if beam.name == "Sentido":
+			beam.visible = not active or fmod(_cross_age, 0.5) < 0.3
+			continue
 		beam.set_instance_shader_parameter("power", 1.0 if active else 0.25 + 0.2 * _cross_age / CROSS_WARNING)
 	if active:
 		_cross.rotation.y += CROSS_SPEED * delta
@@ -159,9 +167,34 @@ func _create_cross() -> Node3D:
 		beam.position.y = 0.01 * i
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		cross.add_child(beam)
+	cross.add_child(_create_turn_marks())
 	cross.hide()
 	add_child(cross)
 	return cross
+
+
+## Setas ao lado de cada braço, para o lado em que a cruz vai girar.
+func _create_turn_marks() -> MeshInstance3D:
+	var tool := MeshKit.begin()
+	for arm in 4:
+		for spot: float in [5.0, 9.0]:
+			for step in 2:
+				var turn := Basis(Vector3.UP, PI / 2.0 * arm)
+				# O giro positivo leva o braço que aponta para -Z na direção de -X.
+				var tip := Vector3(-CROSS_WIDTH / 2.0 - 1.15 - step * 0.6, 0.0, -spot)
+				for side: float in [-1.0, 1.0]:
+					var back := tip + Vector3(0.55, 0.0, side * 0.7)
+					MeshKit.quad(tool, turn * tip, turn * (tip + Vector3(0.3, 0, 0)), turn * (back + Vector3(0.3, 0, 0)), turn * back)
+	var material := MeshKit.matte(Color("#ffd27a"), 2.0)
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var marks := MeshInstance3D.new()
+	marks.name = "Sentido"
+	marks.mesh = tool.commit()
+	marks.material_override = material
+	marks.position.y = 0.03
+	marks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return marks
 
 
 func _create_edge() -> MeshInstance3D:

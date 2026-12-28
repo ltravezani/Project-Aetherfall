@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://scenes/world/buildings/ves_shelter_mesh.res" id="1_8v2dj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v8g1x"]
+size = Vector3(0.4, 2.4, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iqnpm"]
+size = Vector3(0.4, 2.4, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fyd7e"]
+size = Vector3(4, 2.4, 0.4)
+
+[node name="VesShelter" type="Node3D" unique_id=958207172]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=21596036]
+visibility_range_end = 80.0
+mesh = ExtResource("1_8v2dj")
+
+[node name="Collision" type="StaticBody3D" parent="." unique_id=84637405]
+collision_mask = 0
+
+[node name="Shape1" type="CollisionShape3D" parent="Collision" unique_id=2145521405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.2, 0)
+shape = SubResource("BoxShape3D_v8g1x")
+
+[node name="Shape2" type="CollisionShape3D" parent="Collision" unique_id=395126265]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 1.2, 0)
+shape = SubResource("BoxShape3D_iqnpm")
+
+[node name="Shape3" type="CollisionShape3D" parent="Collision" unique_id=2138397455]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -2.4)
+shape = SubResource("BoxShape3D_fyd7e")

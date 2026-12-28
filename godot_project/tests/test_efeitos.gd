@@ -14,6 +14,7 @@ func _ready() -> void:
 	get_tree().current_scene = null
 	for entry: Dictionary in GameDatabase.classes:
 		await _test_class(entry)
+	await _test_effekseer()
 	DirAccess.remove_absolute(SaveGame.path)
 	_check(_errors.count == 0, "nenhum erro durante o teste (%d)" % _errors.count)
 	print("RESULTADO: %s" % ("PASS" if _failures == 0 else "%d FALHA(S)" % _failures))
@@ -40,7 +41,7 @@ func _test_class(entry: Dictionary) -> void:
 	for skill: Dictionary in combat.skills:
 		HeroProgress.ranks[skill["id"]] = 5
 	combat._update_stats()
-	for index in 3:
+	for index in 4:
 		var skill := combat.skills[index]
 		player.global_position = target.global_position + Vector3(0, 0.2, 4.0 if skill["kind"] != "aoe_melee" else 2.0)
 		player.velocity = Vector3.ZERO
@@ -68,6 +69,12 @@ func _test_class(entry: Dictionary) -> void:
 				_check(most["bursts"] > 0, "  solta partículas %s" % most)
 			"mobility", "gap_closer", "aoe_ranged", "aoe_ground":
 				_check(most["marks"] > 0 and most["ribbons"] > 0, "  deixa marca e rastro %s" % most)
+			"arrow_rain":
+				_check(most["ribbons"] >= 5 and most["bursts"] > 0, "  as flechas caem com a sua fita %s" % most)
+			"line_quake", "pressure_bomb":
+				_check(most["marks"] > 0 and most["bursts"] > 0, "  deixa marca e partículas %s" % most)
+			"chain":
+				_check(most["bolts"] > 0, "  o raio aparece %s" % most)
 			"aoe_dash":
 				_check(most["marks"] > 0 and most["bolts"] > 0, "  deixa raio e chão queimado %s" % most)
 			"cone_ranged":
@@ -89,6 +96,34 @@ func _test_class(entry: Dictionary) -> void:
 	_check(Engine.time_scale < SPEED, "ligada, o jogo quase para")
 	await get_tree().create_timer(0.1, true, false, true).timeout
 	_check(Engine.time_scale == SPEED, "e volta sozinho")
+
+
+func _test_effekseer() -> void:
+	print("--- Effekseer")
+	_check(EffectFx.is_ready(), "o plugin está carregado")
+	for kind: String in EffectFx.KINDS:
+		for color: String in EffectFx.KINDS[kind]["colors"]:
+			_check(ResourceLoader.exists(EffectFx.FILE % [kind, color]), "%s de %s existe" % [kind, color])
+	var player := _world.player
+	var here := player.global_position
+	_check(not EffectFx.play(player, here, "golpe", "sem_cor", 2.0), "cor que não existe fica com o efeito antigo")
+	_check(EffectFx.play(player, here, "golpe", "fogo", 2.0), "o golpe sai")
+	var ahead := -get_viewport().get_camera_3d().global_basis.z * Vector3(1, 0, 1)
+	_check(not EffectFx.play(player, here - ahead.normalized() * 3.0, "coluna", "fogo", 2.0), "efeito alto não sai entre a câmera e o herói")
+	var tall := range(4).filter(func(_i: int) -> bool: return EffectFx.play(player, here + ahead.normalized() * 5.0, "coluna", "fogo", 2.0))
+	_check(tall.size() == EffectFx.MAX_TALL, "no máximo %d efeitos altos por vez" % EffectFx.MAX_TALL)
+	for i in 12:
+		EffectFx.play(player, here, "golpe", "gelo", 1.0)
+	_check(EffectFx._playing.size() == EffectFx.MAX, "no máximo %d no ar" % EffectFx.MAX)
+	await get_tree().create_timer(4.5).timeout
+	_check(_world.find_children("*", "EffekseerEmitter3D", true, false).is_empty(), "todos somem sozinhos")
+	for id in ["boss_ignis_cinder_king", "boss_hiberna_winter_regent", "boss_alaric_thaw_prince", "boss_bell_ringer", "boss_hand_hours",
+			"boss_hand_minutes", "boss_hand_seconds", "boss_meridian", "boss_othrael", "boss_castellan", "boss_naevra"]:
+		var boss := MonsterSpawner.create(id, here, 30.0, 0) as BossMonster
+		_world.add_child(boss)
+		_check(EffectFx.has("golpe", boss.element) and EffectFx.has("pilar", boss.element) and EffectFx.has(boss.blast_effect, boss.element), "%s tem os seus efeitos" % id)
+		boss.queue_free()
+		await get_tree().process_frame
 
 
 func _count(most: Dictionary) -> void:
